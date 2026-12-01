@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIレベル診断 — 5段階のレベル分け案</title>
+<style>
+  :root { --ink:#1B2A41; --sub:#48566A; --bg:#F6F4EE; --card:#FFFDF8; --line:#DDD9CE; --green:#0E6B63; --amber:#B8650A; --tint:#E3EFEC; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; font-size:17px; line-height:1.75; }
+  main { max-width:720px; margin:0 auto; padding:28px 18px 64px; }
+  .eyebrow { margin:0 0 6px; font-size:14px; font-weight:700; color:var(--green); letter-spacing:.08em; }
+  h1 { margin:0 0 8px; font-size:30px; line-height:1.35; font-weight:900; }
+  .lead { margin:0 0 28px; color:var(--sub); }
+  h2 { margin:0 0 14px; font-size:22px; line-height:1.4; font-weight:900; }
+  h3 { margin:22px 0 8px; font-size:15px; font-weight:700; color:var(--green); }
+  p { margin:0; }
+
+  /* 一覧 */
+  .list { display:grid; gap:10px; margin:0 0 40px; padding:0; list-style:none; }
+  .list a { display:flex; gap:14px; align-items:center; padding:14px 16px; background:var(--card); border:1px solid var(--line); border-radius:14px; color:inherit; text-decoration:none; }
+  .num { flex:none; width:40px; font-size:30px; font-weight:900; line-height:1; color:var(--amber); text-align:center; }
+  .name { display:block; font-size:18px; font-weight:700; line-height:1.4; }
+  .def { display:block; font-size:15px; color:var(--sub); line-height:1.55; }
+
+  /* レベルごと */
+  .lv { margin:0 0 28px; padding:22px 18px 24px; background:var(--card); border:1px solid var(--line); border-radius:18px; }
+  .tag { display:inline-block; margin:0 0 10px; padding:3px 14px; border-radius:999px; background:var(--ink); color:var(--bg); font-size:14px; font-weight:700; }
+  .meter { display:flex; gap:6px; margin:0 0 14px; }
+  .meter i { width:34px; height:8px; border-radius:4px; background:#D5D2C8; }
+  .meter i.on { background:#E08A1E; }
+  .big { font-size:19px; font-weight:700; line-height:1.6; }
+  .items { margin:0; padding:0; list-style:none; display:grid; gap:8px; }
+  .items li { padding:12px 14px; background:var(--bg); border-radius:12px; }
+  .items b { display:block; font-size:17px; line-height:1.5; }
+  .items span { display:block; font-size:15px; color:var(--sub); line-height:1.6; }
+  .point { margin-top:16px; padding:12px 14px; background:var(--tint); border-radius:12px; font-size:16px; }
+  .point b { color:var(--green); margin-right:.5em; }
+  footer { margin-top:36px; font-size:14px; color:var(--sub); }
+
+  @media print {
+    body { background:#fff; font-size:13pt; }
+    main { max-width:none; padding:0; }
+    .lv { break-before:page; break-inside:avoid; margin:0; }
+    .list a { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="eyebrow">賃貸仲介・賃貸管理の会社向け AIレベル診断</p>
+  <h1>5段階のレベル分け案</h1>
+  <p class="lead">AIをどこまで使い、どこまで仕組みにできているかで、5段階に分ける案です。レベルごとに、今の状態と、提案することをまとめました。</p>
+
+  <ul class="list">
+    <li><a href="#lv1"><span class="num">1</span><span><span class="name">未着手</span><span class="def">AIを全く使っていない</span></span></a></li>
+    <li><a href="#lv2"><span class="num">2</span><span><span class="name">個人任せ</span><span class="def">使っているが、個人任せでバラバラ</span></span></a></li>
+    <li><a href="#lv3"><span class="num">3</span><span><span class="name">スポットでAIを活用中</span><span class="def">自動化は、一つ一つの作業まで</span></span></a></li>
+    <li><a href="#lv4"><span class="num">4</span><span><span class="name">仕組み化</span><span class="def">自動化がつながり、全体で管理できている</span></span></a></li>
+    <li><a href="#lv5"><span class="num">5</span><span><span class="name">ハイレベルに活用</span><span class="def">ミスできないものまで、自動で作れている</span></span></a></li>
+  </ul>
+
+  <section class="lv" id="lv1">
+    <p class="tag">Lv.1</p>
+    <div class="meter"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    <h2>未着手</h2>
+    <h3>今の状態</h3>
+    <p class="big">AIを全く使っていない</p>
+    <h3>提案すること</h3>
+    <p class="big">まず、AIを使ってみる（Gemini など）</p>
+    <h3>まず、この 4つの文章で試す</h3>
+    <ul class="items">
+      <li><b>個別の問い合わせへの返信</b><span>ペット・楽器・入居時期・初期費用の相談など</span></li>
+      <li><b>苦情・トラブルへの返信</b><span>騒音、設備の故障、近隣とのもめごと</span></li>
+      <li><b>言いにくい連絡</b><span>申込みの断り、審査の結果、家賃の催促、退去費用の説明</span></li>
+      <li><b>オーナーへの個別の連絡・提案</b><span>空室対策、家賃の見直し、修繕の相談</span></li>
+    </ul>
+    <p class="point"><b>ポイント</b>名前や部屋番号は伏せて渡す。約束・金額・数字は、人が確かめて書き入れる</p>
+  </section>
+
+  <section class="lv" id="lv2">
+    <p class="tag">Lv.2</p>
+    <div class="meter"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
+    <h2>個人任せ</h2>
+    <h3>今の状態</h3>
+    <p class="big">使っているが、個人任せでバラバラ</p>
+    <h3>提案すること</h3>
+    <p class="big">設定と契約を知ったうえで、どこまでAIに投げるかを会社ごとに決める</p>
+    <h3>一律に禁止せず、知ったうえで会社ごとに選ぶ</h3>
+    <ul class="items">
+      <li><b>設定と契約を確かめる</b><span>入力が学習に使われない設定か、法人向けの契約か（Claude の設定、Google Workspace の契約など）</span></li>
+      <li><b>入れてよい情報を選ぶ</b><span>確かめたうえで、個人情報をどこまで入れるかを、会社が決める</span></li>
+      <li><b>使うツールを決める</b><span>選択肢とちがいを知ったうえで、会社が選ぶ</span></li>
+      <li><b>確認の挟み方を決める</b><span>どこで、どれだけ人が確かめるかを、会社ごとに決める</span></li>
+    </ul>
+    <h3>確認をどれだけ挟むか。考えるポイント</h3>
+    <ul class="items">
+      <li><b>誰に出すか</b><span>社内で使うだけか、お客様に出すか</span></li>
+      <li><b>間違えたときの重さ</b><span>金額・契約・広告は重い</span></li>
+      <li><b>件数と手間</b><span>全部を確かめると、仕事が回らなくなる</span></li>
+      <li><b>誰が確かめるか</b><span>担当者本人か、別の人か</span></li>
+    </ul>
+    <p class="point"><b>ポイント</b>正解は 1つではない。こちらはポイントだけ示し、会社ごとに決めてもらう</p>
+  </section>
+
+  <section class="lv" id="lv3">
+    <p class="tag">Lv.3</p>
+    <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
+    <h2>スポットでAIを活用中</h2>
+    <h3>今の状態</h3>
+    <p class="big">会社としてAIを使っている。自動化は、一つ一つの作業まで</p>
+    <h3>提案すること</h3>
+    <p class="big">定型業務を自動にするスクリプトを、会社として作る</p>
+    <p class="point"><b>ねらい</b>ぶれをなくす。しっかりしたスクリプトにすると、誰がやっても同じ結果になり、質が保てる</p>
+    <h3>最初に自動にするのは、この 4つの作業</h3>
+    <ul class="items">
+      <li><b>期日が近い契約の一覧</b><span>更新・解約の予告・退去立会いが近い契約を、台帳から毎週抜き出す</span></li>
+      <li><b>定型の案内文への差し込み</b><span>更新や退去立会いの案内に、名前・日付・金額を台帳から入れる</span></li>
+      <li><b>物件情報から紹介文</b><span>物件を登録すると、紹介文や広告の文案が出る</span></li>
+      <li><b>最初の返信の下書き</b><span>問い合わせが来ると、返信の下書きが用意される（送るのは人）</span></li>
+    </ul>
+    <p class="point"><b>ポイント</b>名前・日付・金額は AIに渡さず、プログラムが台帳から入れる</p>
+  </section>
+
+  <section class="lv" id="lv4">
+    <p class="tag">Lv.4</p>
+    <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+    <h2>仕組み化</h2>
+    <h3>今の状態</h3>
+    <p class="big">一つ一つの自動化がつながり、全体で管理できている</p>
+    <h3>提案すること</h3>
+    <p class="big">絶対にミスできない仕事にも、自動化を広げる</p>
+    <h3>つながっている流れは、この 4つ</h3>
+    <ul class="items">
+      <li><b>やることの知らせと進み具合</b><span>「いつまでに・誰に・何を」が自動で届き、終わったかを全員が見られる</span></li>
+      <li><b>更新・退去のひと続き</b><span>期日の知らせ → 書類 → メールの下書きまで、契約者を選ぶだけ</span></li>
+      <li><b>問い合わせから内見まで</b><span>受付 → 担当の振り分け → 返信の下書き → 日程調整</span></li>
+      <li><b>修繕の受付から報告まで</b><span>急ぎの仕分け → 業者への依頼文 → 入居者・オーナーへの報告</span></li>
+    </ul>
+    <p class="point"><b>ポイント</b>金額と費用の負担は人が決める。急ぎの連絡は、必ず人につなぐ</p>
+  </section>
+
+  <section class="lv" id="lv5">
+    <p class="tag">Lv.5</p>
+    <div class="meter"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+    <h2>ハイレベルに活用</h2>
+    <h3>今の状態</h3>
+    <p class="big">絶対にミスできないものまで、自動でしっかり作れている</p>
+    <h3>提案すること</h3>
+    <p class="big">人は、イレギュラーの判断と対応に集中する</p>
+    <h3>絶対にミスできないものは、この 4つ</h3>
+    <ul class="items">
+      <li><b>銀行への提出資料</b><span>ミスできないものの代表</span></li>
+      <li><b>オーナーへの収支報告と送金明細</b><span>毎月の家賃の入金・経費・送金額</span></li>
+      <li><b>敷金の精算書</b><span>退去時の原状回復の費用と、返金額の計算</span></li>
+      <li><b>家賃の入金確認と滞納の拾い出し</b><span>入金の記録と契約を照らし合わせ、遅れを自動で拾う</span></li>
+    </ul>
+    <p class="point"><b>ポイント</b>数字の検算を仕組みに入れる。誰がいくら負担するかは、人が決める</p>
+  </section>
+
+  <footer>2026年12月1日時点の案です。診断ページの質問と点数の付け方は、この分け方に合わせてこれから作り直します。</footer>
+</main>
+</body>
+</html>
