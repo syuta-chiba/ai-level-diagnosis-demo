@@ -111,9 +111,43 @@ ul.items li span{display:block;font-size:13px;font-weight:400;color:var(--sub)}
 @keyframes l4{0%,60%{transform:scaleX(0)}68%,100%{transform:scaleX(1)}}
 @keyframes done{0%,70%{transform:scale(0)}76%{transform:scale(1.15)}80%,100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.pbtn,.ring,.cur,.doc,.ln,.done{animation:none}.cur{left:74%;top:62%}}
+/* できるようになるまでのやり方（しっかり版） */
+.guide{border-top:1.5px dashed var(--line);margin-top:18px;padding-top:16px}
+.guide h3{font-size:18px;line-height:1.5;margin:0 0 4px}
+.guide h4{font-size:16px;line-height:1.5;margin:22px 0 6px;display:flex;gap:8px;align-items:baseline}
+.guide h4 i{flex:none;font-style:normal;background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;transform:translateY(-1px)}
+.guide p{font-size:15px;margin:0 0 8px}
+.guide ul{padding-left:1.2em;margin:4px 0 8px;font-size:15px}
+.guide li{margin-bottom:4px}
+.copybox{background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0}
+.copybox .head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:800;color:var(--sub);margin-bottom:6px}
+.copybox button{border:1.5px solid var(--teal);background:#fff;color:var(--teal);font-weight:800;font-size:13px;border-radius:8px;padding:4px 12px;cursor:pointer}
+.copybox pre{margin:0;white-space:pre-wrap;word-break:break-word;font-family:inherit;font-size:14px;line-height:1.7}
+.sample{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:14px;line-height:1.75;background:#fff}
+.sample b{display:block;font-size:12px;color:var(--sub);margin-bottom:4px}
+ul.check{list-style:none;padding:0}
+ul.check li{position:relative;padding-left:1.7em}
+ul.check li::before{content:"□";position:absolute;left:0;font-weight:800;color:var(--teal)}
 .hook{font-size:21px;font-weight:900;line-height:1.5;margin:28px 0 8px;text-align:center}
 .hook em{font-style:normal;color:var(--pink)}
-.hooksub{font-size:14px;color:var(--sub);text-align:center;margin:0 0 4px}
+.hooksub{font-size:15px;color:var(--ink);text-align:center;margin:0 0 4px}
+ul.docin{list-style:none;padding:0;margin:4px 0 14px;font-size:15px}
+ul.docin li{position:relative;padding-left:1.6em;margin-bottom:4px;font-weight:700}
+ul.docin li::before{content:"✓";position:absolute;left:0;color:#14866D}
+/* 流れだけ見せる版（結果の画面用） */
+ol.flow{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+ol.flow li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:700}
+ol.flow li i{flex:none;font-style:normal;background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
+ol.flow li span{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+details.more{margin-top:14px}
+details.more summary{list-style:none;cursor:pointer;text-align:center;font-weight:800;font-size:15px;color:var(--teal);border:2px solid var(--teal);border-radius:12px;padding:11px}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:" ▼";font-size:12px}
+details.more[open] summary::after{content:" ▲"}
+details.more[open] summary{margin-bottom:18px}
+details.more > h3:first-of-type{display:none}
+/* アニメーションは、いったん止めて「できあがり」の絵だけ見せる（2026-12-02 ユーザーの指示）。動かすときは、この1行を消す */
+.pbtn,.ring,.cur,.doc,.ln,.done{animation:none!important}
 form label{display:block;font-size:14px;font-weight:800;margin:12px 0 4px}
 form input{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:10px;font-family:inherit}
 .again{display:block;margin:22px auto 0;border:0;background:none;color:var(--sub);font-size:14px;cursor:pointer;text-decoration:underline}
@@ -203,18 +237,27 @@ form input{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line)
       <p class="pc-cap" id="dCap"></p>
       <span class="tag" id="rTag"></span>
       <p id="rSolve" style="margin:8px 0 0"></p>
+      <div id="rGuide" class="guide hide"></div>
     </div>
 
-    <p class="hook">AIで、今<em>何ができて、何ができないか</em>。<br>ここ、知りたくありませんか？</p>
-    <p class="hooksub">賃貸の仕事ごとに、AIに任せられること・まだ任せられないことをまとめました。登録すると、この画面で読めます。</p>
+    <!-- 資料請求: さらに具体的な手順を載せた資料と引き換えに、会社名とメールアドレスをもらう -->
+    <p class="hook" id="ctaHead"></p>
+    <p class="hooksub">さらに具体的な手順を載せた資料を、無料で受け取れます。</p>
     <div class="box">
+      <span class="lab">資料に入っているもの</span>
+      <ul class="docin">
+        <li>そのまま貼って使える、AIへの頼み方のひな形</li>
+        <li>書き入れた例と、AIが返してくる文の例</li>
+        <li>お客様に出す前に、確かめるリスト</li>
+        <li>賃貸の仕事ごとの、AIに今できること・できないこと</li>
+      </ul>
       <form id="leadForm" novalidate>
         <label for="fCompany">会社名</label>
         <input type="text" id="fCompany" autocomplete="organization" placeholder="例）株式会社〇〇">
         <label for="fEmail">メールアドレス</label>
         <input type="email" id="fEmail" autocomplete="email" inputmode="email" placeholder="例）taro@example.co.jp">
-        <button class="cta" type="submit" style="margin-top:18px;font-size:19px">無料で続きを読む</button>
-        <div class="sent hide" id="sent">これは確認用の下書きです。入力した内容は、どこにも送られていません。続きのページは、まだつないでいません。</div>
+        <button class="cta" type="submit" style="margin-top:18px;font-size:19px">無料で資料を受け取る</button>
+        <div class="sent hide" id="sent">これは確認用の下書きです。入力した内容は、どこにも送られていません。資料も、まだできていません。</div>
       </form>
     </div>
     <button class="again" id="againBtn">もう一度診断する</button>
@@ -286,6 +329,87 @@ const DEMO = [
   [["報告書を作る", "今月の収支報告書"], ["提案を作る", "空室対策の提案"], ["説明文を作る", "見積もりの説明文"], ["文章にする", "オーナーへの連絡文"]],
   [["仕分ける", "急ぎの連絡の一覧"], ["依頼文を作る", "業者への依頼文"], ["報告文を作る", "経過の報告文"], ["返信を作る", "苦情への返信の下書き"]],
 ];
+/* できるようになるまでのやり方（しっかり版）。まず 1例だけ入れて、分量を見る（2026-12-02）。
+   GUIDE["Q7の答え-Q8の答え"]。今あるのは「物件の紹介文・広告づくり × 紹介文を一から書くこと」だけ。
+   物件の例と紹介文の例は架空。 */
+const GUIDE = {
+  "1-0": `
+<h3>今日からできる、紹介文の下書きの作り方</h3>
+<p>特別な準備は要りません。生成AIを開いて、下の順番でやるだけです。</p>
+
+<h4><i>1</i>物件の情報を、手元にそろえる</h4>
+<p>AIは、渡された情報だけをもとに書きます。次の 8つがあれば十分です。</p>
+<ul>
+  <li>場所（町名まで）</li><li>最寄り駅と、歩いて何分か</li><li>家賃・管理費</li><li>間取り・広さ</li>
+  <li>築年・建物の造り・階</li><li>設備</li><li>周りの環境（お店・公園など）</li><li>この部屋のいちばんの良さ</li>
+</ul>
+
+<h4><i>2</i>下の頼み方を、そのまま貼る</h4>
+<p>【物件情報】の所だけ書き入れて、AIに送ります。</p>
+<div class="copybox"><div class="head"><span>AIへの頼み方（ひな形）</span><button type="button" data-copy="gPrompt">コピー</button></div>
+<pre id="gPrompt">あなたは、賃貸物件の広告を書く担当者です。
+下の物件情報だけを使って、お部屋探しサイトに載せる紹介文を書いてください。
+
+・300字くらい
+・だれに向いた部屋かが、最初の1文で分かるように
+・書いていないことは足さない（分からないことは「要確認」と書く）
+・「最高」「格安」「日本一」など、大げさな言葉は使わない
+・最後に、30字以内のキャッチコピーを3つ
+
+【物件情報】
+場所：
+最寄り駅と徒歩：
+家賃・管理費：
+間取り・広さ：
+築年・造り・階：
+設備：
+周りの環境：
+この部屋のいちばんの良さ：</pre></div>
+
+<div class="sample"><b>書き入れた例（架空の物件）</b>
+場所：八王子市◯◯町<br>最寄り駅と徒歩：八王子駅 徒歩9分<br>家賃・管理費：6.8万円・3,000円<br>間取り・広さ：1LDK・38㎡<br>築年・造り・階：築8年・鉄筋コンクリート・3階<br>設備：オートロック、宅配ボックス、独立洗面台、追い焚き、ネット無料<br>周りの環境：スーパー徒歩3分、近くに公園<br>この部屋のいちばんの良さ：南向きで日当たりが良い。リビングが広い</div>
+<div class="sample"><b>AIが返してくる文の例</b>
+駅から歩いて9分。はじめての二人暮らしにちょうどいい 1LDK です。南向きのリビングは日当たりがよく、38㎡ の広さで、食事の場所とくつろぐ場所を分けて使えます。築8年、鉄筋コンクリート造の 3階。オートロックと宅配ボックスがあるので、留守が多い方にも向いています。独立洗面台と追い焚き付きのお風呂で、朝の支度も帰ってからの時間もゆったり。インターネットは無料です。スーパーまで歩いて3分、近くに公園もあり、毎日の買い物や休日の散歩に便利です。<br><br>
+キャッチコピー：南向きリビングの1LDK、駅から9分 ／ 二人暮らしを始めるなら、この広さ ／ オートロックと宅配ボックスで留守も気にならない</div>
+
+<h4><i>3</i>気になる所は、一言で直してもらう</h4>
+<p>一度で決めようとせず、続けて頼みます。</p>
+<ul>
+  <li>「もっと短く、150字で」</li><li>「ファミリー向けに書き直して」</li>
+  <li>「かたい言い方をやめて、やわらかく」</li><li>「別のサイト用に、箇条書きにして」</li>
+</ul>
+
+<h4><i>4</i>載せる前に、人が確かめる</h4>
+<p>AIは、もっともらしい間違いを書くことがあります。広告は会社の責任で出すものなので、ここは必ず人が見ます。</p>
+<ul class="check">
+  <li>家賃・広さ・築年・徒歩の分数が、元の情報と同じか</li>
+  <li>徒歩の分数は、80メートルを 1分として計算したものか</li>
+  <li>渡していない設備や環境が、書き足されていないか</li>
+  <li>「最高」「格安」「完全」「日本一」など、根拠なしには使えない言葉が入っていないか</li>
+  <li>今も募集している物件か</li>
+</ul>
+
+<h4><i>5</i>2回目からは、もっと楽にする</h4>
+<ul>
+  <li>上の頼み方を、メモに保存しておく。次からは物件情報を書き入れるだけ</li>
+  <li>自社の「よく書けた紹介文」を 2〜3本、見本として一緒に貼る。会社の書き方に近づきます</li>
+  <li>紹介文づくりには、入居者やオーナーの名前などの個人の情報は要りません。入れないでおきます</li>
+</ul>`,
+};
+/* 結果の画面に出す「大まかな流れ」。くわしい中身（GUIDE）は、資料のほうに入れる */
+const FLOW = {
+  "1-0": { title: "今日からできる、紹介文の下書きの作り方", steps: [
+    ["物件の情報を、手元にそろえる", "場所・駅からの距離・家賃・間取り・設備など"],
+    ["AIに、決まった頼み方で送る", "字数や書き方の条件を付けて頼みます"],
+    ["気になる所は、一言で直してもらう", "「もっと短く」「ファミリー向けに」など"],
+    ["載せる前に、人が確かめる", "数字や、広告で使えない言葉がないか"],
+    ["2回目からは、もっと楽にする", "頼み方を保存して、使い回します"],
+  ] },
+};
+function flowHtml(f) {
+  return "<h3>" + f.title + "</h3><ol class=\"flow\">" + f.steps.map((s, i) =>
+    "<li><i>" + (i + 1) + "</i><div>" + s[0] + "<span>" + s[1] + "</span></div></li>").join("") + "</ol>";
+}
 function qOf(q) { return q.id === "deep" ? Object.assign({}, q, DEEP[ans.pain || 0]) : q; }
 
 /* ---- 5段階のレベル（2026-12-01 に決めた分け方） ---- */
@@ -389,11 +513,23 @@ function renderResult(force) {
     $("rTag").textContent = TAGS[tag];
     $("rTag").className = "tag " + tag;
     $("rSolve").textContent = text;
+    /* ふだんは流れだけ。?full=1 を付けると、資料に入れる予定のくわしい版を見られる */
+    const key = ans.pain + "-" + ans.deep;
+    /* 流れを見せ、「くわしいやり方を見る」を押すと、その場でくわしい版が開く。?full=1 は最初から開いた状態 */
+    const open = new URLSearchParams(location.search).get("full") ? " open" : "";
+    const guide = FLOW[key] && (flowHtml(FLOW[key]) + (GUIDE[key] ? "<details class=\"more\"" + open + "><summary>くわしいやり方を見る</summary>" + GUIDE[key] + "</details>" : ""));
+    $("rGuide").innerHTML = guide || "";
+    $("rGuide").classList.toggle("hide", !guide);
+    $("rGuide").querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
+      navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { b.textContent = "コピーしました"; setTimeout(() => b.textContent = "コピー", 1500); });
+    });
     const [btn, out] = DEMO[ans.pain][ans.deep];
     $("dBtn").textContent = btn;
     $("dOut").textContent = out;
     $("dCap").textContent = "ボタンを押すと、「" + out + "」ができあがります（イメージ）";
   }
+  const hasFlow = hasPain && FLOW[ans.pain + "-" + ans.deep];
+  $("ctaHead").textContent = hasFlow ? "大まかな流れは、つかめましたか？" : "やり方を、もっと具体的に知りたい方へ";
   $("sent").classList.add("hide");
   show("v-result");
 }
