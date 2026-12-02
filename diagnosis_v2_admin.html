@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>診断の下書き v2 — 画面を1枚ずつ見る</title>
+<!-- diagnosis_v2.html の全画面を、1枚ずつ確かめるためのページ。
+     画面の一覧（SCREENS）は手で書いている。質問を足したり減らしたりしたら、ここも直す。 -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;color:#1B2A41;background:#E9E6DF;display:flex}
+nav{width:300px;flex:none;background:#fff;border-right:1px solid #DDD9CE;overflow:auto;padding:14px 12px 24px}
+nav h1{font-size:16px;margin:0 0 4px}
+nav p{font-size:12px;color:#5B6676;margin:0 0 10px;line-height:1.6}
+nav h2{font-size:12px;color:#0E6B63;margin:16px 0 6px;letter-spacing:.05em}
+nav button{display:block;width:100%;text-align:left;border:1.5px solid transparent;background:none;border-radius:8px;padding:7px 10px;font-size:14px;font-family:inherit;color:inherit;cursor:pointer;line-height:1.45}
+nav button:hover{background:#F3F1EC}
+nav button.on{background:#E3EFEC;border-color:#0E6B63;font-weight:700}
+main{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;padding:12px}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:10px;width:100%;max-width:480px}
+.bar button{border:0;background:#16263F;color:#fff;border-radius:10px;padding:9px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.bar button:disabled{opacity:.3;cursor:default}
+.bar .now{flex:1;text-align:center;font-weight:700;font-size:15px}
+.bar .now small{display:block;font-weight:400;font-size:12px;color:#5B6676}
+iframe{flex:1;width:100%;max-width:480px;border:1px solid #CFCABD;border-radius:14px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+@media (max-width:760px){body{flex-direction:column}nav{width:auto;max-height:34vh;border-right:0;border-bottom:1px solid #DDD9CE}}
+</style>
+</head>
+<body>
+<nav>
+  <h1>診断の下書き v2</h1>
+  <p>全部の画面を 1枚ずつ見られます。← → キーでも進めます。</p>
+  <div id="list"></div>
+</nav>
+<main>
+  <div class="bar">
+    <button id="prev">← 前</button>
+    <div class="now"><span id="title"></span><small id="pos"></small></div>
+    <button id="next">次 →</button>
+  </div>
+  <iframe id="view" title="診断の画面"></iframe>
+</main>
+<script>
+const PAGE = "diagnosis_v2.html";
+const SCREENS = [
+  ["最初の画面", "最初の画面", ""],
+  ["質問", "Q1 仕事の中心（仲介・管理）", "?q=1"],
+  ["質問", "Q2 生成AIを使っているか", "?q=2"],
+  ["質問", "Q3 会社のルールがあるか", "?q=3"],
+  ["質問", "Q4 ボタンひとつで終わる作業があるか", "?q=4"],
+  ["質問", "Q5 次の作業が自動で始まるか", "?q=5"],
+  ["質問", "Q6 ミスできない書類も自動か", "?q=6"],
+  ["質問", "Q7 いちばん時間を取られている仕事", "?q=7"],
+  ["Q8 深掘り（Q7 の答えで変わる）", "Q8 問い合わせへの返信", "?q=8&pain=0"],
+  ["Q8 深掘り（Q7 の答えで変わる）", "Q8 物件の紹介文・広告づくり", "?q=8&pain=1"],
+  ["Q8 深掘り（Q7 の答えで変わる）", "Q8 契約・更新・退去の手続き", "?q=8&pain=2"],
+  ["Q8 深掘り（Q7 の答えで変わる）", "Q8 オーナーへの報告・連絡", "?q=8&pain=3"],
+  ["Q8 深掘り（Q7 の答えで変わる）", "Q8 修繕・苦情への対応", "?q=8&pain=4"],
+  ["結果", "レベル1 未着手", "?lv=1"],
+  ["結果", "レベル2 個人任せ", "?lv=2"],
+  ["結果", "レベル3 スポットでAIを活用中", "?lv=3"],
+  ["結果", "レベル4 仕組み化", "?lv=4"],
+  ["結果", "レベル5 ハイレベルに活用", "?lv=5"],
+];
+const $ = id => document.getElementById(id);
+let cur = 0;
+const list = $("list");
+let group = "";
+SCREENS.forEach(([g, t], i) => {
+  if (g !== group) { const h = document.createElement("h2"); h.textContent = g; list.appendChild(h); group = g; }
+  const b = document.createElement("button");
+  b.textContent = t;
+  b.onclick = () => go(i);
+  list.appendChild(b);
+});
+function go(i) {
+  cur = Math.max(0, Math.min(SCREENS.length - 1, i));
+  $("view").src = PAGE + SCREENS[cur][2];
+  $("title").textContent = SCREENS[cur][1];
+  $("pos").textContent = (cur + 1) + " / " + SCREENS.length;
+  $("prev").disabled = cur === 0;
+  $("next").disabled = cur === SCREENS.length - 1;
+  [...list.querySelectorAll("button")].forEach((b, k) => b.classList.toggle("on", k === cur));
+  const on = list.querySelector("button.on");
+  if (on) on.scrollIntoView({ block: "nearest" });
+  history.replaceState(null, "", "#" + (cur + 1));
+}
+$("prev").onclick = () => go(cur - 1);
+$("next").onclick = () => go(cur + 1);
+document.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
+go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+</script>
+</body>
+</html>
