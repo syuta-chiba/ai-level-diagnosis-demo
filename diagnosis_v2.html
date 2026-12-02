@@ -84,6 +84,33 @@ ul.items li span{display:block;font-size:13px;font-weight:400;color:var(--sub)}
 .tag.now{background:#E3F5EE;color:#14866D}
 .tag.sys{background:#E8EFFF;color:#1F4FCC}
 .tag.part{background:#FDF0DC;color:#B5560B}
+/* イメージのアニメーション（6秒でひと回り: カーソルが動く → ボタンを押す → 書類が出る → できあがり） */
+.pc{margin:6px auto 0;max-width:360px}
+.scr{border:5px solid var(--navy);border-radius:14px 14px 4px 4px;background:#F3F6FB;overflow:hidden}
+.scr-bar{display:flex;gap:5px;padding:6px 8px;background:#E2E7F0}
+.scr-bar i{width:7px;height:7px;border-radius:50%;background:#B9C2D0}
+.scr-in{position:relative;height:150px;display:flex;align-items:center;gap:14px;padding:0 14px}
+.base{height:10px;margin:0 -14px;background:var(--navy);border-radius:0 0 12px 12px}
+.pbtn-wrap{position:relative;flex:none}
+.pbtn{display:block;background:var(--amber);color:var(--navy);font-weight:900;font-size:14px;border-radius:10px;padding:9px 12px;box-shadow:0 3px 0 var(--amber-deep);white-space:nowrap;animation:pbtn 6s infinite}
+.ring{position:absolute;inset:-4px;border-radius:14px;border:3px solid var(--amber-deep);opacity:0;animation:ring 6s infinite}
+.cur{position:absolute;left:74%;top:62%;animation:cur 6s infinite;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
+.doc{position:relative;flex:1;min-width:0;background:#fff;border:1.5px solid #CBD3E0;border-radius:8px;padding:10px 10px 12px;animation:doc 6s infinite}
+.doc b{display:block;font-size:13px;line-height:1.4;margin-bottom:8px}
+.ln{display:block;height:6px;border-radius:3px;background:#CBD3E0;margin-top:6px;transform-origin:left;animation:6s infinite}
+.l1{width:100%;animation-name:l1}.l2{width:86%;animation-name:l2}.l3{width:94%;animation-name:l3}.l4{width:60%;animation-name:l4}
+.done{position:absolute;right:-6px;bottom:-10px;background:#14866D;color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;animation:done 6s infinite}
+.pc-cap{font-size:13px!important;color:var(--sub);text-align:center;margin:8px 0 12px!important}
+@keyframes cur{0%{transform:translate(120px,70px)}20%,24%{transform:translate(0,0)}27%{transform:translate(0,0) scale(.82)}31%,94%{transform:translate(0,0)}100%{transform:translate(120px,70px)}}
+@keyframes pbtn{0%,25%{transform:none;box-shadow:0 3px 0 var(--amber-deep)}28%{transform:translateY(3px);box-shadow:0 0 0 var(--amber-deep)}32%,100%{transform:none;box-shadow:0 3px 0 var(--amber-deep)}}
+@keyframes ring{0%,26%{opacity:0;transform:scale(.9)}29%{opacity:.8}40%,100%{opacity:0;transform:scale(1.35)}}
+@keyframes doc{0%,32%{opacity:0;transform:translateY(16px)}42%,93%{opacity:1;transform:none}100%{opacity:0;transform:none}}
+@keyframes l1{0%,42%{transform:scaleX(0)}50%,100%{transform:scaleX(1)}}
+@keyframes l2{0%,48%{transform:scaleX(0)}56%,100%{transform:scaleX(1)}}
+@keyframes l3{0%,54%{transform:scaleX(0)}62%,100%{transform:scaleX(1)}}
+@keyframes l4{0%,60%{transform:scaleX(0)}68%,100%{transform:scaleX(1)}}
+@keyframes done{0%,70%{transform:scale(0)}76%{transform:scale(1.15)}80%,100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.pbtn,.ring,.cur,.doc,.ln,.done{animation:none}.cur{left:74%;top:62%}}
 .hook{font-size:21px;font-weight:900;line-height:1.5;margin:28px 0 8px;text-align:center}
 .hook em{font-style:normal;color:var(--pink)}
 .hooksub{font-size:14px;color:var(--sub);text-align:center;margin:0 0 4px}
@@ -156,6 +183,24 @@ form input{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line)
       <span class="lab">いちばん時間を取られている仕事</span>
       <p id="rPain" style="font-weight:700;font-size:16px"></p>
       <h2>AIで、こう楽にできます</h2>
+      <!-- イメージのアニメーション: パソコンでボタンを押すと、書類ができあがる -->
+      <div class="pc" aria-hidden="true">
+        <div class="scr">
+          <div class="scr-bar"><i></i><i></i><i></i></div>
+          <div class="scr-in">
+            <div class="pbtn-wrap"><span class="ring"></span><span class="pbtn" id="dBtn"></span>
+              <svg class="cur" viewBox="0 0 24 24" width="26" height="26"><path d="M5 2l14 11h-7l4 8-3 1.5-4-8-4 5z" fill="#16263F" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg>
+            </div>
+            <div class="doc">
+              <b id="dOut"></b>
+              <i class="ln l1"></i><i class="ln l2"></i><i class="ln l3"></i><i class="ln l4"></i>
+              <span class="done">✓ できあがり</span>
+            </div>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+      <p class="pc-cap" id="dCap"></p>
       <span class="tag" id="rTag"></span>
       <p id="rSolve" style="margin:8px 0 0"></p>
     </div>
@@ -232,6 +277,14 @@ const SOLVE = [
     ["now", "業者への依頼文は、今すぐAIで下書きできます。業者を選ぶことと、費用を決めることは、人がします。"],
     ["now", "対応の記録を渡すと、入居者向けとオーナー向けの報告文を、それぞれ作れます。受付から報告までをつなぐ仕組みにすれば、報告のもれも防げます。"],
     ["now", "苦情の内容とこちらの対応の方針を渡すと、ていねいな返信の下書きが出ます。約束や金額にふれる所は、人が確かめて書き入れます。"] ],
+];
+/* アニメーションに出す言葉。DEMO[Q7の答え][Q8の答え] = [ボタンの文字, できあがるもの] */
+const DEMO = [
+  [["返信を作る", "返信の下書き"], ["返信を作る", "返信の下書き"], ["物件を探す", "条件に合う物件の一覧"], ["候補日を出す", "内見の案内文"]],
+  [["紹介文を作る", "物件の紹介文"], ["説明文を作る", "写真の説明文"], ["掲載文を作る", "サイトごとの掲載文"], ["確認する", "取り下げが要る掲載の一覧"]],
+  [["期日を確認", "期日が近い契約の一覧"], ["書類を作る", "更新の案内文"], ["案内文を作る", "入居者への案内文"], ["説明文を作る", "退去費用の説明文"]],
+  [["報告書を作る", "今月の収支報告書"], ["提案を作る", "空室対策の提案"], ["説明文を作る", "見積もりの説明文"], ["文章にする", "オーナーへの連絡文"]],
+  [["仕分ける", "急ぎの連絡の一覧"], ["依頼文を作る", "業者への依頼文"], ["報告文を作る", "経過の報告文"], ["返信を作る", "苦情への返信の下書き"]],
 ];
 function qOf(q) { return q.id === "deep" ? Object.assign({}, q, DEEP[ans.pain || 0]) : q; }
 
@@ -336,6 +389,10 @@ function renderResult(force) {
     $("rTag").textContent = TAGS[tag];
     $("rTag").className = "tag " + tag;
     $("rSolve").textContent = text;
+    const [btn, out] = DEMO[ans.pain][ans.deep];
+    $("dBtn").textContent = btn;
+    $("dOut").textContent = out;
+    $("dCap").textContent = "ボタンを押すと、「" + out + "」ができあがります（イメージ）";
   }
   $("sent").classList.add("hide");
   show("v-result");
@@ -349,6 +406,8 @@ const P = new URLSearchParams(location.search);
 if (+P.get("lv") >= 1 && +P.get("lv") <= 5) {
   if (P.get("pain") != null && P.get("deep") != null) ans = { pain: Math.min(4, +P.get("pain") || 0), deep: Math.min(3, +P.get("deep") || 0) };
   renderResult(+P.get("lv"));
+  if (P.get("at") != null)   // 確認用: ?at=2.5 で、アニメーションを 2.5秒の所で止めて見る
+    document.querySelectorAll(".pbtn,.ring,.cur,.doc,.ln,.done").forEach(el => { el.style.animationDelay = "-" + (+P.get("at")) + "s"; el.style.animationPlayState = "paused"; });
   const tgt = location.hash && document.getElementById(location.hash.slice(1));
   if (tgt) setTimeout(() => tgt.scrollIntoView({ block: "center" }), 50);
 }
