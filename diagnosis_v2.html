@@ -80,6 +80,10 @@ button{font-family:inherit}
 ul.items{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 ul.items li{background:var(--bg);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:700}
 ul.items li span{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+.tag{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:2px 12px}
+.tag.now{background:#E3F5EE;color:#14866D}
+.tag.sys{background:#E8EFFF;color:#1F4FCC}
+.tag.part{background:#FDF0DC;color:#B5560B}
 .hook{font-size:21px;font-weight:900;line-height:1.5;margin:28px 0 8px;text-align:center}
 .hook em{font-style:normal;color:var(--pink)}
 .hooksub{font-size:14px;color:var(--sub);text-align:center;margin:0 0 4px}
@@ -150,7 +154,10 @@ form input{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line)
 
     <div class="box" id="rPainBox">
       <span class="lab">いちばん時間を取られている仕事</span>
-      <p id="rPain" style="font-weight:700;font-size:16px;margin:0"></p>
+      <p id="rPain" style="font-weight:700;font-size:16px"></p>
+      <h2>AIで、こう楽にできます</h2>
+      <span class="tag" id="rTag"></span>
+      <p id="rSolve" style="margin:8px 0 0"></p>
     </div>
 
     <p class="hook">AIで、今<em>何ができて、何ができないか</em>。<br>ここ、知りたくありませんか？</p>
@@ -200,6 +207,31 @@ const DEEP = [
     choices: ["毎月の収支報告づくり", "空室対策や家賃の見直しなどの提案づくり", "修繕の見積もりの説明と、了承をもらうこと", "個別の連絡の文章を考えること"] },
   { q: "修繕・苦情への対応で、特に手間がかかっているのはどれですか？",
     choices: ["受付と、急ぎかどうかの見分け", "業者の手配と日程の調整", "入居者・オーナーへの経過の報告", "苦情への返信の文章を考えること"] },
+];
+/* Q7 × Q8 の答えごとの解決策。SOLVE[Q7の答え][Q8の答え] = [できる度合い, 本文]
+   度合い: now = 今すぐできる ／ sys = 仕組みを作ればできる ／ part = 一部はAIに任せられる */
+const TAGS = { now: "今すぐできる", sys: "仕組みを作ればできる", part: "一部はAIに任せられる" };
+const SOLVE = [
+  [ ["now", "問い合わせの文面と物件の条件をAIに渡すと、返信の下書きがすぐに出ます。人は中身を確かめて、直して送るだけです。"],
+    ["sys", "問い合わせが来た時点で、AIが返信の下書きを用意しておく仕組みにできます。翌朝は、確かめて送るだけになります。"],
+    ["sys", "物件のデータとAIをつなぐと、「ペット可で駅から10分以内」のように言葉で聞くだけで、候補を出せます。空きの最新の状況は、人が確かめます。"],
+    ["now", "候補日を入れた案内文の下書きは、今すぐAIで作れます。予定表とつなぐ仕組みにすれば、空いている時間から候補を自動で出せます。"] ],
+  [ ["now", "物件の情報（間取り・駅からの距離・設備）を渡すと、紹介文の案がいくつか出ます。事実と違う表現や、広告のルールに合わない表現がないかは、人が確かめます。"],
+    ["part", "写真を撮ること自体は、AIには任せられません。写真に付ける説明文や、載せる順番を考えるといった周りの作業は任せられます。"],
+    ["sys", "一度入力した物件の情報から、サイトごとの文字数や形に合わせた文面を自動で作る仕組みにできます。"],
+    ["sys", "契約が決まった物件を一覧から拾い出し、取り下げが要る掲載を知らせる仕組みにできます。"] ],
+  [ ["sys", "契約の一覧から、更新・解約の予告・退去の立会いが近いものを毎週自動で抜き出し、担当者に知らせる仕組みにできます。"],
+    ["sys", "契約者を選ぶだけで、名前・日付・金額が入った書類や案内文の下書きができる仕組みにできます。名前や金額は契約のデータからそのまま入るので、写し間違いが起きません。"],
+    ["now", "日程の相談や、必要な書類の案内の文章は、今すぐAIで下書きできます。"],
+    ["now", "費用の内訳を渡すと、入居者に分かりやすい説明文の下書きが出ます。誰がいくら負担するかの判断と、金額の確かめは、人がします。"] ],
+  [ ["sys", "入金と経費のデータから、毎月の報告書を自動で作る仕組みにできます。数字の確かめも、仕組みの中に入れます。"],
+    ["now", "物件の状況（空室の期間、周りの家賃、設備）を渡すと、提案のたたき台が出ます。家賃の相場などの数字は、人が調べたものを使います。"],
+    ["now", "見積もりの内容を渡すと、オーナーに分かりやすい説明文と、了承をお願いする文面の下書きが出ます。"],
+    ["now", "伝えたいことを箇条書きで渡すと、ていねいな文章の下書きになります。"] ],
+  [ ["sys", "連絡の内容から、水漏れなどの急ぎのものを見分けて、担当者にすぐ知らせる仕組みにできます。急ぎの連絡は、必ず人につなぎます。"],
+    ["now", "業者への依頼文は、今すぐAIで下書きできます。業者を選ぶことと、費用を決めることは、人がします。"],
+    ["now", "対応の記録を渡すと、入居者向けとオーナー向けの報告文を、それぞれ作れます。受付から報告までをつなぐ仕組みにすれば、報告のもれも防げます。"],
+    ["now", "苦情の内容とこちらの対応の方針を渡すと、ていねいな返信の下書きが出ます。約束や金額にふれる所は、人が確かめて書き入れます。"] ],
 ];
 function qOf(q) { return q.id === "deep" ? Object.assign({}, q, DEEP[ans.pain || 0]) : q; }
 
@@ -298,7 +330,13 @@ function renderResult(force) {
   });
   const hasPain = ans.pain != null && ans.deep != null;
   $("rPainBox").classList.toggle("hide", !hasPain);
-  if (hasPain) $("rPain").textContent = QUESTIONS.find(q => q.id === "pain").choices[ans.pain] + " ― 特に「" + DEEP[ans.pain].choices[ans.deep] + "」";
+  if (hasPain) {
+    $("rPain").textContent = QUESTIONS.find(q => q.id === "pain").choices[ans.pain] + " ― 特に「" + DEEP[ans.pain].choices[ans.deep] + "」";
+    const [tag, text] = SOLVE[ans.pain][ans.deep];
+    $("rTag").textContent = TAGS[tag];
+    $("rTag").className = "tag " + tag;
+    $("rSolve").textContent = text;
+  }
   $("sent").classList.add("hide");
   show("v-result");
 }
@@ -308,7 +346,12 @@ $("againBtn").onclick = () => show("v-start");
 $("leadForm").onsubmit = e => { e.preventDefault(); $("sent").classList.remove("hide"); };
 /* 確認用: ?lv=3 で、そのレベルの結果をすぐ見る ／ ?q=4 で、その質問を見る */
 const P = new URLSearchParams(location.search);
-if (+P.get("lv") >= 1 && +P.get("lv") <= 5) renderResult(+P.get("lv"));
+if (+P.get("lv") >= 1 && +P.get("lv") <= 5) {
+  if (P.get("pain") != null && P.get("deep") != null) ans = { pain: Math.min(4, +P.get("pain") || 0), deep: Math.min(3, +P.get("deep") || 0) };
+  renderResult(+P.get("lv"));
+  const tgt = location.hash && document.getElementById(location.hash.slice(1));
+  if (tgt) setTimeout(() => tgt.scrollIntoView({ block: "center" }), 50);
+}
 else if (+P.get("q") >= 1 && +P.get("q") <= QUESTIONS.length) { ans = { use: 2, pain: Math.min(4, Math.max(0, +P.get("pain") || 0)) }; idx = +P.get("q") - 1; renderQ(); show("v-quiz"); }
 </script>
 </body>
