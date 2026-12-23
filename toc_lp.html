@@ -60,6 +60,7 @@
 <nav class="side" aria-label="表示の切り替え">
 <button data-v="outline">見出しだけ</button>
 <button data-v="detail">くわしい構成</button>
+<button data-v="takeaway">持ち帰れるもの</button>
 <button data-v="titles">見出しの3案</button>
 <button data-v="notes">気をつけること</button>
 </nav>
@@ -124,6 +125,7 @@
 </div></section>
 
 <section class="b" id="b6" data-h="60分で、職場で見せられるものを1つ作ります。"><div class="head"><h3>6. 無料レッスン 60分の中身</h3><p>役割: 「何をするか」を見せて、申し込みの不安をなくす</p></div><div class="copy">
+<p class="sub"><span class="ask">見直し中</span> 「1つ作る」に絞りすぎない案を<a href="#takeaway">「持ち帰れるもの」</a>にまとめました。</p>
 <p class="mid">60分で、職場で見せられるものを<br>1つ作ります。</p>
 <table>
 <tr><td>0〜10分</td><td>AIにできること、できないこと</td></tr>
@@ -179,6 +181,36 @@
 </div></section>
 
 </div>
+<div class="view" id="v-takeaway" hidden>
+<h2>無料レッスンで持ち帰れるもの（案）</h2>
+<p>「チラシを1枚作る」まで絞ると、作る用事がない人は「自分には関係ない」と感じそうです。作るものは絞らず、<b>「自分の仕事でも使えそう」という手ごたえ</b>を持ち帰ってもらう案です。</p>
+<section class="b"><div class="head"><h3>見出しの案</h3><p>「6. 無料レッスン 60分の中身」の見出しを差し替える候補</p></div><div class="copy">
+<p><b>A（おすすめ）</b></p>
+<p class="mid">60分で、「私にもできた」を<br>持ち帰れます。</p>
+<p><b>B</b>　60分で、あなたの仕事のどこにAIが使えるかが分かります。</p>
+<p><b>C</b>　明日、職場で試したくなる60分です。</p>
+</div></section>
+<section class="b"><div class="head"><h3>1. 「できた」という体験</h3><p>ねらい: 「自分には無理」をなくす</p></div><div class="copy">
+<p>文章、画像、メモのまとめなどから、やりたいものを選んで、実際に触ってみます。</p>
+</div></section>
+<section class="b"><div class="head"><h3>2. 自分の仕事で、AIが使えるところのメモ</h3><p>ねらい: 自分ごとになる。この案の中心</p></div><div class="copy">
+<p>ふだんの仕事を書き出して、AIが使えそうなところに印をつけます。</p>
+<p class="sub">人によって中身が変わるので、相手を絞らずに済みます。「今日は1つできました。残りは一緒に進めませんか」と、有料レッスンの案内にも自然につながります。</p>
+</div></section>
+<section class="b"><div class="head"><h3>3. 明日の最初の一歩</h3><p>ねらい: 職場で試して、認められるきっかけになる</p></div><div class="copy">
+<p>そのまま使えるAIへの頼み方の文例と、上司に許可をもらうときのひと言。</p>
+</div></section>
+<section class="b"><div class="head"><h3>60分の流れ</h3></div><div class="copy">
+<table>
+<tr><td>0〜10分</td><td>AIにできること、できないこと</td></tr>
+<tr><td>10〜30分</td><td>選んだものを、一緒に触ってみる</td></tr>
+<tr><td>30〜45分</td><td>自分の仕事で使えるところを書き出す</td></tr>
+<tr><td>45〜55分</td><td>明日の一歩と、気をつけること（会社の許可、個人情報）</td></tr>
+<tr><td>55〜60分</td><td>質問と、続けたい方へのご案内</td></tr>
+</table>
+<p class="sub"><span class="ask">要決定</span> 一人ひとりの仕事を聞く時間があるので、録画では難しく、少人数か1対1が前提になります。</p>
+</div></section>
+</div>
 <div class="view" id="v-titles" hidden>
 <h2>最初の画面の見出し、3つの案</h2>
 <table>
@@ -200,7 +232,7 @@
 </main></div>
 <script>
 // 見出しの一覧は、くわしい構成の各ブロック（data-h と役割）から作る
-document.querySelectorAll('section.b').forEach((s,i)=>{
+document.querySelectorAll('section.b[data-h]').forEach((s,i)=>{
   const li=document.createElement('li'), a=document.createElement('a');
   a.href='#'+s.id;
   const n=document.createElement('span'); n.className='n'; n.textContent=i+1;
