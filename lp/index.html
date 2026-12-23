@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>40代・50代・60代からのAI 無料60分 個別レッスン（デザインの見本）</title>
+<title>40代・50代・60代からのAI 無料60分 個別レッスン</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
@@ -19,7 +19,6 @@ ul,ol{list-style:none}
 .nb{display:inline-block}
 .wrap{max-width:1000px;margin:0 auto;padding:0 16px}
 section{padding:64px 0}
-.sample{background:#fff066;text-align:center;font-size:14px;line-height:1.5;padding:7px 12px}
 /* 上の帯 */
 header{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;max-width:1240px}
@@ -158,7 +157,6 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
 </style>
 </head>
 <body>
-<p class="sample">デザインの見本です。まだお申し込みはできません。</p>
 <header><div class="wrap"><p class="logo"><small>40代・50代・60代からの</small>AI個別レッスン</p><a href="#apply">無料で申し込む</a></div></header>
 
 <main>
@@ -252,13 +250,14 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
     <li>ChatGPTを使ったことがない方は、60分の中で一緒にアカウントを作ります</li><li>Zoomのつなぎ方から、事前にご案内します</li><li>個別なので、手が止まっても、まわりを気にせず大丈夫です</li><li>お顔やお部屋、画面は、映さなくてもかまいません</li><li>同じことを何度聞いても大丈夫です</li><li>専門用語は使いません</li></ul>
 </div></section>
 
-<section><div class="wrap">
+<!-- 講師のプロファイルが届いたら、写真と文を入れて hidden を外す -->
+<section hidden><div class="wrap">
   <div class="h"><h2>教える人</h2></div>
   <div class="card teacher"><div class="blank"><svg viewBox="0 0 92 92" fill="#b7a888"><circle cx="46" cy="30" r="19"/><path d="M10 88c0-22 16-34 36-34s36 12 36 34z"/></svg>講師の写真が入ります</div>
   <div><p style="color:var(--brown)">（準備中）</p><p class="big">お名前と、ひと言あいさつ</p><p>なぜこのレッスンを始めたか、どんな方に教えてきたかが入ります。</p></div></div>
 </div></section>
 
-<section class="white"><div class="wrap">
+<section class="white" style="padding-top:0"><div class="wrap">
   <div class="h"><h2>レッスンのあとは</h2></div>
   <div style="max-width:720px;margin:0 auto"><p>ご希望の方には、有料のサポート付きレッスンもご用意しています。</p><p class="big">もちろん、無料レッスンだけでも大歓迎です。</p></div>
 </div></section>
@@ -291,29 +290,29 @@ footer{background:#fff;border-top:1px solid var(--line);text-align:center;font-s
     <label>メールアドレス<input name="m" type="email" autocomplete="email"></label>
     <label>ひと言 <small>（なくても大丈夫です）</small><input name="h" placeholder="例: 友達と一緒"></label>
     <button class="cta" type="submit">無料レッスンに申し込む</button>
-    <p class="note" id="done" role="status">これは見本です。入力しても、どこにも送られません。</p>
+    <p class="note" id="done" role="status"></p>
   </form>
 </div></section>
 </main>
-<footer>写真はイメージです（AIで作成した、架空の人物です）。<br>運営者の情報、個人情報の扱いは、公開までに入ります。</footer>
+<footer>写真はイメージです。</footer>
 <div class="stick off" id="stick"><a class="cta" href="#apply">空いている日時を見る</a></div>
 <script>
 // 下のボタンは、最初の画面と申し込み欄が見えているあいだは隠す
 const see=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?see.add(e.target):see.delete(e.target));document.getElementById('stick').classList.toggle('off',see.size>0)});
 io.observe(document.querySelector('.fv .c'));io.observe(document.getElementById('apply'));
-// 見本のカレンダー。空き状況は仮
-const D=[['水','',''],['木','',''],['金','',''],['土','sat',''],['日','sun','']],T=['10時','14時','20時'],O=['x〇〇','〇x〇','xx〇','〇〇x','〇〇〇'];
+// 空き状況は仮（あさってから5日分）
+const D=[2,3,4,5,6].map(n=>{const d=new Date();d.setDate(d.getDate()+n);const w=d.getDay();return ['日月火水木金土'[w],w===6?'sat':w===0?'sun':'',(d.getMonth()+1)+'/'+d.getDate()]}),T=['10時','14時','20時'],O=['x〇〇','〇x〇','xx〇','〇〇x','〇〇〇'];
 const cal=document.getElementById('cal'),when=document.getElementById('when');
 cal.append(document.createElement('span'));
-D.forEach(d=>{const b=document.createElement('b');b.textContent=d[0];b.className=d[1];cal.append(b)});
+D.forEach(d=>{const b=document.createElement('b');b.append(d[2],document.createElement('br'),d[0]);b.className=d[1];cal.append(b)});
 T.forEach((t,i)=>{
   const s=document.createElement('span');s.className='tm';s.textContent=t;cal.append(s);
   D.forEach((d,j)=>{
-    if(O[j][i]==='x'){const x=document.createElement('span');x.className='x';x.textContent='×';x.setAttribute('aria-label',d[0]+'曜 '+t+' 空きなし');cal.append(x);return}
-    const b=document.createElement('button');b.type='button';b.textContent='〇';b.setAttribute('aria-label',d[0]+'曜 '+t);b.setAttribute('aria-pressed','false');
-    b.onclick=()=>{cal.querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e===b));when.textContent=d[0]+'曜日 '+t+' を選びました'};
+    if(O[j][i]==='x'){const x=document.createElement('span');x.className='x';x.textContent='×';x.setAttribute('aria-label',d[2]+' '+d[0]+'曜 '+t+' 空きなし');cal.append(x);return}
+    const b=document.createElement('button');b.type='button';b.textContent='〇';b.setAttribute('aria-label',d[2]+' '+d[0]+'曜 '+t);b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{cal.querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e===b));when.textContent=d[2]+'（'+d[0]+'）'+t+' を選びました'};
     cal.append(b)})});
-document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('done').textContent='見本なので、送信はされていません。'};
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('done').textContent='申し訳ありません。お申し込みの受付は、ただいま準備中です。まだお申し込みは完了していません。'};
 </script>
 </body>
 </html>
