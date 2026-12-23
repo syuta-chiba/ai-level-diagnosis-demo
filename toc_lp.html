@@ -28,6 +28,11 @@
   .mid { font-size:21px; font-weight:700; line-height:1.5; }
   .btn { display:block; margin:14px 0; padding:14px; border-radius:999px; background:var(--main); color:#fff; font-weight:700; text-align:center; line-height:1.4; }
   ul,ol { margin:0 0 14px; padding-left:1.4em; } li { margin-bottom:6px; }
+  .steps { list-style:none; padding:0; counter-reset:s; }
+  .steps li { counter-increment:s; position:relative; display:flex; gap:12px; align-items:center; margin:0 0 26px; padding:12px 14px; background:var(--tint); border-radius:12px; font-weight:700; line-height:1.5; }
+  .steps li::before { content:counter(s); flex:none; width:30px; height:30px; border-radius:50%; background:var(--main); color:#fff; text-align:center; line-height:30px; }
+  .steps li:not(:last-child)::after { content:""; position:absolute; left:50%; bottom:-19px; margin-left:-10px; border:10px solid transparent; border-top-color:var(--main); border-bottom:0; }
+  .steps li:last-child { margin-bottom:14px; }
   .ask { background:#FFF3B8; padding:1px 6px; border-radius:4px; font-weight:700; }
   table { width:100%; border-collapse:collapse; margin:0 0 14px; font-size:16px; }
   td,th { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.6; }
@@ -72,7 +77,7 @@
 <ul class="flow">
   <li><b>インスタ広告</b>気持ちで止める</li>
   <li class="now"><b>LP（このページ）</b>無料レッスンに申し込む</li>
-  <li><b>無料レッスン 60分</b>1つ作って、続けたくなる</li>
+  <li><b>無料レッスン 60分</b>「私にもできた」を持ち帰る</li>
   <li><b>サポート付きレッスン</b>10万〜12万円</li>
 </ul>
 
@@ -87,6 +92,7 @@
 <p class="big">「お願いだから、<br>辞めないで。」</p>
 <p class="mid">会社でそう言われる人を、<br>AIと一緒に目指しませんか。</p>
 <p>40代・50代・60代からのAI　無料60分レッスン<br>オンライン（Zoom）／パソコンが苦手でも大丈夫</p>
+<p>使うのは、あの有名な<b>ChatGPT（チャットGPT）</b>。<br>「チャッピー」の愛称で呼ばれているAIです。</p>
 <span class="btn">無料レッスンに申し込む</span>
 <p class="sub">写真: 職場で、同僚が画面をのぞき込んで驚いている。本人は少し照れて笑っている。</p>
 </div></section>
@@ -105,7 +111,7 @@
 <p>「社長、お店のチラシ、AIで作ってみてもいいですか？」</p>
 <p>そう聞いて、作ったチラシを見せた日。</p>
 <p class="mid">「え、今ってこんなのもできるの？<br>これ、あなたが作ったの？」</p>
-<p>次の週には「これもお願いできる？」と声がかかる。<br>変わったのは、AIを1つ使えるようになったことだけです。</p>
+<p>次の週には「これもお願いできる？」と声がかかる。<br>変わったのは、AIを使えるようになったことだけです。</p>
 <p class="sub"><span class="ask">要確認</span> 人から聞いた話をもとにした「たとえば」の場面。実話として載せるなら、本人の許可と事実の確認が必要です。</p>
 </div></section>
 
@@ -124,22 +130,44 @@
 </ul>
 </div></section>
 
-<section class="b" id="b6" data-h="60分で、職場で見せられるものを1つ作ります。"><div class="head"><h3>6. 無料レッスン 60分の中身</h3><p>役割: 「何をするか」を見せて、申し込みの不安をなくす</p></div><div class="copy">
-<p class="sub"><span class="ask">見直し中</span> 「1つ作る」に絞りすぎない案を<a href="#takeaway">「持ち帰れるもの」</a>にまとめました。</p>
-<p class="mid">60分で、職場で見せられるものを<br>1つ作ります。</p>
-<table>
-<tr><td>0〜10分</td><td>AIにできること、できないこと</td></tr>
-<tr><td>10〜45分</td><td>一緒に手を動かして、チラシか貼り紙を1枚作る</td></tr>
-<tr><td>45〜55分</td><td>職場での見せ方。上司へのひと言と、気をつけること（会社の許可、個人情報）</td></tr>
-<tr><td>55〜60分</td><td>質問と、続けたい方へのご案内</td></tr>
-</table>
-<p><b>お持ち帰り:</b> 作った1枚／そのまま使えるAIへの頼み方／上司に許可をもらうときのひと言</p>
-<span class="btn">無料レッスンに申し込む</span>
-<p class="sub"><span class="ask">要決定</span> 1対1か少人数か、生の授業か録画か。手厚さが売りなので、生の少人数（3〜5人）を推します。</p>
+<section class="b" id="b6" data-h="60分で、「私にもできた」を持ち帰れます。"><div class="head"><h3>6. 無料レッスン 60分の中身</h3><p>役割: 「何をするか」を見せて、申し込みの不安をなくす</p></div><div class="copy">
+<p class="mid">60分で、「私にもできた」を<br>持ち帰れます。</p>
+<ol>
+<li><b>「できた」という体験</b><br>自分で選んだものを1つ、一緒に作ります</li>
+<li><b>「自分なら、これに使える」のメモ</b><br>仕事、家のこと、趣味など、使えそうなことを書き出します</li>
+<li><b>明日の最初の一歩</b><br>そのまま使える、AIへの頼み方の文例</li>
+</ol>
+<p><b>この流れで進みます</b></p>
+<ol class="steps">
+<li><span>ChatGPTを開く<br><small>はじめての方は、ここで一緒にアカウントを作ります</small></span></li>
+<li>AIにできること、できないことを知る</li>
+<li>まずは簡単なことで、一緒に触ってみる</li>
+<li><span>自分なら何に使えそうか、書き出す<br><small>仕事でも、家のことでも、趣味でも</small></span></li>
+<li>その中から1つ選んで、一緒に作る</li>
+</ol>
+<p class="sub"><span class="ask">要決定</span> 1対1か少人数か。一人ひとりの話を聞く時間があるので、生の少人数（3〜5人）を推します。</p>
 </div></section>
 
-<section class="b" id="b7" data-h="ついていけるか、心配な方へ"><div class="head"><h3>7. ついていけるか、心配な方へ</h3><p>役割: いちばん大きい不安「自分にできるか」に答える</p></div><div class="copy">
+<section class="b" id="b7" data-h="たとえば、こんなことに挑戦できます"><div class="head"><h3>7. 挑戦するものの例</h3><p>役割: 「これなら私もやってみたい」を1つ見つけてもらう</p></div><div class="copy">
+<p class="mid">たとえば、こんなことに挑戦できます</p>
+<table>
+<tr><td>お店</td><td>セールのチラシや、売り場に貼る紹介カードの言葉</td></tr>
+<tr><td>飲食</td><td>新メニューの紹介文と、イメージ画像</td></tr>
+<tr><td>事務</td><td>言いにくいお願いや、お断りのメール</td></tr>
+<tr><td>介護・保育</td><td>季節の行事のお知らせ</td></tr>
+<tr><td>工場・現場</td><td>新人さんに渡す、作業の手順書</td></tr>
+<tr><td>どの仕事でも</td><td>会議や打ち合わせのメモのまとめ</td></tr>
+<tr><td>ふだんの暮らし</td><td>町内会や趣味の集まりのお知らせ、旅行の計画</td></tr>
+</table>
+<p>「何をしたらいいか分からない」でも大丈夫です。ふだんの話を聞きながら、一緒に選びます。</p>
+<span class="btn">無料レッスンに申し込む</span>
+<p class="sub"><span class="ask">あとで差し替え</span> まだ受講した人がいないので、「他の方は、こんなものに挑戦しています」とは書いていません。レッスンを始めて実例が集まったら、本人の許可をもらい、「他の方は、こんなものに挑戦しています」という見出しと実際の作品に替えます。</p>
+</div></section>
+
+<section class="b" id="b8" data-h="はじめての方は、アカウント作りから一緒にやります"><div class="head"><h3>8. ついていけるか、心配な方へ</h3><p>役割: いちばん大きい不安「自分にできるか」に答える</p></div><div class="copy">
+<p class="mid">はじめての方は、<br>アカウント作りから一緒にやります。</p>
 <ul>
+<li><b>ChatGPTを使ったことがない方は、レッスンの60分の中で、一緒にアカウントを作ります</b></li>
 <li>Zoomのつなぎ方から、事前にご案内します</li>
 <li>画面を一緒に見ながら、手が止まったところで待ちます</li>
 <li>同じことを何度聞いても大丈夫です</li>
@@ -147,12 +175,12 @@
 </ul>
 </div></section>
 
-<section class="b" id="b8" data-h="教える人"><div class="head"><h3>8. 教える人</h3><p>役割: 「この人なら聞けそう」と思ってもらう</p></div><div class="copy">
+<section class="b" id="b9" data-h="教える人"><div class="head"><h3>9. 教える人</h3><p>役割: 「この人なら聞けそう」と思ってもらう</p></div><div class="copy">
 <p><span class="ask">要決定</span> 顔写真、名前、経歴、なぜこのレッスンを始めたか。実績の数字より人柄を前に出します。</p>
 <p class="sub">受講者の声は、集まってからこの下に足します。最初の数人に無料レッスンの感想をもらうのが近道です。</p>
 </div></section>
 
-<section class="b" id="b9" data-h="レッスンのあとについて"><div class="head"><h3>9. レッスンのあとについて</h3><p>役割: 有料の案内があることを先に伝え、あとの不信感を防ぐ</p></div><div class="copy">
+<section class="b" id="b10" data-h="レッスンのあとについて"><div class="head"><h3>10. レッスンのあとについて</h3><p>役割: 有料の案内があることを先に伝え、あとの不信感を防ぐ</p></div><div class="copy">
 <p>最後に、続けて学びたい方へ、有料のサポート付きレッスンをご案内します。申し込むかどうかは自由です。無料レッスンだけでも歓迎です。</p>
 <table>
 <tr><th></th><th>教材で一人で学ぶ講座</th><th>サポート付きレッスン</th></tr>
@@ -163,19 +191,19 @@
 <p class="sub">他社の名前は出しません。<span class="ask">要決定</span> 回数、期間、レッスン以外の質問対応、価格。価格は、LPには書かずレッスンの中で伝える案です。</p>
 </div></section>
 
-<section class="b" id="b10" data-h="よくある質問"><div class="head"><h3>10. よくある質問</h3><p>役割: 最後の引っかかりを取る</p></div><div class="copy">
+<section class="b" id="b11" data-h="よくある質問"><div class="head"><h3>11. よくある質問</h3><p>役割: 最後の引っかかりを取る</p></div><div class="copy">
 <dl>
 <dt>スマホだけでも参加できますか？</dt><dd><span class="ask">要決定</span></dd>
-<dt>AIを一度も触ったことがありません。</dt><dd>はじめての方に向けた内容です。</dd>
-<dt>会社で勝手に使っても大丈夫ですか？</dt><dd>まず許可をもらうのがおすすめです。頼み方もレッスンでお伝えします。</dd>
+<dt>AIを一度も触ったことがありません。</dt><dd>大丈夫です。ChatGPTのアカウントを作るところから、レッスンの中で一緒にやります。</dd>
+<dt>会社で勝手に使っても大丈夫ですか？</dt><dd>会社の決まりに合わせて使うのがおすすめです。</dd>
 <dt>本当に無料ですか？</dt><dd>無料です。あとから請求することはありません。</dd>
-<dt>AIの利用料はかかりますか？</dt><dd><span class="ask">要決定</span> 無料で使えるもので行う想定です。</dd>
+<dt>ChatGPTの利用料はかかりますか？</dt><dd>無料で使える範囲で行います。<span class="ask">要確認</span> 画像づくりなどが無料の範囲で足りるか、レッスン前に試します。</dd>
 </dl>
 </div></section>
 
-<section class="b" id="b11" data-h="「あなたがいてくれて、よかった」"><div class="head"><h3>11. 最後のひと押しと、申し込み欄</h3><p>役割: 気持ちに戻って、申し込んでもらう</p></div><div class="copy">
+<section class="b" id="b12" data-h="「あなたがいてくれて、よかった」"><div class="head"><h3>12. 最後のひと押しと、申し込み欄</h3><p>役割: 気持ちに戻って、申し込んでもらう</p></div><div class="copy">
 <p class="mid">「あなたがいてくれて、よかった」</p>
-<p>そう言われる明日のために、まず60分、一緒に1枚作ってみませんか。</p>
+<p>そう言われる明日のために、まず60分、一緒にAIを触ってみませんか。</p>
 <p>入力するのは3つだけ: <b>お名前／メールアドレス／希望の日時</b></p>
 <span class="btn">無料レッスンに申し込む</span>
 </div></section>
@@ -183,32 +211,32 @@
 </div>
 <div class="view" id="v-takeaway" hidden>
 <h2>無料レッスンで持ち帰れるもの（案）</h2>
-<p>「チラシを1枚作る」まで絞ると、作る用事がない人は「自分には関係ない」と感じそうです。作るものは絞らず、<b>「自分の仕事でも使えそう」という手ごたえ</b>を持ち帰ってもらう案です。</p>
-<section class="b"><div class="head"><h3>見出しの案</h3><p>「6. 無料レッスン 60分の中身」の見出しを差し替える候補</p></div><div class="copy">
+<p>はじめの案のように「チラシを1枚作る」まで絞ると、作る用事がない人は「自分には関係ない」と感じそうです。作るものは絞らず、<b>「自分でも使えそう」という手ごたえ</b>を持ち帰ってもらう案です。</p>
+<section class="b"><div class="head"><h3>見出しの案</h3><p>くわしい構成の「6. 無料レッスン 60分の中身」には、Aを入れてあります</p></div><div class="copy">
 <p><b>A（おすすめ）</b></p>
 <p class="mid">60分で、「私にもできた」を<br>持ち帰れます。</p>
-<p><b>B</b>　60分で、あなたの仕事のどこにAIが使えるかが分かります。</p>
-<p><b>C</b>　明日、職場で試したくなる60分です。</p>
+<p><b>B</b>　60分で、あなたならAIを何に使えるかが分かります。</p>
+<p><b>C</b>　明日、さっそく試したくなる60分です。</p>
 </div></section>
 <section class="b"><div class="head"><h3>1. 「できた」という体験</h3><p>ねらい: 「自分には無理」をなくす</p></div><div class="copy">
-<p>文章、画像、メモのまとめなどから、やりたいものを選んで、実際に触ってみます。</p>
+<p>書き出した中から、自分で選んだものを1つ、一緒に作ります。文章でも、画像でも、メモのまとめでもかまいません。</p>
 </div></section>
-<section class="b"><div class="head"><h3>2. 自分の仕事で、AIが使えるところのメモ</h3><p>ねらい: 自分ごとになる。この案の中心</p></div><div class="copy">
-<p>ふだんの仕事を書き出して、AIが使えそうなところに印をつけます。</p>
+<section class="b"><div class="head"><h3>2. 「自分なら、これに使える」のメモ</h3><p>ねらい: 自分ごとになる。この案の中心</p></div><div class="copy">
+<p>仕事、家のこと、趣味など、AIを使えそうなことを書き出します。</p>
 <p class="sub">人によって中身が変わるので、相手を絞らずに済みます。「今日は1つできました。残りは一緒に進めませんか」と、有料レッスンの案内にも自然につながります。</p>
 </div></section>
-<section class="b"><div class="head"><h3>3. 明日の最初の一歩</h3><p>ねらい: 職場で試して、認められるきっかけになる</p></div><div class="copy">
-<p>そのまま使えるAIへの頼み方の文例と、上司に許可をもらうときのひと言。</p>
+<section class="b"><div class="head"><h3>3. 明日の最初の一歩</h3><p>ねらい: すぐ試して、まわりに認められるきっかけになる</p></div><div class="copy">
+<p>そのまま使える、AIへの頼み方の文例。</p>
 </div></section>
-<section class="b"><div class="head"><h3>60分の流れ</h3></div><div class="copy">
-<table>
-<tr><td>0〜10分</td><td>AIにできること、できないこと</td></tr>
-<tr><td>10〜30分</td><td>選んだものを、一緒に触ってみる</td></tr>
-<tr><td>30〜45分</td><td>自分の仕事で使えるところを書き出す</td></tr>
-<tr><td>45〜55分</td><td>明日の一歩と、気をつけること（会社の許可、個人情報）</td></tr>
-<tr><td>55〜60分</td><td>質問と、続けたい方へのご案内</td></tr>
-</table>
-<p class="sub"><span class="ask">要決定</span> 一人ひとりの仕事を聞く時間があるので、録画では難しく、少人数か1対1が前提になります。</p>
+<section class="b"><div class="head"><h3>この流れで進みます</h3></div><div class="copy">
+<ol class="steps">
+<li><span>ChatGPTを開く<br><small>はじめての方は、ここで一緒にアカウントを作ります</small></span></li>
+<li>AIにできること、できないことを知る</li>
+<li>まずは簡単なことで、一緒に触ってみる</li>
+<li><span>自分なら何に使えそうか、書き出す<br><small>仕事でも、家のことでも、趣味でも</small></span></li>
+<li>その中から1つ選んで、一緒に作る</li>
+</ol>
+<p class="sub"><span class="ask">要決定</span> 一人ひとりの話を聞く時間があるので、録画では難しく、少人数か1対1が前提になります。</p>
 </div></section>
 </div>
 <div class="view" id="v-titles" hidden>
@@ -224,7 +252,8 @@
 <div class="view" id="v-notes" hidden>
 <h2>気をつけること</h2>
 <ul>
-<li><b>「必ず必要とされる」とは言い切らない。</b>約束できるのは「1枚作れるようになる」まで。「辞めないで」は目指す姿として書きます。</li>
+<li><b>ChatGPTの公式レッスンに見えないようにする。</b>名前は「使う道具」として書き、ロゴは使いません。LPの下に「このレッスンは、ChatGPTの提供会社とは関係ありません」と小さく入れます。</li>
+<li><b>「必ず必要とされる」とは言い切らない。</b>約束できるのは、レッスンで一緒にやることまで。「辞めないで」は目指す姿として書きます。</li>
 <li><b>広告で年齢を名指ししない。</b>「50代のあなた」のような呼びかけは、インスタ広告の審査で止まることがあります。「50代からの」も含め、出す前に最新の規定を確かめます。</li>
 <li><b>有料レッスンの契約ルールを先に確かめる。</b>5万円を超え、期間が2か月を超える「パソコン教室」は、契約書面やクーリング・オフなどが法律で決められています。このレッスンが当たるかどうか、売り始める前に専門家か消費生活センターなどに確認が必要です。</li>
 </ul>
