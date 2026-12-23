@@ -35,6 +35,30 @@
   .steps li:last-child { margin-bottom:14px; }
   .q dt small { display:inline-block; margin-left:6px; font-weight:400; font-size:14px; color:var(--sub); }
   .q dd { margin-top:2px; }
+  main:has(#v-taste:not([hidden])) { max-width:1140px; }
+  .tastes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:22px 0 10px; align-items:start; }
+  @media (max-width:1050px) { .tastes { grid-template-columns:minmax(0,400px); justify-content:center; } }
+  .tastes h3 { margin:0 0 8px; font-size:19px; line-height:1.5; }
+  .fv { overflow:hidden; border:1px solid var(--line); border-radius:14px; text-align:center; line-height:1.6; }
+  .fv p { margin:0; } .fv .ph { display:flex; align-items:center; justify-content:center; padding:14px; font-size:14px; }
+  .fv .bt { display:block; margin:14px 16px 8px; padding:14px 8px; border-radius:999px; color:#fff; font-weight:800; font-size:18px; }
+  .fv .ok { font-size:14px; font-weight:700; }
+  .ta { background:#F0476B; padding-bottom:18px; font-weight:800; }
+  .ta .wk { display:inline-block; margin:14px 0 8px; padding:3px 16px; background:#fff; color:#0B7A2B; border-radius:999px; font-size:15px; }
+  .ta .h { color:#fff; font-size:29px; line-height:1.35; font-weight:900; }
+  .ta .bx { margin:12px 14px; padding:12px 8px; background:#FFF6A0; border-radius:12px; color:#D4143F; font-size:25px; line-height:1.4; font-weight:900; }
+  .ta .bx small { display:block; color:#2B2320; font-size:15px; }
+  .ta .ph { height:130px; margin:0 14px; background:#FFD9E2; border-radius:12px; color:#7A2A3D; }
+  .ta .bt { background:#0F8502; border:3px solid #fff; } .ta .ok { color:#fff; }
+  .tb { background:#F9F1E4; padding-bottom:20px; color:#3A332B; }
+  .tb .ph { height:190px; background:#E4E9CF; color:#55603A; }
+  .tb .h { margin:18px 0 8px; font-family:"Hiragino Mincho ProN","Yu Mincho","YuMincho","Noto Serif JP",serif; font-size:29px; font-weight:700; line-height:1.5; }
+  .tb .s { font-size:16px; } .tb .f { display:inline-block; margin-top:14px; padding:2px 6px; font-size:20px; font-weight:800; border-bottom:3px dotted #8FAE3A; }
+  .tb .bt { background:#C93A5B; } .tb .ok { color:#5E6E2B; }
+  .tc { background:#fff; padding-bottom:20px; color:#17305E; }
+  .tc .h { padding:20px 8px 6px; font-size:27px; font-weight:800; line-height:1.4; color:#0B3F94; }
+  .tc .s { font-size:16px; } .tc .ph { height:170px; margin:14px 0; background:#DCE8F5; border-radius:50% 50% 0 0 / 28% 28% 0 0; color:#33527F; }
+  .tc .f { font-size:20px; font-weight:800; } .tc .bt { background:#2E8B45; } .tc .ok { color:#33527F; }
   .ask { background:#FFF3B8; padding:1px 6px; border-radius:4px; font-weight:700; }
   table { width:100%; border-collapse:collapse; margin:0 0 14px; font-size:16px; }
   td,th { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.6; }
@@ -70,6 +94,7 @@
 <button data-v="takeaway">持ち帰れるもの</button>
 <button data-v="voices">読む人が思うこと</button>
 <button data-v="teacher">理想の講師のプロファイル</button>
+<button data-v="taste">LPのテイスト</button>
 <button data-v="titles">見出しの3案</button>
 <button data-v="notes">気をつけること</button>
 </nav>
@@ -411,6 +436,46 @@
 <li>「指導実績◯◯人」「月◯万円」のような数字の自慢</li>
 <li>事実と違う経歴や、AIで作った架空の先生の写真。1対1で会うので必ず分かり、信用をなくす。法律の問題にもなりうる</li>
 </ul></div></section>
+</div>
+<div class="view" id="v-taste" hidden>
+<h2>LPのテイスト 3案</h2>
+<p>40〜60代がなじんでいるサイトを、AI以外の分野から集めました（健康、習い事、雑誌、無料相談など。画面を見たのは約30サイト）。雰囲気は大きく3つに分かれます。<b>同じ内容を、3つの雰囲気で試作しました。</b></p>
+<div class="tastes">
+<div><h3>A. 元気でにぎやか</h3>
+<div class="fv ta"><p class="wk">はじめての方 大歓迎</p><p class="h">「お願いだから、<br>辞めないで。」</p><p class="bx">無料60分<br>個別レッスン<small>土日〇　平日の夜〇　スマホ〇</small></p><div class="ph">写真: 笑顔でスマホを見る同年代の人</div><span class="bt">空いている日時を見る ›</span><p class="ok">お顔は映さなくてもOK！</p></div>
+</div>
+<div><h3>B. あたたかい雑誌風（おすすめ）</h3>
+<div class="fv tb"><div class="ph">写真: 明るい居間で、パソコンを見て<br>うれしそうな同年代の人</div><p class="h">「お願いだから、<br>辞めないで。」</p><p class="s">職場でも、家族や友達にも、<br>頼りにされる人へ。AIと一緒に。</p><p class="f">無料60分 個別レッスン</p><span class="bt">空いている日時を見る ›</span><p class="ok">土日〇　平日の夜〇　お顔は映さなくて大丈夫</p></div>
+</div>
+<div><h3>C. すっきり上品</h3>
+<div class="fv tc"><p class="h">「お願いだから、<br>辞めないで。」</p><p class="s">職場でも、家族や友達にも、<br>頼りにされる人へ。AIと一緒に。</p><div class="ph">写真: 自宅で画面ごしに<br>先生と話している人</div><p class="f">無料60分 個別レッスン</p><span class="bt">空いている日時を見る ›</span><p class="ok">土日〇　平日の夜〇　お顔は映さなくて大丈夫</p></div>
+</div>
+</div>
+<table>
+<tr><th></th><th>良いところ</th><th>気になるところ</th><th>参考にしたサイト</th></tr>
+<tr><td>A</td><td>「無料」がすぐ目に入る。気軽</td><td>チラシのような売り込み感。会社員や男性には入りにくいかも</td><td><a href="https://www.curves.co.jp/" target="_blank" rel="noopener">カーブス</a></td></tr>
+<tr><td>B</td><td>安心できて、気持ちの話が似合う</td><td>寄せすぎると、40代には年上向けに見える</td><td><a href="https://magazine.halmek.co.jp/" target="_blank" rel="noopener">ハルメク</a>、<a href="https://www.betterhome.jp/school/beginner/experience/" target="_blank" rel="noopener">ベターホーム</a>、<a href="https://kikuchi-taisou.com/" target="_blank" rel="noopener">きくち体操</a></td></tr>
+<tr><td>C</td><td>きちんとした印象。男性にも合う</td><td>会社の手続きのようで、少し冷たい</td><td><a href="https://www.rionet.jp/cp/trial/" target="_blank" rel="noopener">リオネット</a>、<a href="https://www.saishunkan.co.jp/domo/sample/" target="_blank" rel="noopener">ドモホルンリンクル</a>、<a href="https://www.curves.co.jp/ouchi/" target="_blank" rel="noopener">おうちでカーブス</a></td></tr>
+</table>
+
+<section class="b"><div class="head"><h3>おすすめ: 見た目はB、見せ方はカーブス</h3></div><div class="copy">
+<p>このLPは「頼りにされたい」という気持ちの話なので、落ち着いて読めるBが合います。そこに、カーブスの上手なところを借ります。</p>
+<ul>
+<li><b>ボタンのすぐそばに、安心のひと言。</b>カーブスは「まずは見学だけでもOK！」</li>
+<li><b>同年代の1人を主役にした、会話の形の体験記。</b>「ついて行けるか心配」→「私にもできそう」。試しのレッスンを受けた人の、本当の話で作る</li>
+<li><b>ボタンだけ、ほかと違う色にする。</b>押す場所に迷わない</li>
+</ul>
+<p>借りないもの: 残り時間のカウントダウン、「先着」「急いで」。不安を煽らない方針と合わず、小さな個人レッスンでは怪しく見えます。</p>
+</div></section>
+
+<section class="b"><div class="head"><h3>集めたサイトに共通していたこと</h3><p>A・B・Cのどれでも取り入れる</p></div><div class="copy"><ul>
+<li>同年代の笑顔や、教える人の顔が、早めに大きく出る</li>
+<li>文字が大きく、1行が短い</li>
+<li>背景は白か生成りが多い。近未来風の青紫は見当たらない</li>
+<li>「がんばらなくていい」「はじめてでも」を先に言う</li>
+<li>申し込む前に、当日の様子が分かる</li>
+</ul></div></section>
+<p class="sub">近い内容のページ: <a href="https://www.hello-pc.net/ai_kouza/" target="_blank" rel="noopener">ハロー！パソコン教室「初心者のためのAI講座」</a>。「仕事で必要」「暮らしで使いたい」を1ページで両立させている。競合になりうるので、見た目や言い回しは似せない。</p>
 </div>
 <div class="view" id="v-titles" hidden>
 <h2>最初の画面の見出し、3つの案</h2>
