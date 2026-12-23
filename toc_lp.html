@@ -571,15 +571,12 @@ function draw(){
 }
 try{const k=(localStorage.getItem('toc_pick')||'').split(','); boxes.forEach(b=>b.checked=k.includes(b.value));}catch(e){}
 boxes.forEach(b=>b.onchange=()=>{sent.textContent=''; draw(); try{localStorage.setItem('toc_pick',chosen().map(x=>x.value).join(','));}catch(e){}});
-btn.onclick=async()=>{
+btn.onclick=()=>{
   const c=chosen().map(b=>b.value).join(',');
-  btn.disabled=true; sent.textContent='送っています…';
-  try{
-    const res=await fetch('https://ntfy.sh/sel-a7c379287b75f728c954',{method:'POST',body:c});
-    if(!res.ok) throw 0;
-    sent.textContent='送信しました: '+c;
-  }catch(e){ sent.textContent='送れませんでした。この番号を伝えてください: '+c; }
-  btn.disabled=false;
+  const u='https://github.com/syuta-chiba/ai-customer-journey/issues/new?title='+encodeURIComponent('LPの選択: '+c)
+    +'&body='+encodeURIComponent(chosen().map(b=>'- '+b.value+'. '+b.dataset.n).join('\n'));
+  window.open(u,'_blank','noopener');
+  sent.textContent='開いたGitHubの画面で、緑のボタン（Create）を押すと届きます。番号: '+c;
 };
 draw();
 </script>
