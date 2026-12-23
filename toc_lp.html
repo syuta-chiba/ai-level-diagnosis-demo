@@ -80,6 +80,24 @@
   .tc .h { padding:20px 8px 6px; font-size:27px; font-weight:800; line-height:1.4; color:#0B3F94; }
   .tc .s { font-size:16px; } .tc .ph { height:170px; margin:14px 0; background:#DCE8F5; border-radius:50% 50% 0 0 / 28% 28% 0 0; color:#33527F; }
   .tc .f { font-size:20px; font-weight:800; } .tc .bt { background:#2E8B45; } .tc .ok { color:#33527F; }
+  #v-rhythm h3 { margin-top:34px; } #v-rhythm .head h3 { margin-top:0; }
+  .k3 { background:#1F5B57; color:#fff; } .k2 { background:#6F9C96; color:#10201e; } .k1 { background:#BCD2CC; color:#10201e; } .k0 { background:#fff; color:#2B2A27; box-shadow:inset 0 0 0 1.5px #8b8880; }
+  .wave { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 14px 12px; }
+  .wave ol { display:flex; gap:3px; margin:0; padding:0; list-style:none; text-align:center; } .wave li { min-width:0; margin:0; }
+  .bars { align-items:flex-end; } .bars i { display:block; border-radius:4px 4px 0 0; } .bars b { display:block; font-size:14px; line-height:1.9; }
+  .labs li { border-top:2px solid #8b8880; font-size:13px; line-height:1.35; padding-top:5px; }
+  .leg span, .tg span { display:inline-block; border-radius:5px; padding:2px 10px; margin:0 8px 6px 0; font-size:14px; line-height:1.6; }
+  .rr { display:grid; grid-template-columns:118px 1fr; gap:20px; padding:18px 0; } .rr + .rr { border-top:1px solid var(--line); }
+  .rr h4 { margin:0 0 6px; font-size:19px; line-height:1.5; } .rr p { margin:0 0 6px; font-size:16px; line-height:1.7; } .rr .tg { font-size:14px; }
+  .mini { align-self:start; background:#FBF9F4; border:1px solid #b9b5aa; border-radius:8px; padding:7px; overflow:hidden; }
+  .mini i { display:block; margin:0 0 5px; } .mini .im { background-size:cover; margin:-7px -7px 7px; } .mini .im:not(:first-child) { margin-top:7px; }
+  .mini .ln { height:4px; border-radius:2px; background:#c9c5ba; } .mini .hd { height:9px; border-radius:2px; background:#55524b; }
+  .mini .bt { height:14px; border-radius:7px; background:#1F5B57; margin-top:8px; }
+  .mini .em { display:grid; place-content:center; background:#E4ECE8; font-size:11px; font-style:normal; color:#1F5B57; border-radius:3px; }
+  .mini .gr { display:grid; grid-template-columns:1fr 1fr; gap:5px; margin-bottom:7px; font-weight:400; } .mini .gr i { margin:0; }
+  .mini .dk { display:block; margin:-7px; padding:22px 9px; background:#1F5B57; } .mini .dk .hd { background:#fff; height:13px; margin-bottom:8px; }
+  .sw { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:14px; padding:0; list-style:none; font-size:15px; line-height:1.6; } .sw i { display:block; height:64px; border-radius:8px; border:1px solid var(--line); margin-bottom:6px; }
+  @media (max-width:520px) { .rr { grid-template-columns:84px 1fr; gap:14px; } .wave .labs { display:none; } .bars b { font-size:12px; } }
   .ask { background:#FFF3B8; padding:1px 6px; border-radius:4px; font-weight:700; }
   table { width:100%; border-collapse:collapse; margin:0 0 14px; font-size:16px; }
   td,th { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.6; }
@@ -115,7 +133,8 @@
 <button data-v="takeaway">持ち帰れるもの</button>
 <button data-v="voices">読む人が思うこと</button>
 <button data-v="teacher">理想の講師のプロファイル</button>
-<button data-v="design">LPのデザイン（新）</button>
+<button data-v="rhythm">デザインのリズム（新）</button>
+<button data-v="design">LPのデザイン（前の案）</button>
 <button data-v="taste">LPのテイスト</button>
 <button data-v="refs">参考サイト（画面とURL）</button>
 <button data-v="titles">見出しの3案</button>
@@ -460,8 +479,58 @@
 <li>事実と違う経歴や、AIで作った架空の先生の写真。1対1で会うので必ず分かり、信用をなくす。法律の問題にもなりうる</li>
 </ul></div></section>
 </div>
+<div class="view" id="v-rhythm" hidden>
+<h2>デザインのリズム</h2>
+<p>上から下まで同じ調子だと、読む人は疲れます。<b>写真で気持ちを動かす → 静かに読んでもらう</b>、をくり返す流れにします。強い山は、最初・場面・最後の3つです。</p>
+<h3>全体の波</h3>
+<p class="sub">棒が高いほど目立たせる場所、幅が広いほど長い場所です。数字はLPの順番です。</p>
+<div class="wave"><ol class="bars"><li style="flex:1"><i class="k3" style="height:120px"></i><b>1</b></li><li style="flex:0.8"><i class="k0" style="height:48px"></i><b>2</b></li><li style="flex:2"><i class="k3" style="height:120px"></i><b>3</b></li><li style="flex:0.8"><i class="k0" style="height:96px"></i><b>4</b></li><li style="flex:0.6"><i class="k0" style="height:48px"></i><b>5</b></li><li style="flex:1.8"><i class="k2" style="height:72px"></i><b>6</b></li><li style="flex:1.5"><i class="k3" style="height:96px"></i><b>7</b></li><li style="flex:0.7"><i class="k1" style="height:48px"></i><b>8</b></li><li style="flex:1"><i class="k3" style="height:96px"></i><b>9</b></li><li style="flex:0.55"><i class="k0" style="height:24px"></i><b>10</b></li><li style="flex:1"><i class="k0" style="height:24px"></i><b>11</b></li><li style="flex:0.6"><i class="k0" style="height:48px"></i><b>12</b></li><li style="flex:1.5"><i class="k2" style="height:120px"></i><b>13</b></li></ol><ol class="labs"><li style="flex:1">つかむ</li><li style="flex:0.8">共感</li><li style="flex:2">山場</li><li style="flex:1.4">納得</li><li style="flex:3.3">中身</li><li style="flex:1.7">安心</li><li style="flex:2.15">確かめる</li><li style="flex:1.5">背中を押す</li></ol></div>
+<p class="leg"><span class="k3">写真 多め</span><span class="k2">半々</span><span class="k1">少し</span><span class="k0">写真なし</span></p>
+<h3>セクションごとの狙い</h3>
+<section class="b"><div class="head"><h3>つかむ</h3><p>写真で「自分のことだ」と止まってもらう</p></div><div class="copy">
+<div class="rr"><div class="mini" aria-hidden="true"><i class="im" style="height:96px;background-image:url(lp/img/work.jpg);background-position:60% 20%"></i><i class="hd"></i><i class="hd"></i><i class="ln" style="width:92%"></i><i class="bt"></i></div><div><h4>1. 最初の画面</h4><p class="tg"><span class="k3">写真 多め</span>強さ ●●●●●　長さ 約1画面</p><p><b>狙い</b> 指を止める。「稼ぐ」系ではないと一目で伝える</p><p><b>見せ方</b> 写真を画面いっぱいに1枚だけ。言葉は「お願いだから、辞めないで。」とボタンだけに絞る</p><p><b>読む人の気持ち</b> 「あ、いいな。何だろう」</p></div></div>
+</div></section>
+<section class="b"><div class="head"><h3>共感</h3><p>写真を消して、ゆっくり読んでもらう</p></div><div class="copy">
+<div class="rr"><div class="mini" aria-hidden="true"><i class="hd"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:96%"></i><i class="ln" style="width:70%"></i></div><div><h4>2. こんな気持ち、ありませんか</h4><p class="tg"><span class="k0">写真なし</span>強さ ●●○○○　長さ 約0.8画面</p><p><b>狙い</b> 「私のことだ」と思ってもらう</p><p><b>見せ方</b> 写真なし。余白を広く、短い3行を大きめの字で</p><p><b>読む人の気持ち</b> 「そうそう、それ」</p></div></div>
+</div></section>
+<section class="b"><div class="head"><h3>山場</h3><p>認められる瞬間を、写真で味わってもらう</p></div><div class="copy">
+<div class="rr"><div class="mini" aria-hidden="true"><i class="im" style="height:62px;background-image:url(lp/img/town.jpg);background-position:50% 30%"></i><i class="hd"></i><i class="ln" style="width:92%"></i><i class="im" style="height:62px;background-image:url(lp/img/work.jpg);background-position:60% 20%"></i><i class="hd"></i><i class="ln" style="width:92%"></i></div><div><h4>3. こんな場面（職場・ご近所）</h4><p class="tg"><span class="k3">写真 多め</span>強さ ●●●●●　長さ 約2画面</p><p><b>狙い</b> このLPの山場。なりたい自分を思い浮かべてもらう</p><p><b>見せ方</b> 写真を大きく2枚。言われたひと言を、写真のすぐ下に大きく置く</p><p><b>読む人の気持ち</b> 「こう言われたら、うれしい」</p></div></div>
+</div></section>
+<section class="b"><div class="head"><h3>納得</h3><p>気持ちが動いたところで、理由を伝える</p></div><div class="copy">
+<div class="rr"><div class="mini" aria-hidden="true"><b class="dk"><i class="hd"></i><i class="hd"></i><i class="hd"></i></b></div><div><h4>4. AIに足りないのは、あなたの経験</h4><p class="tg"><span class="k0">写真なし</span>強さ ●●●●○　長さ 約0.8画面</p><p><b>狙い</b> 年齢を、弱みから強みに変える</p><p><b>見せ方</b> 色のついた地に、言葉だけを大きく。ページの中でいちばん文字が大きい場所</p><p><b>読む人の気持ち</b> 「経験が活きるんだ」</p></div></div>
+<div class="rr"><div class="mini" aria-hidden="true"><i class="hd"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:96%"></i></div><div><h4>5. 「稼ぐ」ためのAIではありません</h4><p class="tg"><span class="k0">写真なし</span>強さ ●●○○○　長さ 約0.6画面</p><p><b>狙い</b> 警戒を解く</p><p><b>見せ方</b> 写真なし。3〜4行で短く終える</p><p><b>読む人の気持ち</b> 「怪しくなさそう」</p></div></div>
+</div></section>
+<section class="b"><div class="head"><h3>中身</h3><p>何をするのか、目で見て分かるように</p></div><div class="copy">
+<div class="rr"><div class="mini" aria-hidden="true"><i class="im" style="height:54px;background-image:url(lp/img/lesson.jpg);background-position:50% 30%"></i><i class="hd"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:96%"></i><i class="ln" style="width:70%"></i><i class="ln" style="width:90%"></i><i class="bt"></i></div><div><h4>6. 無料60分 個別レッスンの中身</h4><p class="tg"><span class="k2">写真と文字 半々</span>強さ ●●●○○　長さ 約1.8画面</p><p><b>狙い</b> 「何をされるんだろう」という不安をなくす</p><p><b>見せ方</b> レッスン中の写真を1枚。続けて、持ち帰れる3つと流れを番号で</p><p><b>読む人の気持ち</b> 「これならできそう」</p></div></div>
+<div class="rr"><div class="mini" aria-hidden="true"><b class="gr"><i class="em" style="height:38px">チラシ</i><i class="em" style="height:38px">貼り紙</i><i class="em" style="height:38px">しおり</i><i class="em" style="height:38px">手順書</i></b><i class="ln" style="width:92%"></i><i class="ln" style="width:84%"></i><i class="bt"></i></div><div><h4>7. こんなことに挑戦できます</h4><p class="tg"><span class="k3">写真 多め</span>強さ ●●●●○　長さ 約1.5画面</p><p><b>狙い</b> 「これをやってみたい」を1つ見つけてもらう</p><p><b>見せ方</b> 人の写真ではなく、できあがる物の見本（チラシ、貼り紙、旅のしおりなど）を並べる</p><p><b>読む人の気持ち</b> 「これ、作ってみたい」</p></div></div>
+</div></section>
+<section class="b"><div class="head"><h3>安心</h3><p>声の大きさを落として、不安を1つずつほどく</p></div><div class="copy">
+<div class="rr"><div class="mini" aria-hidden="true"><i class="im" style="height:34px;background-image:url(lp/img/home.jpg);background-position:80% 60%"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:96%"></i><i class="ln" style="width:70%"></i></div><div><h4>8. はじめての方へ</h4><p class="tg"><span class="k1">写真 少し</span>強さ ●●○○○　長さ 約0.7画面</p><p><b>狙い</b> 「ついていけるかな」に答える</p><p><b>見せ方</b> 手元の写真を小さく1枚。あとは短い箇条書き</p><p><b>読む人の気持ち</b> 「聞いても恥ずかしくない」</p></div></div>
+<div class="rr"><div class="mini" aria-hidden="true"><i class="em" style="height:70px">顔写真</i><i class="hd"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:92%"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:96%"></i></div><div><h4>9. 教える人</h4><p class="tg"><span class="k3">写真 多め</span>強さ ●●●●○　長さ 約1画面</p><p><b>狙い</b> 「この人なら聞けそう」と思ってもらう。申し込みの決め手になりやすい</p><p><b>見せ方</b> 顔写真を大きく。本人の言葉を手紙のように。肩書きは小さく</p><p><b>読む人の気持ち</b> 「この人なら大丈夫そう」</p></div></div>
+</div></section>
+<section class="b"><div class="head"><h3>確かめる</h3><p>読みたい人だけが読む。目立たせない</p></div><div class="copy">
+<div class="rr"><div class="mini" aria-hidden="true"><i class="ln" style="width:92%"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:96%"></i></div><div><h4>10. レッスンのあとについて</h4><p class="tg"><span class="k0">写真なし</span>強さ ●○○○○　長さ 約0.4画面</p><p><b>狙い</b> 有料の案内があることを、先に正直に伝える</p><p><b>見せ方</b> 2行だけ</p><p><b>読む人の気持ち</b> 「隠していないんだな」</p></div></div>
+<div class="rr"><div class="mini" aria-hidden="true"><i class="ln" style="width:92%"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:96%"></i><i class="ln" style="width:70%"></i><i class="ln" style="width:90%"></i><i class="ln" style="width:60%"></i></div><div><h4>11. よくある質問</h4><p class="tg"><span class="k0">写真なし</span>強さ ●○○○○　長さ 約1画面</p><p><b>狙い</b> 最後の引っかかりを取る</p><p><b>見せ方</b> 閉じた状態で並べる。写真も色もなし</p><p><b>読む人の気持ち</b> 「うん、大丈夫」</p></div></div>
+<div class="rr"><div class="mini" aria-hidden="true"><i class="ln" style="width:92%"></i><i class="ln" style="width:84%"></i><i class="ln" style="width:96%"></i><i class="ln" style="width:70%"></i></div><div><h4>12. 申し込みの流れ</h4><p class="tg"><span class="k0">写真なし</span>強さ ●●○○○　長さ 約0.6画面</p><p><b>狙い</b> 「押したらどうなるか」を見せる</p><p><b>見せ方</b> 4つの手順を番号だけで</p><p><b>読む人の気持ち</b> 「簡単だ」</p></div></div>
+</div></section>
+<section class="b"><div class="head"><h3>背中を押す</h3><p>最初の気持ちに戻って、申し込んでもらう</p></div><div class="copy">
+<div class="rr"><div class="mini" aria-hidden="true"><i class="im" style="height:60px;background-image:url(lp/img/home.jpg);background-position:80% 30%"></i><i class="hd"></i><i class="ln" style="width:92%"></i><i class="em" style="height:44px">カレンダー</i><i class="bt"></i></div><div><h4>13. 最後のひと言と、申し込み</h4><p class="tg"><span class="k2">写真と文字 半々</span>強さ ●●●●●　長さ 約1.5画面</p><p><b>狙い</b> 申し込んでもらう</p><p><b>見せ方</b> 「あなたがいてくれて、よかった」を写真と一緒に。すぐ下にカレンダー</p><p><b>読む人の気持ち</b> 「やってみよう」</p></div></div>
+</div></section>
+
+<h3>前のデザインから離すところ</h3>
+<table><tr><th></th><th>前の案</th><th>次の案</th></tr>
+<tr><th>色</th><td>濃いピンクと赤、紺、緑</td><td>ピンクと赤はなし。深い青緑を1色だけ</td></tr>
+<tr><th>写真</th><td>丸い一言を重ねる。小さめに何枚も</td><td>重ねない。大きく少なく、言葉は写真の下に</td></tr>
+<tr><th>地</th><td>水玉の模様</td><td>無地。色の面で区切る</td></tr>
+<tr><th>見出し</th><td>太い字と点線</td><td>点線なし。字の大きさと余白で見せる</td></tr>
+<tr><th>ボタン</th><td>黒ふちのピンク</td><td>ふちなしの青緑</td></tr>
+<tr><th>例の見せ方</th><td>仕事は紺、暮らしは緑の表</td><td>できあがる物の見本を並べる</td></tr></table>
+<h3>次の案の色</h3>
+<ul class="sw"><li><i style="background:#FBF9F4"></i><b>白に近い生成り</b><br>全体の地</li><li><i style="background:#2B2A27"></i><b>墨</b><br>文字</li><li><i style="background:#1F5B57"></i><b>深い青緑</b><br>ボタン、4番の地</li><li><i style="background:#E4ECE8"></i><b>うすい青緑</b><br>静かな区切り</li><li><i style="background:#D8A23C"></i><b>からし</b><br>ごく小さな目印だけ</li></ul>
+</div>
 <div class="view" id="v-design" hidden>
-<h2>LPのデザイン</h2>
+<h2>LPのデザイン（前の案）</h2>
+<p><b>参考サイトに似すぎていること、ピンクがちかちかすることから、作り直します。</b>次の案は「デザインのリズム」のタブをもとに作ります。</p>
 <p>選んだ「5. ハルメク」と「10. ハロー！パソコン教室」の雰囲気で、LP全体を作りました。下はスマホで見たときの画面で、中を上下に動かせます。</p>
 <p><a class="btn" href="lp/index.html" target="_blank" rel="noopener">大きい画面で開く</a></p>
 <iframe src="lp/index.html" title="LPのデザイン（スマホの幅）" loading="lazy" style="display:block;width:100%;max-width:392px;height:780px;margin:18px auto;border:8px solid #2b2622;border-radius:30px;background:#fff"></iframe>
