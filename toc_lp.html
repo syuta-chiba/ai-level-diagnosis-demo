@@ -603,12 +603,26 @@ function draw(){
 }
 try{const k=(localStorage.getItem('toc_pick')||'').split(','); boxes.forEach(b=>b.checked=k.includes(b.value));}catch(e){}
 boxes.forEach(b=>b.onchange=()=>{sent.textContent=''; draw(); try{localStorage.setItem('toc_pick',chosen().map(x=>x.value).join(','));}catch(e){}});
-btn.onclick=()=>{
-  const c=chosen().map(b=>b.value).join(',');
-  const u='https://github.com/syuta-chiba/ai-customer-journey/issues/new?title='+encodeURIComponent('LPの選択: '+c)
-    +'&body='+encodeURIComponent(chosen().map(b=>'- '+b.value+'. '+b.dataset.n).join('\n'));
-  window.open(u,'_blank','noopener');
-  sent.textContent='開いたGitHubの画面で、緑のボタン（Create）を押すと届きます。番号: '+c;
+const PICK='https://abacus.jasoncameron.dev/hit/toclp-2cd3a280791d5f89/';
+const hit=async k=>{
+  for(let t=0;t<3;t++){
+    const res=await fetch(PICK+k);
+    if(res.ok) return (await res.json()).value;
+    if(res.status!==429) break;
+    await new Promise(f=>setTimeout(f,10000)); // 10秒に30回までの決まり
+  }
+  throw new Error('send');
+};
+btn.onclick=async()=>{
+  const c=chosen().map(b=>b.value);
+  btn.disabled=true; sent.textContent='送っています…';
+  try{
+    const n=await hit('send');
+    for(const v of c) await hit('s'+n+'-'+v);
+    await hit('s'+n+'-done');
+    sent.textContent='送信しました: '+c.join('、');
+  }catch(e){ sent.textContent='送れませんでした。もう一度押すか、この番号を伝えてください: '+c.join('、'); }
+  btn.disabled=!chosen().length;
 };
 draw();
 </script>
