@@ -35,9 +35,28 @@
   .steps li:last-child { margin-bottom:14px; }
   .q dt small { display:inline-block; margin-left:6px; font-weight:400; font-size:14px; color:var(--sub); }
   .q dd { margin-top:2px; }
-  main:has(#v-taste:not([hidden])) { max-width:1140px; }
+  main:has(#v-taste:not([hidden])), main:has(#v-refs:not([hidden])) { max-width:1140px; }
+  .pick { display:flex; gap:10px; align-items:center; margin:0 0 8px; padding:8px 12px; background:var(--card); border:2px solid var(--line); border-radius:12px; font-size:17px; font-weight:700; line-height:1.4; cursor:pointer; }
+  .pick input { flex:none; width:26px; height:26px; margin:0; accent-color:var(--main); }
+  .pick:has(input:checked) { border-color:var(--main); background:var(--tint); }
+  .pick:focus-within { outline:3px solid #2B6CB0; outline-offset:2px; }
+  .refs { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:26px 18px; margin:0 0 30px; }
+  .refs img { display:block; width:100%; height:560px; object-fit:cover; object-position:top; border:1px solid var(--line); border-radius:12px; }
+  .refs p { margin:6px 0 0; font-size:15px; line-height:1.6; }
+  #send { position:fixed; right:18px; top:50%; transform:translateY(-50%); z-index:2; width:206px; padding:16px; background:#fff; border:2px solid var(--main); border-radius:16px; box-shadow:0 4px 18px rgba(60,30,20,.18); font-size:15px; line-height:1.5; }
+  #send[hidden] { display:none; }
+  #send ul { margin:6px 0 10px; padding:0; list-style:none; max-height:40vh; overflow:auto; } #send li { margin:0 0 4px; font-weight:700; }
+  #send button { width:100%; padding:13px 6px; border:0; border-radius:999px; background:var(--main); color:#fff; font:inherit; font-size:17px; font-weight:700; cursor:pointer; }
+  #send button:disabled { background:#B9ACA4; cursor:default; }
+  #send p { margin:8px 0 0; }
+  @media (min-width:901px) { .page:has(#v-taste:not([hidden])), .page:has(#v-refs:not([hidden])) { padding-right:236px; } }
+  @media (max-width:900px) {
+    #send { top:auto; bottom:12px; right:10px; transform:none; width:170px; padding:10px; }
+    #send ul { max-height:84px; margin:2px 0 6px; font-size:13px; }
+    .page:has(#v-taste:not([hidden])), .page:has(#v-refs:not([hidden])) { padding-bottom:190px; }
+  }
   .tastes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:22px 0 10px; align-items:start; }
-  @media (max-width:1050px) { .tastes { grid-template-columns:minmax(0,400px); justify-content:center; } }
+  @media (max-width:1320px) { .tastes { grid-template-columns:minmax(0,400px); justify-content:center; } }
   .tastes h3 { margin:0 0 8px; font-size:19px; line-height:1.5; }
   .fv { overflow:hidden; border:1px solid var(--line); border-radius:14px; text-align:center; line-height:1.6; }
   .fv p { margin:0; } .fv .ph { display:flex; align-items:center; justify-content:center; padding:14px; font-size:14px; }
@@ -95,6 +114,7 @@
 <button data-v="voices">読む人が思うこと</button>
 <button data-v="teacher">理想の講師のプロファイル</button>
 <button data-v="taste">LPのテイスト</button>
+<button data-v="refs">参考サイトの画面</button>
 <button data-v="titles">見出しの3案</button>
 <button data-v="notes">気をつけること</button>
 </nav>
@@ -439,15 +459,15 @@
 </div>
 <div class="view" id="v-taste" hidden>
 <h2>LPのテイスト 3案</h2>
-<p>40〜60代がなじんでいるサイトを、AI以外の分野から集めました（健康、習い事、雑誌、無料相談など。画面を見たのは約30サイト）。雰囲気は大きく3つに分かれます。<b>同じ内容を、3つの雰囲気で試作しました。</b></p>
+<p>40〜60代がなじんでいるサイトを、AI以外の分野から集めました（健康、習い事、雑誌、無料相談など。画面を見たのは約30サイト）。雰囲気は大きく3つに分かれます。<b>同じ内容を、3つの雰囲気で試作しました。</b>近いものにチェックを入れて、右の「送信」を押してください（いくつでも選べます。おすすめはB）。</p>
 <div class="tastes">
-<div><h3>A. 元気でにぎやか</h3>
+<div><label class="pick"><input type="checkbox" value="A" data-n="元気でにぎやか">A. 元気でにぎやか</label>
 <div class="fv ta"><p class="wk">はじめての方 大歓迎</p><p class="h">「お願いだから、<br>辞めないで。」</p><p class="bx">無料60分<br>個別レッスン<small>土日〇　平日の夜〇　スマホ〇</small></p><div class="ph">写真: 笑顔でスマホを見る同年代の人</div><span class="bt">空いている日時を見る ›</span><p class="ok">お顔は映さなくてもOK！</p></div>
 </div>
-<div><h3>B. あたたかい雑誌風（おすすめ）</h3>
+<div><label class="pick"><input type="checkbox" value="B" data-n="あたたかい雑誌風">B. あたたかい雑誌風</label>
 <div class="fv tb"><div class="ph">写真: 明るい居間で、パソコンを見て<br>うれしそうな同年代の人</div><p class="h">「お願いだから、<br>辞めないで。」</p><p class="s">職場でも、家族や友達にも、<br>頼りにされる人へ。AIと一緒に。</p><p class="f">無料60分 個別レッスン</p><span class="bt">空いている日時を見る ›</span><p class="ok">土日〇　平日の夜〇　お顔は映さなくて大丈夫</p></div>
 </div>
-<div><h3>C. すっきり上品</h3>
+<div><label class="pick"><input type="checkbox" value="C" data-n="すっきり上品">C. すっきり上品</label>
 <div class="fv tc"><p class="h">「お願いだから、<br>辞めないで。」</p><p class="s">職場でも、家族や友達にも、<br>頼りにされる人へ。AIと一緒に。</p><div class="ph">写真: 自宅で画面ごしに<br>先生と話している人</div><p class="f">無料60分 個別レッスン</p><span class="bt">空いている日時を見る ›</span><p class="ok">土日〇　平日の夜〇　お顔は映さなくて大丈夫</p></div>
 </div>
 </div>
@@ -477,6 +497,23 @@
 </ul></div></section>
 <p class="sub">近い内容のページ: <a href="https://www.hello-pc.net/ai_kouza/" target="_blank" rel="noopener">ハロー！パソコン教室「初心者のためのAI講座」</a>。「仕事で必要」「暮らしで使いたい」を1ページで両立させている。競合になりうるので、見た目や言い回しは似せない。</p>
 </div>
+<div class="view" id="v-refs" hidden>
+<h2>参考サイトの画面</h2>
+<p>「この雰囲気、いいな」と思うものにチェックを入れて、右の「送信」を押してください。いくつでも選べます。</p>
+<div class="refs">
+<div><label class="pick"><input type="checkbox" value="1" data-n="カーブス トップ">1. カーブス トップ</label><img src="taste/curves_sp.jpg" alt="カーブス トップの画面" loading="lazy"><p>A。「初心者大歓迎」の若葉マーク、緑の大きなボタン<br><a href="https://www.curves.co.jp/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+<div><label class="pick"><input type="checkbox" value="2" data-n="カーブス 無料体験">2. カーブス 無料体験</label><img src="taste/curves_taiken_sp.jpg" alt="カーブス 無料体験の画面" loading="lazy"><p>A。下のほうに、会話の形の体験記がある<br><a href="https://www.curves.co.jp/cvhp_campaign_form/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+<div><label class="pick"><input type="checkbox" value="3" data-n="おうちでカーブス">3. おうちでカーブス</label><img src="taste/curves_ouchi_sp.jpg" alt="おうちでカーブスの画面" loading="lazy"><p>C。自宅で画面ごしに教わる写真<br><a href="https://www.curves.co.jp/ouchi/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+<div><label class="pick"><input type="checkbox" value="4" data-n="きくち体操">4. きくち体操</label><img src="taste/kikuchi_sp.jpg" alt="きくち体操の画面" loading="lazy"><p>B。先生の顔とひと言が最初に出る<br><a href="https://kikuchi-taisou.com/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+<div><label class="pick"><input type="checkbox" value="5" data-n="ハルメク">5. ハルメク</label><img src="taste/halmek_sp.jpg" alt="ハルメクの画面" loading="lazy"><p>B。生成りの地に、濃いピンクのボタン<br><a href="https://magazine.halmek.co.jp/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+<div><label class="pick"><input type="checkbox" value="6" data-n="ベターホーム">6. ベターホーム</label><img src="taste/betterhome_sp.jpg" alt="ベターホームの画面" loading="lazy"><p>B。手描きの吹き出し、紙のような地<br><a href="https://www.betterhome.jp/school/beginner/experience/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+<div><label class="pick"><input type="checkbox" value="7" data-n="大人の休日倶楽部">7. 大人の休日倶楽部</label><img src="taste/otona_sp.jpg" alt="大人の休日倶楽部の画面" loading="lazy"><p>BとCの間。余白が広く、「大人」と呼びかける<br><a href="https://www.jreast.co.jp/otona/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+<div><label class="pick"><input type="checkbox" value="8" data-n="リオネット補聴器">8. リオネット補聴器</label><img src="taste/rionet_trial_sp.jpg" alt="リオネット補聴器の画面" loading="lazy"><p>C。相談中の写真、手書きの手紙<br><a href="https://www.rionet.jp/cp/trial/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+<div><label class="pick"><input type="checkbox" value="9" data-n="ドモホルンリンクル">9. ドモホルンリンクル</label><img src="taste/domo_sample_sp.jpg" alt="ドモホルンリンクルの画面" loading="lazy"><p>C。ボタンのすぐ下で「セールスの電話はしない」<br><a href="https://www.saishunkan.co.jp/domo/sample/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+<div><label class="pick"><input type="checkbox" value="10" data-n="ハロー！パソコン教室">10. ハロー！パソコン教室</label><img src="taste/hellopc_ai_sp.jpg" alt="ハロー！パソコン教室の画面" loading="lazy"><p>内容が近いページ。写真に本人の一言を重ねる<br><a href="https://www.hello-pc.net/ai_kouza/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
+</div>
+<p class="sub">画面は各社のサイトを2026年12月23日に撮ったもので、雰囲気の検討のために小さく載せています。権利は各社にあります。</p>
+</div>
 <div class="view" id="v-titles" hidden>
 <h2>最初の画面の見出し、3つの案</h2>
 <table>
@@ -497,6 +534,12 @@
 </ul>
 </div>
 </main></div>
+<aside id="send" hidden aria-label="選んだもの">
+<div>選んだもの</div>
+<ul id="picked"></ul>
+<button type="button" id="sendBtn">送信</button>
+<p id="sent" role="status"></p>
+</aside>
 <script>
 // 見出しの一覧は、くわしい構成の各ブロック（data-h と役割）から作る
 document.querySelectorAll('section.b[data-h]').forEach((s,i)=>{
@@ -512,10 +555,33 @@ function show(){
   const v=block?'detail':(document.getElementById('v-'+h)?h:'outline');
   document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
   document.querySelectorAll('.side button').forEach(e=>e.dataset.v===v?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+  document.getElementById('send').hidden=!(v==='taste'||v==='refs');
   if(block) document.getElementById(h).scrollIntoView(); else scrollTo(0,0);
 }
 document.querySelectorAll('.side button').forEach(e=>e.onclick=()=>{location.hash=e.dataset.v;});
 addEventListener('hashchange',show); show();
+// 選んだ番号（A〜C、1〜10）だけを送る。名前や文章は送らない
+const boxes=[...document.querySelectorAll('.pick input')], btn=document.getElementById('sendBtn'), sent=document.getElementById('sent');
+const chosen=()=>boxes.filter(b=>b.checked);
+function draw(){
+  const ul=document.getElementById('picked'); ul.textContent='';
+  chosen().forEach(b=>{const li=document.createElement('li'); li.textContent=b.value+'. '+b.dataset.n; ul.append(li);});
+  if(!chosen().length){const li=document.createElement('li'); li.style.fontWeight=400; li.textContent='まだありません'; ul.append(li);}
+  btn.disabled=!chosen().length;
+}
+try{const k=(localStorage.getItem('toc_pick')||'').split(','); boxes.forEach(b=>b.checked=k.includes(b.value));}catch(e){}
+boxes.forEach(b=>b.onchange=()=>{sent.textContent=''; draw(); try{localStorage.setItem('toc_pick',chosen().map(x=>x.value).join(','));}catch(e){}});
+btn.onclick=async()=>{
+  const c=chosen().map(b=>b.value).join(',');
+  btn.disabled=true; sent.textContent='送っています…';
+  try{
+    const res=await fetch('https://ntfy.sh/sel-a7c379287b75f728c954',{method:'POST',body:c});
+    if(!res.ok) throw 0;
+    sent.textContent='送信しました: '+c;
+  }catch(e){ sent.textContent='送れませんでした。この番号を伝えてください: '+c; }
+  btn.disabled=false;
+};
+draw();
 </script>
 </body>
 </html>
