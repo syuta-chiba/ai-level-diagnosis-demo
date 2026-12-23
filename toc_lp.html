@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LP構成案 — 必要とされる人になるAIレッスン</title>
+<style>
+  :root { --ink:#2B2320; --sub:#6A5D57; --bg:#F7F3EE; --card:#FFFFFF; --line:#E2D9D0; --main:#A63D2F; --tint:#FAE9E3; }
+  * { box-sizing:border-box; }
+  html { -webkit-text-size-adjust:100%; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI","Meiryo",sans-serif; font-size:17px; line-height:1.8; }
+  main { max-width:760px; margin:0 auto; padding:32px 18px 72px; }
+  h1 { margin:0 0 10px; font-size:29px; line-height:1.4; }
+  h2 { margin:52px 0 14px; font-size:23px; line-height:1.45; }
+  p { margin:0 0 12px; }
+  .sub { color:var(--sub); font-size:15px; }
+  .flow { display:flex; flex-wrap:wrap; gap:8px; padding:0; margin:20px 0 0; list-style:none; }
+  .flow li { flex:1 1 130px; padding:10px 12px; background:var(--card); border:1px solid var(--line); border-radius:10px; font-size:15px; line-height:1.5; }
+  .flow b { display:block; font-size:16px; }
+  .flow .now { background:var(--main); color:#fff; border-color:var(--main); }
+  section.b { margin:0 0 18px; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .head { padding:14px 18px; background:#EFE7DE; }
+  .head h3 { margin:0; font-size:18px; line-height:1.5; }
+  .head p { margin:2px 0 0; font-size:15px; color:var(--sub); line-height:1.6; }
+  .copy { padding:20px 18px 10px; }
+  .big { font-size:29px; font-weight:800; line-height:1.4; color:var(--main); }
+  .mid { font-size:21px; font-weight:700; line-height:1.5; }
+  .btn { display:block; margin:14px 0; padding:14px; border-radius:999px; background:var(--main); color:#fff; font-weight:700; text-align:center; line-height:1.4; }
+  ul,ol { margin:0 0 14px; padding-left:1.4em; } li { margin-bottom:6px; }
+  .ask { background:#FFF3B8; padding:1px 6px; border-radius:4px; font-weight:700; }
+  table { width:100%; border-collapse:collapse; margin:0 0 14px; font-size:16px; }
+  td,th { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.6; }
+  td:first-child { white-space:nowrap; font-weight:700; }
+  dt { font-weight:700; } dd { margin:0 0 14px; }
+
+  .side { position:fixed; inset:0 auto 0 0; width:210px; padding:28px 14px; background:#EFE7DE; border-right:1px solid var(--line); }
+  .side button { display:block; width:100%; margin:0 0 6px; padding:11px 14px; border:0; border-radius:10px; background:none; color:inherit; font:inherit; font-size:16px; line-height:1.4; text-align:left; cursor:pointer; }
+  .side button:hover { background:#E3D7CB; }
+  .side button[aria-current="page"] { background:var(--main); color:#fff; font-weight:700; }
+  .page { margin-left:210px; }
+  .view[hidden] { display:none; }
+  .view > h2:first-child { margin-top:0; }
+  section.b { scroll-margin-top:20px; }
+  .outline { list-style:none; margin:0; padding:0; background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; }
+  .outline li { margin:0; border-bottom:1px solid var(--line); } .outline li:last-child { border:0; }
+  .outline a { display:flex; gap:14px; padding:14px 18px; color:inherit; text-decoration:none; }
+  .outline a:hover { background:var(--tint); }
+  .outline .n { flex:none; width:1.6em; font-weight:700; color:var(--main); text-align:right; }
+  .outline b { display:block; font-size:19px; line-height:1.5; }
+  .outline small { display:block; font-size:14px; color:var(--sub); line-height:1.6; }
+  @media (max-width:760px) {
+    .side { position:sticky; top:0; z-index:1; width:auto; display:flex; gap:6px; overflow-x:auto; padding:8px 10px; border-right:0; border-bottom:1px solid var(--line); }
+    .side button { width:auto; flex:none; margin:0; padding:8px 12px; font-size:15px; }
+    .page { margin-left:0; } section.b { scroll-margin-top:70px; }
+  }
+</style>
+</head>
+<body>
+<nav class="side" aria-label="表示の切り替え">
+<button data-v="outline">見出しだけ</button>
+<button data-v="detail">くわしい構成</button>
+<button data-v="titles">見出しの3案</button>
+<button data-v="notes">気をつけること</button>
+</nav>
+<div class="page"><main>
+<div class="view" id="v-outline">
+<h1>LP構成案<br>「必要とされる人」になるAIレッスン</h1>
+<p>40〜60代の会社員・パートの方向け。このLPのゴールは、<b>無料の60分レッスンに申し込んでもらうこと</b>だけです。</p>
+<p class="sub">下書きです。文言はすべて案で、<span class="ask">黄色</span>は決まっていないところ、確かめが要るところです。</p>
+<ul class="flow">
+  <li><b>インスタ広告</b>気持ちで止める</li>
+  <li class="now"><b>LP（このページ）</b>無料レッスンに申し込む</li>
+  <li><b>無料レッスン 60分</b>1つ作って、続けたくなる</li>
+  <li><b>サポート付きレッスン</b>10万〜12万円</li>
+</ul>
+
+<h2>見出しだけの構成</h2>
+<p class="sub">LPに出る見出しを、上から順に並べたものです。押すと、くわしい中身へ移ります。</p>
+<ol class="outline" id="outline"></ol>
+</div>
+<div class="view" id="v-detail" hidden>
+<h2>LPの中身（上から順に）</h2>
+
+<section class="b" id="b1" data-h="「お願いだから、辞めないで。」会社でそう言われる人を、AIと一緒に目指しませんか。"><div class="head"><h3>1. 最初の画面</h3><p>役割: 「稼ぐ」系の広告とは違う、と一目で伝える</p></div><div class="copy">
+<p class="big">「お願いだから、<br>辞めないで。」</p>
+<p class="mid">会社でそう言われる人を、<br>AIと一緒に目指しませんか。</p>
+<p>40代・50代・60代からのAI　無料60分レッスン<br>オンライン（Zoom）／パソコンが苦手でも大丈夫</p>
+<span class="btn">無料レッスンに申し込む</span>
+<p class="sub">写真: 職場で、同僚が画面をのぞき込んで驚いている。本人は少し照れて笑っている。</p>
+</div></section>
+
+<section class="b" id="b2" data-h="こんな気持ち、ありませんか"><div class="head"><h3>2. こんな気持ち、ありませんか</h3><p>役割: 「自分のことだ」と思ってもらう</p></div><div class="copy">
+<ul>
+<li>長く働いてきたのに、最近「ありがとう」と言われていない</li>
+<li>新しいことは、いつも若い人に話がいく</li>
+<li>「自分がいなくても回る」と、ふと思うことがある</li>
+<li>AIが気になっているけれど、いまさら人に聞けない</li>
+</ul>
+<p>まだ、役に立ちたい。頼りにされたい。<br>その気持ちは、何歳になっても自然なものです。</p>
+</div></section>
+
+<section class="b" id="b3" data-h="「え、今ってこんなのもできるの？ これ、あなたが作ったの？」"><div class="head"><h3>3. たとえば、こんな場面</h3><p>役割: 認められる瞬間を思い浮かべてもらう。このLPの山場</p></div><div class="copy">
+<p>「社長、お店のチラシ、AIで作ってみてもいいですか？」</p>
+<p>そう聞いて、作ったチラシを見せた日。</p>
+<p class="mid">「え、今ってこんなのもできるの？<br>これ、あなたが作ったの？」</p>
+<p>次の週には「これもお願いできる？」と声がかかる。<br>変わったのは、AIを1つ使えるようになったことだけです。</p>
+<p class="sub"><span class="ask">要確認</span> 人から聞いた話をもとにした「たとえば」の場面。実話として載せるなら、本人の許可と事実の確認が必要です。</p>
+</div></section>
+
+<section class="b" id="b4" data-h="AIに足りないのは、あなたの経験です。"><div class="head"><h3>4. なぜ、今のあなたにAIなのか</h3><p>役割: 年齢を弱みから強みに変える</p></div><div class="copy">
+<p class="mid">AIに足りないのは、<br>あなたの経験です。</p>
+<p>AIは文章も画像も作れます。でも、お客様が何を喜ぶか、社長が何を気にするか、この職場で何に困っているかは知りません。</p>
+<p>それを知っているのは、長く働いてきたあなたです。<br><b>現場の経験 × AI</b> で、できることが増えます。</p>
+</div></section>
+
+<section class="b" id="b5" data-h="「稼ぐ」ためのAIではありません"><div class="head"><h3>5. 「稼ぐ」ためのAIではありません</h3><p>役割: 競合との違いをはっきりさせ、警戒を解く</p></div><div class="copy">
+<p>副業の話も、「月◯万円」の話もしません。<br>お伝えするのは、<b>今の職場で「助かったよ」と言われるための使い方</b>です。</p>
+<ul>
+<li>店のチラシ、ポスター、お知らせの貼り紙</li>
+<li>お客様への案内文や、言いにくいメールの下書き</li>
+<li>会議のメモのまとめ、手順書づくり</li>
+</ul>
+</div></section>
+
+<section class="b" id="b6" data-h="60分で、職場で見せられるものを1つ作ります。"><div class="head"><h3>6. 無料レッスン 60分の中身</h3><p>役割: 「何をするか」を見せて、申し込みの不安をなくす</p></div><div class="copy">
+<p class="mid">60分で、職場で見せられるものを<br>1つ作ります。</p>
+<table>
+<tr><td>0〜10分</td><td>AIにできること、できないこと</td></tr>
+<tr><td>10〜45分</td><td>一緒に手を動かして、チラシか貼り紙を1枚作る</td></tr>
+<tr><td>45〜55分</td><td>職場での見せ方。上司へのひと言と、気をつけること（会社の許可、個人情報）</td></tr>
+<tr><td>55〜60分</td><td>質問と、続けたい方へのご案内</td></tr>
+</table>
+<p><b>お持ち帰り:</b> 作った1枚／そのまま使えるAIへの頼み方／上司に許可をもらうときのひと言</p>
+<span class="btn">無料レッスンに申し込む</span>
+<p class="sub"><span class="ask">要決定</span> 1対1か少人数か、生の授業か録画か。手厚さが売りなので、生の少人数（3〜5人）を推します。</p>
+</div></section>
+
+<section class="b" id="b7" data-h="ついていけるか、心配な方へ"><div class="head"><h3>7. ついていけるか、心配な方へ</h3><p>役割: いちばん大きい不安「自分にできるか」に答える</p></div><div class="copy">
+<ul>
+<li>Zoomのつなぎ方から、事前にご案内します</li>
+<li>画面を一緒に見ながら、手が止まったところで待ちます</li>
+<li>同じことを何度聞いても大丈夫です</li>
+<li>専門用語は使いません</li>
+</ul>
+</div></section>
+
+<section class="b" id="b8" data-h="教える人"><div class="head"><h3>8. 教える人</h3><p>役割: 「この人なら聞けそう」と思ってもらう</p></div><div class="copy">
+<p><span class="ask">要決定</span> 顔写真、名前、経歴、なぜこのレッスンを始めたか。実績の数字より人柄を前に出します。</p>
+<p class="sub">受講者の声は、集まってからこの下に足します。最初の数人に無料レッスンの感想をもらうのが近道です。</p>
+</div></section>
+
+<section class="b" id="b9" data-h="レッスンのあとについて"><div class="head"><h3>9. レッスンのあとについて</h3><p>役割: 有料の案内があることを先に伝え、あとの不信感を防ぐ</p></div><div class="copy">
+<p>最後に、続けて学びたい方へ、有料のサポート付きレッスンをご案内します。申し込むかどうかは自由です。無料レッスンだけでも歓迎です。</p>
+<table>
+<tr><th></th><th>教材で一人で学ぶ講座</th><th>サポート付きレッスン</th></tr>
+<tr><td>進め方</td><td>自分のペースで一人で</td><td>Zoomで一緒に</td></tr>
+<tr><td>題材</td><td>決まった課題</td><td>あなたの職場の仕事</td></tr>
+<tr><td>困ったとき</td><td>自分で調べる、文字で質問</td><td>画面を見せて、その場で聞ける</td></tr>
+</table>
+<p class="sub">他社の名前は出しません。<span class="ask">要決定</span> 回数、期間、レッスン以外の質問対応、価格。価格は、LPには書かずレッスンの中で伝える案です。</p>
+</div></section>
+
+<section class="b" id="b10" data-h="よくある質問"><div class="head"><h3>10. よくある質問</h3><p>役割: 最後の引っかかりを取る</p></div><div class="copy">
+<dl>
+<dt>スマホだけでも参加できますか？</dt><dd><span class="ask">要決定</span></dd>
+<dt>AIを一度も触ったことがありません。</dt><dd>はじめての方に向けた内容です。</dd>
+<dt>会社で勝手に使っても大丈夫ですか？</dt><dd>まず許可をもらうのがおすすめです。頼み方もレッスンでお伝えします。</dd>
+<dt>本当に無料ですか？</dt><dd>無料です。あとから請求することはありません。</dd>
+<dt>AIの利用料はかかりますか？</dt><dd><span class="ask">要決定</span> 無料で使えるもので行う想定です。</dd>
+</dl>
+</div></section>
+
+<section class="b" id="b11" data-h="「あなたがいてくれて、よかった」"><div class="head"><h3>11. 最後のひと押しと、申し込み欄</h3><p>役割: 気持ちに戻って、申し込んでもらう</p></div><div class="copy">
+<p class="mid">「あなたがいてくれて、よかった」</p>
+<p>そう言われる明日のために、まず60分、一緒に1枚作ってみませんか。</p>
+<p>入力するのは3つだけ: <b>お名前／メールアドレス／希望の日時</b></p>
+<span class="btn">無料レッスンに申し込む</span>
+</div></section>
+
+</div>
+<div class="view" id="v-titles" hidden>
+<h2>最初の画面の見出し、3つの案</h2>
+<table>
+<tr><td>A</td><td><b>「お願いだから、辞めないで。」</b><br>強くて目に留まる。ただ、辞めるつもりのない人には遠く感じるかもしれない</td></tr>
+<tr><td>B</td><td><b>「これ、あなたが作ったの？」</b><br>場面が浮かび、AIで起きることとして信じやすい。強さはAに劣る</td></tr>
+<tr><td>C</td><td><b>「やっぱり、あなたに頼んでよかった。」</b><br>誰にでも当てはまる。そのぶん、ほかの広告に埋もれやすい</td></tr>
+</table>
+<p>おすすめは、Aを見出しにして、Bを「3. こんな場面」で使う形です。広告の段階でAとBの両方を出せば、どちらが響くか比べられます。</p>
+
+</div>
+<div class="view" id="v-notes" hidden>
+<h2>気をつけること</h2>
+<ul>
+<li><b>「必ず必要とされる」とは言い切らない。</b>約束できるのは「1枚作れるようになる」まで。「辞めないで」は目指す姿として書きます。</li>
+<li><b>広告で年齢を名指ししない。</b>「50代のあなた」のような呼びかけは、インスタ広告の審査で止まることがあります。「50代からの」も含め、出す前に最新の規定を確かめます。</li>
+<li><b>有料レッスンの契約ルールを先に確かめる。</b>5万円を超え、期間が2か月を超える「パソコン教室」は、契約書面やクーリング・オフなどが法律で決められています。このレッスンが当たるかどうか、売り始める前に専門家か消費生活センターなどに確認が必要です。</li>
+</ul>
+</div>
+</main></div>
+<script>
+// 見出しの一覧は、くわしい構成の各ブロック（data-h と役割）から作る
+document.querySelectorAll('section.b').forEach((s,i)=>{
+  const li=document.createElement('li'), a=document.createElement('a');
+  a.href='#'+s.id;
+  const n=document.createElement('span'); n.className='n'; n.textContent=i+1;
+  const t=document.createElement('span'), b=document.createElement('b'), m=document.createElement('small');
+  b.textContent=s.dataset.h; m.textContent=s.querySelector('.head p').textContent;
+  t.append(b,m); a.append(n,t); li.append(a); document.getElementById('outline').append(li);
+});
+function show(){
+  const h=location.hash.slice(1), block=/^b\d+$/.test(h);
+  const v=block?'detail':(document.getElementById('v-'+h)?h:'outline');
+  document.querySelectorAll('.view').forEach(e=>e.hidden=e.id!=='v-'+v);
+  document.querySelectorAll('.side button').forEach(e=>e.dataset.v===v?e.setAttribute('aria-current','page'):e.removeAttribute('aria-current'));
+  if(block) document.getElementById(h).scrollIntoView(); else scrollTo(0,0);
+}
+document.querySelectorAll('.side button').forEach(e=>e.onclick=()=>{location.hash=e.dataset.v;});
+addEventListener('hashchange',show); show();
+</script>
+</body>
+</html>
