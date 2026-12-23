@@ -78,6 +78,7 @@
   .tc .h { padding:20px 8px 6px; font-size:27px; font-weight:800; line-height:1.4; color:#0B3F94; }
   .tc .s { font-size:16px; } .tc .ph { height:170px; margin:14px 0; background:#DCE8F5; border-radius:50% 50% 0 0 / 28% 28% 0 0; color:#33527F; }
   .tc .f { font-size:20px; font-weight:800; } .tc .bt { background:#2E8B45; } .tc .ok { color:#33527F; }
+  .urls { list-style:none; padding:0; } .urls li { margin-bottom:12px; line-height:1.6; } .urls a { font-size:15px; overflow-wrap:anywhere; }
   .ask { background:#FFF3B8; padding:1px 6px; border-radius:4px; font-weight:700; }
   table { width:100%; border-collapse:collapse; margin:0 0 14px; font-size:16px; }
   td,th { padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top; line-height:1.6; }
@@ -115,6 +116,7 @@
 <button data-v="teacher">理想の講師のプロファイル</button>
 <button data-v="taste">LPのテイスト</button>
 <button data-v="refs">参考サイトの画面</button>
+<button data-v="urls">参考サイトのURL一覧</button>
 <button data-v="titles">見出しの3案</button>
 <button data-v="notes">気をつけること</button>
 </nav>
@@ -513,6 +515,47 @@
 <div><label class="pick"><input type="checkbox" value="10" data-n="ハロー！パソコン教室">10. ハロー！パソコン教室</label><img src="taste/hellopc_ai_sp.jpg" alt="ハロー！パソコン教室の画面" loading="lazy"><p>内容が近いページ。写真に本人の一言を重ねる<br><a href="https://www.hello-pc.net/ai_kouza/" target="_blank" rel="noopener">実際のページを開く</a></p></div>
 </div>
 <p class="sub">画面は各社のサイトを2026年12月23日に撮ったもので、雰囲気の検討のために小さく載せています。権利は各社にあります。</p>
+</div>
+<div class="view" id="v-urls" hidden>
+<h2>参考サイトのURL一覧</h2>
+<p>先に見るなら、<b>5 ハルメク</b>（おすすめのテイストBに一番近い）、<b>2 カーブス 無料体験</b>（見せ方）、<b>8 リオネット</b>（無料体験に申し込んでもらう、同じ目的のページ）です。</p>
+<section class="b"><div class="head"><h3>画面を載せた10件</h3><p>番号は「参考サイトの画面」のタブと同じ</p></div><div class="copy"><ul class="urls">
+<li><b>1. カーブス トップ</b><br><a href="https://www.curves.co.jp/" target="_blank" rel="noopener">https://www.curves.co.jp/</a></li>
+<li><b>2. カーブス 無料体験</b><br><a href="https://www.curves.co.jp/cvhp_campaign_form/" target="_blank" rel="noopener">https://www.curves.co.jp/cvhp_campaign_form/</a></li>
+<li><b>3. おうちでカーブス</b><br><a href="https://www.curves.co.jp/ouchi/" target="_blank" rel="noopener">https://www.curves.co.jp/ouchi/</a></li>
+<li><b>4. きくち体操</b><br><a href="https://kikuchi-taisou.com/" target="_blank" rel="noopener">https://kikuchi-taisou.com/</a></li>
+<li><b>5. ハルメク</b><br><a href="https://magazine.halmek.co.jp/" target="_blank" rel="noopener">https://magazine.halmek.co.jp/</a></li>
+<li><b>6. ベターホームのお料理教室</b><br><a href="https://www.betterhome.jp/school/beginner/experience/" target="_blank" rel="noopener">https://www.betterhome.jp/school/beginner/experience/</a></li>
+<li><b>7. 大人の休日倶楽部（JR東日本）</b><br><a href="https://www.jreast.co.jp/otona/" target="_blank" rel="noopener">https://www.jreast.co.jp/otona/</a></li>
+<li><b>8. リオネット補聴器 無料試聴</b><br><a href="https://www.rionet.jp/cp/trial/" target="_blank" rel="noopener">https://www.rionet.jp/cp/trial/</a></li>
+<li><b>9. ドモホルンリンクル 無料お試し</b><br><a href="https://www.saishunkan.co.jp/domo/sample/" target="_blank" rel="noopener">https://www.saishunkan.co.jp/domo/sample/</a></li>
+<li><b>10. ハロー！パソコン教室 AI講座</b><br><a href="https://www.hello-pc.net/ai_kouza/" target="_blank" rel="noopener">https://www.hello-pc.net/ai_kouza/</a></li>
+</ul></div></section>
+<section class="b"><div class="head"><h3>健康・美容</h3></div><div class="copy"><ul class="urls">
+<li><b>プリオール（資生堂）</b><br><a href="https://www.shiseido.co.jp/pr/" target="_blank" rel="noopener">https://www.shiseido.co.jp/pr/</a></li>
+</ul></div></section>
+<section class="b"><div class="head"><h3>学び・習い事</h3></div><div class="copy"><ul class="urls">
+<li><b>島村楽器 音楽教室</b><br><a href="https://www.shimamura.co.jp/lesson/pickup/138" target="_blank" rel="noopener">https://www.shimamura.co.jp/lesson/pickup/138</a></li>
+<li><b>島村楽器 大人向け</b><br><a href="https://www.shimamura.co.jp/lesson/pr/adult.html" target="_blank" rel="noopener">https://www.shimamura.co.jp/lesson/pr/adult.html</a></li>
+<li><b>ユーキャン 筆文字講座</b><br><a href="https://www.u-can.co.jp/course/data/in_html/111/" target="_blank" rel="noopener">https://www.u-can.co.jp/course/data/in_html/111/</a></li>
+<li><b>わかるとできる スマホ講座</b><br><a href="https://www.wakarutodekiru.com/course/beginner/bun_smartphone.html" target="_blank" rel="noopener">https://www.wakarutodekiru.com/course/beginner/bun_smartphone.html</a></li>
+<li><b>日本習字 大人の毛筆</b><br><a href="https://www.nihon-shuji.or.jp/lp/trial-2026/" target="_blank" rel="noopener">https://www.nihon-shuji.or.jp/lp/trial-2026/</a></li>
+</ul></div></section>
+<section class="b"><div class="head"><h3>暮らし・読みもの</h3></div><div class="copy"><ul class="urls">
+<li><b>ハルメク 申し込み</b><br><a href="https://magazine.halmek.co.jp/subscription/" target="_blank" rel="noopener">https://magazine.halmek.co.jp/subscription/</a></li>
+<li><b>通販生活</b><br><a href="https://www.cataloghouse.co.jp/" target="_blank" rel="noopener">https://www.cataloghouse.co.jp/</a></li>
+<li><b>通販生活 セミナー申し込み</b><br><a href="https://www.cataloghouse.co.jp/study/event/20270123.html" target="_blank" rel="noopener">https://www.cataloghouse.co.jp/study/event/20270123.html</a></li>
+<li><b>らでぃっしゅぼーや</b><br><a href="https://www.radishbo-ya.co.jp/" target="_blank" rel="noopener">https://www.radishbo-ya.co.jp/</a></li>
+<li><b>パルシステム おためし</b><br><a href="https://www.pal-system.co.jp/trial/regular/normal/quick-meals/" target="_blank" rel="noopener">https://www.pal-system.co.jp/trial/regular/normal/quick-meals/</a></li>
+</ul></div></section>
+<section class="b"><div class="head"><h3>1対1の無料相談</h3></div><div class="copy"><ul class="urls">
+<li><b>茜会（中高年の結婚相談所）</b><br><a href="https://www.akanekai.co.jp/" target="_blank" rel="noopener">https://www.akanekai.co.jp/</a></li>
+<li><b>茜会 無料相談の予約</b><br><a href="https://www.akanekai.co.jp/reserve/" target="_blank" rel="noopener">https://www.akanekai.co.jp/reserve/</a></li>
+<li><b>郵便局の終活日和</b><br><a href="https://www.post.japanpost.jp/life/inheriting/index.html" target="_blank" rel="noopener">https://www.post.japanpost.jp/life/inheriting/index.html</a></li>
+<li><b>ソフトバンク スマホ教室</b><br><a href="https://www.softbank.jp/mobile/special/sumaho-adviser/" target="_blank" rel="noopener">https://www.softbank.jp/mobile/special/sumaho-adviser/</a></li>
+<li><b>かんぽ生命 オンライン相談</b><br><a href="https://www.jp-life.japanpost.jp/consultation/index.html" target="_blank" rel="noopener">https://www.jp-life.japanpost.jp/consultation/index.html</a></li>
+<li><b>オーネット スーペリア</b><br><a href="https://onet.co.jp/superior/" target="_blank" rel="noopener">https://onet.co.jp/superior/</a></li>
+</ul></div></section>
 </div>
 <div class="view" id="v-titles" hidden>
 <h2>最初の画面の見出し、3つの案</h2>
