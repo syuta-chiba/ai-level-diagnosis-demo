@@ -85,10 +85,9 @@ h1{position:absolute;left:33.6%;top:26%;width:34%;height:47%;display:grid;place-
 .sc>img{border-radius:12px}
 .sc h3{display:flex;align-items:center;gap:9px;padding:2px 10px 12px;font-size:21px;line-height:1.5}.sc h3 svg{font-size:28px;color:var(--org)}
 .sc .tx{padding:0 10px}
-.say{position:relative;z-index:1;margin:-40px 0 20px;padding:18px 18px;border-radius:20px;background:var(--org);color:#fff;font-size:min(6.1vw,25px);font-weight:700;line-height:1.5;letter-spacing:.03em}
-.say::before{content:"";position:absolute;top:-16px;right:56px;border:11px solid transparent;border-bottom:18px solid var(--org);border-top:0}
-.say small{display:block;font-size:17px;font-weight:500;line-height:1.6}.say mark{background:none}
-.next{margin-top:16px;padding-top:16px;border-top:2px dotted #dcc6ad}
+.say{margin:18px 0 14px;color:var(--org);font-size:min(5.6vw,24px);font-weight:700;line-height:1.6;letter-spacing:0;white-space:nowrap}
+.say small{display:block;font-size:min(4.4vw,17px);font-weight:500;line-height:1.7;color:var(--ink)}.say mark{color:inherit}.say wbr,.next wbr{display:none}
+.next{margin-top:16px;padding-top:16px;border-top:2px dotted #dcc6ad}.next .big{font-size:min(6vw,25px);letter-spacing:.02em;white-space:nowrap}
 /* 4 */
 .s4{background:var(--org);color:#fff}
 .s4 .h{margin-bottom:26px}.s4 .h h2{font-size:min(9.4vw,39px);font-weight:700}.s4 .h small{color:#fff;font-size:19px}
@@ -131,8 +130,7 @@ h1{position:absolute;left:33.6%;top:26%;width:34%;height:47%;display:grid;place-
 .works .w{grid-column:1/-1}
 .works img{border-radius:6px;box-shadow:0 4px 16px #3a2e2830}
 .works figcaption{margin-bottom:12px}.works b{display:block;font-size:18px;line-height:1.5;letter-spacing:.02em}.works .w b{font-size:22px}
-.ask{position:relative;margin-top:16px;padding:14px 14px 15px;border-radius:14px;background:var(--bei);font-size:16px;line-height:1.7;letter-spacing:.01em}.w .ask{padding:16px 18px;font-size:18px}
-.ask::before{content:"";position:absolute;top:-11px;left:26px;border:9px solid transparent;border-bottom:12px solid var(--bei);border-top:0}
+.ask{margin-top:14px;font-size:16px;line-height:1.7;letter-spacing:.01em}.w .ask{font-size:18px}
 .ask small{display:block;font-size:15px;font-weight:700;color:var(--org)}
 .ex{margin-bottom:16px;padding:22px 22px 14px;border-radius:16px;background:var(--bei)}
 .ex h3{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:22px;line-height:1.5}.ex h3 svg{font-size:29px;color:var(--org)}
@@ -178,7 +176,7 @@ footer{padding:26px 20px 120px;background:var(--org);color:#fff;text-align:cente
 .embed .stick,.embed .top a{display:none}.embed .top{position:static}.embed footer{padding-bottom:26px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick,.js .ul{transition:none}}
 </style>
-<script>if(!location.search.startsWith('?embed')&&location.protocol!=='file:')fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='7904968b5c'&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{})</script>
+<script>if(!location.search.startsWith('?embed')&&location.protocol!=='file:')fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(/^[0-9a-f]{10}$/.test(v)&&v!=='0dc82792a2'&&new URLSearchParams(location.search).get('v')!==v)location.replace(location.pathname+'?v='+v+location.hash)}).catch(()=>{})</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -203,7 +201,7 @@ footer{padding:26px 20px 120px;background:var(--org);color:#fff;text-align:cente
 <section class="s1" data-n="1">
   <div class="board ring">
     <p class="free60"><small>個別レッスン</small>無料<b>60</b>分</p>
-    <div class="pic"><img src="img/hero.jpg?v=7904968b5c" width="1024" height="1536" alt="職場やカフェ、お店、台所、公園などで、笑顔で過ごす40代から60代の人たち">
+    <div class="pic"><img src="img/hero.jpg?v=0dc82792a2" width="1024" height="1536" alt="職場やカフェ、お店、台所、公園などで、笑顔で過ごす40代から60代の人たち">
       <h1><span>頼りに<wbr>される<wbr>人へ<br><span class="tcy">AI</span>と<wbr>一緒に</span></h1></div>
   </div>
   <div class="tx">
@@ -214,7 +212,7 @@ footer{padding:26px 20px 120px;background:var(--org);color:#fff;text-align:cente
     <a class="cta" href="#apply">空いている<wbr>日時を<wbr>見る</a>
     <ul class="can"><li>土日・夜も<b>〇</b></li><li>スマホ<b>〇</b></li><li>お友達と<b>〇</b></li></ul>
   </div>
-  <img class="photo" src="img/team.jpg?v=7904968b5c" width="1000" height="1500" loading="lazy" alt="職場で、ノートパソコンの画面を同僚2人と一緒に見ている女性">
+  <img class="photo" src="img/team.jpg?v=0dc82792a2" width="1000" height="1500" loading="lazy" alt="職場で、ノートパソコンの画面を同僚2人と一緒に見ている女性">
 </section>
 
 <section class="s2" data-n="2"><svg class="wv" style="color:#fff"><use href="#i-w"/></svg>
@@ -225,10 +223,10 @@ footer{padding:26px 20px 120px;background:var(--org);color:#fff;text-align:cente
 
 <section class="s3" data-n="3"><svg class="wv" style="color:var(--bei)"><use href="#i-w"/></svg>
   <div class="h"><h2><small>たとえば</small>こんな<wbr>場面</h2><img src="img/i_shop.png" alt="" loading="lazy"></div>
-  <article class="sc a"><h3><svg class="i"><use href="#i-shop"/></svg>職場で</h3><img src="img/shop.jpg?v=7904968b5c" width="1000" height="1250" style="height:370px;object-position:50% 12%" loading="lazy" alt="お店の壁に貼ったチラシを指さして喜ぶ店主と、うれしそうな女性">
-    <div class="tx"><p class="say"><small><span class="nb">「え、<wbr>今って</span><span class="nb">こんなのも<wbr>できるの？</span></small>これ、<br><mark>あなたが<wbr>作ったの？」</mark></p><p>「社長、<wbr>お店の<wbr>チラシ、<br>AIで<wbr>作ってみても<wbr>いいですか？」<br><span class="nb">そう<wbr>聞いて、</span><span class="nb">作った<wbr>チラシを<wbr>見せた日。</span></p><p class="next">次の<wbr>週には<b class="big">「これも<wbr>お願いできる？」</b>と<wbr>声が<wbr>かかる。</p></div></article>
-  <article class="sc b"><h3><svg class="i"><use href="#i-home"/></svg>ご近所で</h3><img src="img/town.jpg?v=7904968b5c" width="1200" height="800" style="height:auto" loading="lazy" alt="お知らせの紙を見て笑う3人の女性">
-    <div class="tx"><p class="say"><small>「すごく<wbr>見やすい！</small>私にも<br><mark>作り方を<wbr>教えて」</mark></p><p>町内会の<wbr>お知らせを、<br>AIと<wbr>一緒に<wbr>作って<wbr>配った<wbr>日。</p><p class="next">変わったのは<b class="big">AIを<wbr>使えるように<br>なったことだけ</b></p></div></article>
+  <article class="sc a"><h3><svg class="i"><use href="#i-shop"/></svg>職場で</h3><img src="img/shop.jpg?v=0dc82792a2" width="1000" height="1250" style="height:370px;object-position:50% 12%" loading="lazy" alt="お店の壁に貼ったチラシを指さして喜ぶ店主と、うれしそうな女性">
+    <div class="tx"><p class="say"><small><span class="nb">「え、<wbr>今って</span><span class="nb">こんなのも<wbr>できるの？</span></small><mark>これ、<wbr>あなたが<wbr>作ったの？」</mark></p><p>「社長、<wbr>お店の<wbr>チラシ、<br>AIで<wbr>作ってみても<wbr>いいですか？」<br><span class="nb">そう<wbr>聞いて、</span><span class="nb">作った<wbr>チラシを<wbr>見せた日。</span></p><p class="next">次の<wbr>週には<b class="big">「これも<wbr>お願いできる？」</b>と<wbr>声が<wbr>かかる。</p></div></article>
+  <article class="sc b"><h3><svg class="i"><use href="#i-home"/></svg>ご近所で</h3><img src="img/town.jpg?v=0dc82792a2" width="1200" height="800" style="height:auto" loading="lazy" alt="お知らせの紙を見て笑う3人の女性">
+    <div class="tx"><p class="say"><small>「すごく<wbr>見やすい！</small><mark>私にも<wbr>作り方を<wbr>教えて」</mark></p><p>町内会の<wbr>お知らせを、<br>AIと<wbr>一緒に<wbr>作って<wbr>配った<wbr>日。</p><p class="next">変わったのは<b class="big">AIを<wbr>使えるように<br>なったことだけ</b></p></div></article>
 </section>
 
 <section class="s4" data-n="4"><svg class="wv" style="color:var(--org)"><use href="#i-w"/></svg>
@@ -246,11 +244,11 @@ footer{padding:26px 20px 120px;background:var(--org);color:#fff;text-align:cente
 
 <section class="s6" data-n="6"><svg class="wv" style="color:var(--bei)"><use href="#i-w"/></svg>
   <div class="h"><h2><small>無料60分</small>個別レッスンの<br>中身</h2><img src="img/i_lesson.png" alt="" loading="lazy"></div>
-  <div class="frame"><img src="img/lesson.jpg?v=7904968b5c" width="1200" height="800" loading="lazy" alt="自宅でオンラインの個別レッスンを受ける女性"><p><span class="nb">「私にも<wbr>できた」を</span><span class="nb">持ち帰れます</span></p></div>
+  <div class="frame"><img src="img/lesson.jpg?v=0dc82792a2" width="1200" height="800" loading="lazy" alt="自宅でオンラインの個別レッスンを受ける女性"><p><span class="nb">「私にも<wbr>できた」を</span><span class="nb">持ち帰れます</span></p></div>
   <ul class="take"><li><div class="ic"><svg class="i"><use href="#i-star"/></svg></div><div><b><span class="nb">「できた」</span><span class="nb">と<wbr>いう<wbr>体験</span></b><span>自分で<wbr>選んだものを<br>1つ、<wbr>一緒に<wbr>作ります</span></div></li><li><div class="ic"><svg class="i"><use href="#i-memo"/></svg></div><div><b>「自分なら<br><span class="nb">これに<wbr>使える」</span><span class="nb">の<wbr>メモ</span></b><span><span class="nb">仕事、<wbr>家のこと、</span><span class="nb">趣味など</span></span></div></li><li><div class="ic"><svg class="i"><use href="#i-list"/></svg></div><div><b>明日から<wbr>使える<br>AI活用リスト</b><span>そのまま<wbr>使える、<br>頼み方の<wbr>文例つき</span></div></li></ul>
   <h3 class="sub3">この<wbr>流れで<wbr>進みます</h3>
   <ol class="step"><li><div><b>ChatGPTを<wbr>開く</b><span>はじめての方は、<br><span class="nb">一緒に</span><span class="nb">アカウントを<wbr>作ります</span></span></div></li><li><div><b>AIに<wbr>できること<br>できないことを<wbr>知る</b></div></li><li><div><b>まずは<wbr>簡単なことで<br>一緒に<wbr>触ってみる</b></div></li><li><div><b><span class="nb">自分なら</span><span class="nb">何に<wbr>使えそうか</span><br>書き出す</b></div></li><li><div><b><mark>その<wbr>中から<wbr>1つ<wbr>選んで<br>一緒に<wbr>作る</mark></b></div></li></ol>
-  <div class="tools"><svg class="i"><use href="#i-talk"/></svg><p>オンライン<span class="nb">（Zoom）です。</span><br>使うのは<span class="nb">「チャッピー」の<wbr>愛称で</span><span class="nb">知られる<wbr>ChatGPT</span><span class="nb">（チャットGPT）です。</span></p></div>
+  <div class="tools"><svg class="i"><use href="#i-pc"/></svg><p>オンライン<span class="nb">（Zoom）です。</span><br>使うのは<span class="nb">「チャッピー」の<wbr>愛称で</span><span class="nb">知られる<wbr>ChatGPT</span><span class="nb">（チャットGPT）です。</span></p></div>
   <div class="band"><p>60分まる<wbr>ごと<b>あなただけの<wbr>レッスン</b></p><a class="cta" href="#apply">空いている<wbr>日時を<wbr>見る</a></div>
 </section>
 
@@ -258,14 +256,14 @@ footer{padding:26px 20px 120px;background:var(--org);color:#fff;text-align:cente
   <div class="h"><h2><small>たとえば</small>こんなものが<br>作れます</h2><img src="img/i_yay.png" alt="" loading="lazy"></div>
   <p class="lead">どれも、<wbr>AIに<mark>短い文で<wbr>頼んで</mark><br>作ったものです。</p>
   <div class="works">
-    <figure class="w"><figcaption><b>お店の<wbr>チラシ</b></figcaption><img src="img/m_flyer.jpg?v=7904968b5c" width="1000" height="1333" loading="lazy" alt="きのこ料理の写真が入った、秋のきのこフェアのチラシ"><p class="ask"><small>AIへの<wbr>頼み方</small>「洋食屋の、<wbr>秋の<span class="nb">きの<wbr>こフェアの</span>チラシを<wbr>画像で<wbr>作って。<wbr>おいしそうに、<wbr>あたたかい<wbr>感じで」</p></figure>
-    <figure><figcaption><b>町内会の<wbr>ポスター</b></figcaption><img src="img/m_poster.jpg?v=7904968b5c" width="700" height="933" loading="lazy" alt="花火とちょうちんの、町内会の夏祭りのポスター"><p class="ask"><small>AIへの<wbr>頼み方</small>「町内会の<wbr>夏祭りの<wbr>ポスターを<wbr>画像で<wbr>作って。<wbr>楽しそうに。<wbr>8月8日の<wbr>夕方5時から、<wbr>中央公園で」</p></figure>
-    <figure><figcaption><b>家族旅行の<wbr>しおり</b></figcaption><img src="img/m_shiori.jpg?v=7904968b5c" width="700" height="933" loading="lazy" alt="家族と箱根の景色が描かれた、旅のしおりの表紙"><p class="ask"><small>AIへの<wbr>頼み方</small>「家族で<wbr>行く、<wbr>箱根1泊2日の<wbr>旅の<wbr>しおりの<wbr>表紙を<wbr>画像で<wbr>作って。<wbr>かわいい<wbr>イラストで」</p></figure>
-    <figure class="w"><figcaption><b>お母さんへの<wbr>お祝い<wbr>カード</b></figcaption><img src="img/m_card.jpg?v=7904968b5c" width="1000" height="667" loading="lazy" alt="黄色と白の花に「いつもありがとう」と書かれた、80歳のお祝いカード"><p class="ask"><small>AIへの<wbr>頼み方</small>「母の<wbr>80歳の<wbr>お祝い<wbr>カードを<wbr>画像で<wbr>作って。<wbr>黄色と<wbr>白の<wbr>花を<wbr>いっぱいに。<wbr>『いつも<wbr>ありがとう』の<wbr>言葉を<wbr>入れて」</p></figure>
+    <figure class="w"><figcaption><b>お店の<wbr>チラシ</b></figcaption><img src="img/m_flyer.jpg?v=0dc82792a2" width="1000" height="1333" loading="lazy" alt="きのこ料理の写真が入った、秋のきのこフェアのチラシ"><p class="ask"><small>AIへの<wbr>頼み方</small>「洋食屋の、<wbr>秋の<span class="nb">きの<wbr>こフェアの</span>チラシを<wbr>画像で<wbr>作って。<wbr>おいしそうに、<wbr>あたたかい<wbr>感じで」</p></figure>
+    <figure><figcaption><b>町内会の<wbr>ポスター</b></figcaption><img src="img/m_poster.jpg?v=0dc82792a2" width="700" height="933" loading="lazy" alt="花火とちょうちんの、町内会の夏祭りのポスター"><p class="ask"><small>AIへの<wbr>頼み方</small>「町内会の<wbr>夏祭りの<wbr>ポスターを<wbr>画像で<wbr>作って。<wbr>楽しそうに。<wbr>8月8日の<wbr>夕方5時から、<wbr>中央公園で」</p></figure>
+    <figure><figcaption><b>家族旅行の<wbr>しおり</b></figcaption><img src="img/m_shiori.jpg?v=0dc82792a2" width="700" height="933" loading="lazy" alt="家族と箱根の景色が描かれた、旅のしおりの表紙"><p class="ask"><small>AIへの<wbr>頼み方</small>「家族で<wbr>行く、<wbr>箱根1泊2日の<wbr>旅の<wbr>しおりの<wbr>表紙を<wbr>画像で<wbr>作って。<wbr>かわいい<wbr>イラストで」</p></figure>
+    <figure class="w"><figcaption><b>お母さんへの<wbr>お祝い<wbr>カード</b></figcaption><img src="img/m_card.jpg?v=0dc82792a2" width="1000" height="667" loading="lazy" alt="黄色と白の花に「いつもありがとう」と書かれた、80歳のお祝いカード"><p class="ask"><small>AIへの<wbr>頼み方</small>「母の<wbr>80歳の<wbr>お祝い<wbr>カードを<wbr>画像で<wbr>作って。<wbr>黄色と<wbr>白の<wbr>花を<wbr>いっぱいに。<wbr>『いつも<wbr>ありがとう』の<wbr>言葉を<wbr>入れて」</p></figure>
   </div>
   <div class="ex a"><h3><svg class="i"><use href="#i-shop"/></svg>仕事で</h3><ul><li><span class="nb">言いにくい<wbr>お願いや、</span><span class="nb">お断りの<wbr>メール</span></li><li>会議や<wbr>打ち合わせの<wbr>メモの<wbr>まとめ</li><li>季節の<wbr>行事の<wbr>お知らせ</li><li>新人さんへの<wbr>手順書</li></ul></div>
   <div class="ex b"><h3><svg class="i"><use href="#i-home"/></svg>暮らしで</h3><ul><li>お祝いの<wbr>メッセージ</li><li>毎日の<wbr>献立</li><li><span class="nb">友達との<wbr>集まりや、</span><span class="nb">趣味の<wbr>会の<wbr>お知らせ</span></li></ul></div>
-  <div class="free"><svg class="i"><use href="#i-talk"/></svg><p><b>例に<wbr>ないことも<br><span class="nb">お気軽に</span><span class="nb">ご相談ください</span></b><span class="nb">「何を<wbr>したら<wbr>いいか</span><span class="nb">分からない」</span><span class="nb">でも<wbr>大丈夫です。</span></p></div>
+  <div class="free"><svg class="i"><use href="#i-heart"/></svg><p><b>例に<wbr>ないことも<br><span class="nb">お気軽に</span><span class="nb">ご相談ください</span></b><span class="nb">「何を<wbr>したら<wbr>いいか</span><span class="nb">分からない」</span><span class="nb">でも<wbr>大丈夫です。</span></p></div>
 </section>
 
 <section class="s8" data-n="8"><svg class="wv" style="color:var(--bei)"><use href="#i-w"/></svg>
@@ -300,7 +298,7 @@ footer{padding:26px 20px 120px;background:var(--org);color:#fff;text-align:cente
 </section>
 
 <section class="s13" data-n="13" id="apply">
-  <div class="pic"><img src="img/family.jpg?v=7904968b5c" width="1000" height="1250" loading="lazy" alt="スマホを一緒に見てほほえむ、女性と娘"></div>
+  <div class="pic"><img src="img/family.jpg?v=0dc82792a2" width="1000" height="1250" loading="lazy" alt="スマホを一緒に見てほほえむ、女性と娘"></div>
   <h2>「あなたが<wbr>いてくれて、<wbr>よかった」</h2>
   <p class="sb">そう<wbr>言われる<wbr>明日のために、<br>まずは<wbr>無料の<wbr>60分で、<br>一緒に<wbr>AIを<wbr>触ってみませんか。</p>
   <form id="f" class="ring">
