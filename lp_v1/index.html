@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>40代・50代・60代からのAI 無料60分 個別レッスン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2b2b28;--sub:#5b5b54;--teal:#1f5f43;--teal-p:#eaf2ec;--cream:#f7f5ef;--org:#c9540f;--line:#dcd9ce;--f:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:62px}
+body{margin:0;background:#ece5d5;color:var(--ink);font:400 18px/1.8 var(--f);word-break:keep-all;overflow-wrap:anywhere;text-wrap:pretty;-webkit-text-size-adjust:100%}
+main,footer,.top{max-width:480px;margin:0 auto}
+main{background:#fff;overflow:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+b{font-weight:500}
+img{display:block;width:100%;object-fit:cover}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.nb{display:inline-block}
+section{position:relative;padding:58px 20px 62px}
+/* 波形の区切り。その場面の色で、前の場面に少し食い込む */
+.wv{position:absolute;left:0;top:-25px;width:100%;height:26px;display:block;z-index:1}
+/* 見出し */
+.h{text-align:center;margin-bottom:28px}
+.h h2,h3{font-family:var(--f);font-weight:600}
+.h h2{font-size:28px;line-height:1.45;letter-spacing:.05em}
+.h::after{content:"";display:block;width:min(270px,80%);margin:12px auto 0;border-top:5px dotted #9db3a5}.s4 .h::after{border-color:#ffffffa0}
+.h .ic{display:grid;place-content:center;width:62px;height:62px;margin:0 auto 10px;border-radius:50%;background:var(--teal);color:#fff;font-size:34px}
+mark{background:linear-gradient(transparent 66%,#cfe3d5 66%);color:inherit}
+.card{background:#fff;border-top:7px solid var(--teal);border-radius:6px;padding:20px;box-shadow:0 2px 0 var(--line)}
+.cta{position:relative;display:block;width:100%;padding:18px 46px 18px 18px;border:0;border-radius:99px;background:var(--org);box-shadow:inset 0 0 0 3px var(--org),inset 0 0 0 5px #fff,0 5px 0 #9c3f0b;color:#fff;font:700 21px/1.35 var(--f);text-align:center;text-decoration:none;cursor:pointer}
+.cta::after{content:"";position:absolute;right:16px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#fff no-repeat 11px 50%/9px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 9 12'%3E%3Cpath d='M0 0l9 6-9 6z' fill='%23c9540f'/%3E%3C/svg%3E")}
+.cta:active{transform:translateY(4px);box-shadow:inset 0 0 0 3px var(--org),inset 0 0 0 5px #fff,0 1px 0 #9c3f0b}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1667c9;outline-offset:3px}
+/* 上の帯 */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:#fff;border-bottom:3px solid var(--teal)}
+.logo{display:flex;align-items:center;gap:8px;font:500 18px/1.25 var(--f);color:var(--teal)}
+.logo small{display:block;font:500 12.5px/1.35 var(--f);color:var(--sub)}
+.logo svg{width:36px;flex:none}
+.top a{flex:none;background:#fff;color:var(--teal);border:2px solid var(--teal);border-radius:99px;padding:8px 14px;font:500 15px/1.4 var(--f);text-decoration:none}
+/* 1 */
+.s1{padding:0;background:#fff}
+.s1 .pic{position:relative;height:446px;background:#1f5f43}
+.s1 .pic>img{height:350px;object-position:52% 0}
+.s1 .pic::after{content:"";position:absolute;left:0;right:0;top:215px;height:136px;background:linear-gradient(#1f5f4300,#1f5f43)}
+.badge{position:absolute;z-index:1;left:10px;top:182px;display:grid;place-content:center;justify-items:center;width:116px;height:116px;border-radius:50%;background:#fff;color:var(--teal);border:3px solid var(--teal);text-align:center;font:500 15px/1.3 var(--f)}
+.badge b{font-size:33px;line-height:1.05}.badge b small{font-size:16px}
+h1{position:absolute;z-index:2;left:0;right:0;bottom:16px;text-align:center;font:700 min(12.2vw,56px)/1.24 var(--f);letter-spacing:-.02em;color:#fff;-webkit-text-stroke:9px #1f5f43;paint-order:stroke fill}
+.s1 .tx{padding:18px 16px 26px;text-align:center;border-top:7px solid var(--teal)}
+.s1 .lead{font:500 18px/1.65 var(--f);margin-bottom:16px}
+.duo>div{position:relative}.duo img{height:236px}
+.duo .n{object-position:20% 20%}.duo .l{object-position:92% 20%}
+.maru{position:absolute;top:50%;margin-top:-82px;display:grid;place-content:center;width:164px;height:164px;border-radius:50%;text-align:center;font:500 21px/1.45 var(--f)}
+.maru.a{right:12px;background:var(--teal-p);color:var(--teal)}.maru.b{left:12px;background:var(--teal-p);color:var(--teal)}
+.can{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:0 0 20px}
+.can li{background:var(--cream);border:2px solid var(--line);border-radius:14px;padding:10px 0 7px;font:500 14px/1.3 var(--f)}
+.can svg{margin:0 auto 4px;font-size:32px;color:var(--teal)}
+.can b{display:block;color:var(--teal);font-size:21px;line-height:1.15}
+/* 2 */
+.s2{background:#fff}
+.think li{position:relative;background:var(--teal-p);border-radius:22px;padding:18px 20px;margin-bottom:20px;font-size:20px;line-height:1.65}
+.think li::after{content:"";position:absolute;bottom:-13px;left:44px;border:8px solid transparent;border-top:14px solid var(--teal-p);border-bottom:0}
+.think li:nth-child(even){background:var(--teal-p);margin-left:18px}.think li:nth-child(even)::after{left:auto;right:44px;border-top-color:var(--teal-p)}
+.think li:nth-child(odd){margin-right:18px}
+.think li:last-child{margin-bottom:26px}
+.me{text-align:center;font:500 20px/1.75 var(--f)}
+/* 3 */
+.s3{background:var(--cream)}
+.sc{background:#fff;border-radius:22px;overflow:hidden;box-shadow:0 4px 0 var(--line)}
+.sc+.sc{margin-top:28px}
+.sc h3{display:flex;align-items:center;gap:10px;padding:12px 18px;color:#fff;font-size:21px;line-height:1.4}.sc h3 svg{font-size:30px}
+.sc.a h3{background:var(--teal)}.sc.b h3{background:var(--teal)}
+.sc .tx{padding:0 18px 22px}
+.say{position:relative;z-index:1;margin:-46px 0 18px;padding:18px;border-radius:20px;font:500 23px/1.55 var(--f)}
+.a .say{background:var(--teal-p);color:var(--teal)}.b .say{background:var(--teal-p);color:var(--teal)}
+.say::before{content:"";position:absolute;top:-17px;right:56px;border:11px solid transparent;border-bottom:18px solid var(--teal-p);border-top:0}
+.b .say::before{border-bottom-color:var(--teal-p)}
+.next{margin-top:14px;padding-top:14px;border-top:2px dashed var(--line);font-weight:500}
+/* 4 */
+.s4{background:var(--teal);color:#fff}
+.s4 .h h2{font-size:min(8.4vw,35px)}
+.eq{display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;margin:0 4px 26px;text-align:center}
+.eq div{aspect-ratio:1;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:2px;font:500 20px/1.35 var(--f);color:var(--teal);background:#fff}
+.eq div svg{font-size:46px}.eq div+i+div{background:#fff;color:var(--teal);font-size:28px}
+.eq i{font:500 34px/1 var(--f)}
+.s4 .pt{background:#ffffff1f;border-radius:16px;padding:16px 18px;margin-bottom:18px}
+.s4 .last{font:500 21px/1.6 var(--f);text-align:center;color:#fff}
+/* 5 */
+.vs{display:grid;gap:14px}
+.vs>div{border-radius:18px;padding:18px 20px}
+.vs .no{background:#efece4;color:#5f5a4e}.vs .yes{background:var(--teal-p);border:3px solid var(--teal)}
+.vs p{font:500 18px/1.5 var(--f);margin-bottom:6px}
+.vs li{display:grid;grid-template-columns:28px 1fr;gap:6px;padding:5px 0;line-height:1.6}
+.vs li svg{font-size:23px;margin-top:3px}.yes li svg{color:var(--teal)}.vs b{font-size:19px}
+/* 6 */
+.s6{background:var(--cream)}
+.frame{position:relative;margin-bottom:56px}
+.frame img{height:250px;border-radius:22px;border:6px solid #fff}
+.frame p{position:absolute;left:16px;right:16px;bottom:-26px;padding:10px 12px;border-radius:99px;background:var(--teal);color:#fff;text-align:center;font:500 18px/1.5 var(--f)}
+.take{display:grid;gap:14px}
+.take li{display:grid;grid-template-columns:74px 1fr;gap:14px;align-items:center;background:#fff;border-top:7px solid var(--teal);border-radius:6px;padding:16px}
+.take .ic{display:grid;place-content:center;width:74px;height:74px;border-radius:50%;background:var(--teal-p);color:var(--teal);font-size:42px}
+.take b{display:block;font:500 19px/1.45 var(--f)}.take span{font-size:16px;line-height:1.6;display:block}
+.sub3{text-align:center;font-size:23px;line-height:1.5;margin:40px 0 18px}
+.step{counter-reset:n;background:#fff;border-top:7px solid var(--teal);border-radius:6px;padding:24px 18px 8px}
+.step li{counter-increment:n;position:relative;display:grid;grid-template-columns:46px 1fr;gap:12px;padding-bottom:20px}
+.step li::before{content:counter(n);display:grid;place-content:center;width:46px;height:46px;border-radius:50%;background:var(--teal);color:#fff;font:500 22px/1 var(--f)}
+.step li:not(:last-child)::after{content:"";position:absolute;left:21px;top:50px;bottom:4px;border-left:4px dotted #a9cbb0}
+.step b{display:block;font:500 19px/1.5 var(--f);padding-top:8px}.step span{display:block;font-size:16px;line-height:1.6;color:var(--sub)}
+.tools{display:grid;grid-template-columns:56px 1fr;gap:12px;align-items:center;margin-top:18px;background:#fff;border-radius:18px;padding:16px;font-size:16.5px;line-height:1.7}
+.tools svg{font-size:52px;color:var(--teal)}
+/* 申し込みの帯 */
+.band{position:relative;margin:34px -20px -62px;padding:28px 20px 58px;background:var(--teal);color:#fff}
+.band p{font:500 22px/1.5 var(--f);text-align:center;margin-bottom:14px}
+/* 7 */
+.s7{background:#fff}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px;margin-bottom:36px}
+.works .w{grid-column:1/-1}
+.works img{height:auto;border:1px solid var(--line);box-shadow:0 5px 16px #2b2b2826}
+.works figcaption{margin-bottom:12px}
+.works b{display:block;font:500 18px/1.45 var(--f)}.works .w b{font-size:22px}
+.ask{position:relative;margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--teal-p);font-size:15.5px;line-height:1.65}.w .ask{font-size:17px}
+.works figure:not(.w) .ask{word-break:normal;text-wrap:wrap}
+.ask::before{content:"";position:absolute;top:-10px;left:26px;border:9px solid transparent;border-bottom:11px solid var(--teal-p);border-top:0}
+.ask small{display:block;font-size:14px;font-weight:500;color:var(--teal)}
+.s7 .lead{text-align:center;font-weight:500;margin:-8px 0 30px}
+.ex{border-radius:18px;overflow:hidden;margin-bottom:16px}
+.ex h3{display:flex;align-items:center;gap:10px;color:#fff;padding:10px 18px;font-size:20px;line-height:1.4}.ex h3 svg{font-size:28px}
+.ex.a{background:var(--teal-p)}.ex.a h3{background:var(--teal)}.ex.b{background:var(--teal-p)}.ex.b h3{background:var(--teal)}
+.ex ul{padding:10px 18px 14px}.ex li{padding:8px 0;line-height:1.55;font-size:17px}.ex li+li{border-top:1px solid #0001}
+.free{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;background:var(--teal-p);border-radius:18px;padding:16px 18px;font-size:17px;line-height:1.65}
+.free svg{font-size:50px;color:var(--teal)}.free b{font:500 19px/1.5 var(--f);display:block}
+/* 8 */
+.s8{background:var(--cream)}
+.s8 .pic{width:210px;height:210px;margin:0 auto 22px;border-radius:50%;border:7px solid var(--teal);overflow:hidden}.s8 .pic img{height:100%;object-position:38% 60%}
+.ok li{display:grid;grid-template-columns:32px 1fr;gap:10px;padding:13px 0;font-weight:500;line-height:1.6}.ok li+li{border-top:2px dashed var(--line)}
+.ok svg{font-size:28px;color:#fff;background:var(--teal);border-radius:50%;padding:5px;stroke-width:3.4}
+/* 9 */
+.s9{background:var(--cream)}
+.s9 .face{display:grid;place-content:center;justify-items:center;width:240px;height:240px;margin:0 auto 20px;border-radius:50%;background:#e3e6df;border:7px solid #fff;color:var(--sub);font-size:15px}.s9 .face svg{width:100px}
+.s9 .card{text-align:center;font-size:20px}
+/* 10-12 */
+.s10{background:var(--cream);padding-top:40px;padding-bottom:58px}
+.s11{background:#fff}
+details{background:var(--teal-p);border-radius:16px;margin-bottom:10px}
+summary{list-style:none;display:grid;grid-template-columns:34px 1fr 16px;gap:10px;align-items:center;padding:14px 16px 14px 12px;font-weight:500;line-height:1.55;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"Q";display:grid;place-content:center;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;font:500 18px/1 var(--f)}
+summary::after{content:"";width:10px;height:10px;border:solid var(--teal);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg)}
+details p{margin:0 10px;padding:14px 14px 16px;background:#fff;border-radius:12px;font-size:17px;border-bottom:10px solid var(--teal-p);border-radius:12px 12px 22px 22px}
+.s12{background:var(--cream)}
+/* 13 */
+.s13{background:#fff;padding-top:0}
+.s13 .pic{margin:0 -20px 26px}.s13 .pic img{height:400px;object-position:50% 34%;clip-path:ellipse(118% 100% at 50% 0)}
+.s13 h2{white-space:nowrap;font:600 min(5.9vw,28px)/1.5 var(--f);margin:0 -14px 10px;text-align:center;color:var(--teal)}
+.s13 .sb{text-align:center;font-weight:500;margin-bottom:28px}
+form{background:#fff;border:4px solid var(--teal);border-radius:22px;padding:0 16px 26px;overflow:hidden}
+form .cta{font-size:19px;padding-left:12px}
+form h3{margin:0 -16px 18px;padding:11px;background:var(--teal);color:#fff;text-align:center;font-size:20px;line-height:1.5}
+.cal{display:grid;grid-template-columns:44px repeat(5,1fr);gap:5px;text-align:center;font-size:14px;line-height:1.35}
+.cal>*{min-width:0;padding:8px 0}.cal .tm{align-self:center;font-weight:500}
+.cal button{font:500 21px/1.2 var(--f);color:var(--teal);background:var(--teal-p);border:2px solid var(--teal);border-radius:12px;min-height:50px;cursor:pointer}
+.cal button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:#fff}
+.cal .x{color:#8b8573;background:#f1ede2;border-radius:12px;min-height:50px;display:grid;place-content:center}
+@media (max-width:359px){.cal{font-size:12px;grid-template-columns:36px repeat(5,1fr);letter-spacing:-.03em}}
+#when{min-height:1.8em;margin:8px 0 12px;font-weight:500;color:var(--teal);text-align:center}
+label{display:block;font-weight:500;margin-bottom:18px}label small{font-weight:500;color:var(--sub)}
+input{display:block;width:100%;margin-top:6px;padding:14px;font:inherit;border:2px solid #a59d88;border-radius:12px;background:#fff;color:inherit}
+#done{margin-top:18px;font-size:16px}
+footer{padding:22px 20px 110px;text-align:center;font-size:14px;color:#fff;background:var(--teal)}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:10px 16px 16px;background:#fff9ecf5;border-top:1px solid var(--line);transition:transform .2s}
+.stick .cta{max-width:448px;margin:0 auto;padding:13px 46px 13px 18px}
+.stick.off{transform:translateY(110%);visibility:hidden}
+.embed .stick,.embed .top a{display:none}.embed .top{position:static}.embed footer{padding-bottom:24px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8.3 8.3 0 0 1 9.5 4.5a8.3 8.3 0 1 0 10 10Z"/><path d="M17 4v3M15.5 5.5h3"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-two" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.3"/><circle cx="16.6" cy="9.3" r="2.6"/><path d="M2.5 19.5c0-4 2.6-6 6-6s6 2 6 6M16 14.2c3 0 5.3 1.700 5.500 5"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10v10.500h16V10M2.500 9.500 5 3.500h14l2.500 6c-1 2-3.500 2-4.750 0-1.250 2-3.500 2-4.750 0-1.250 2-3.500 2-4.750 0-1.250 2-3.750 2-4.750 0ZM9.500 20.500v-6h5v6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.500 12 4l9 7.500M5.500 10v10.500h13V10M10 20.500v-6h4v6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9.200A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.400C20.500 15 12 20 12 20Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8Z"/></symbol>
+<symbol id="i-memo" viewBox="0 0 24 24"><path d="M5 3.500h10l4 4v13H5ZM8.500 9.500h5M8.500 13h7M8.500 16.500h7"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="m3.500 6 1.500 1.500L8 4.500M3.500 12.500 5 14l3-3M3.500 19 5 20.500l3-3M11.500 6h9M11.500 12.500h9M11.500 19h9"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect x="4.500" y="5" width="15" height="10.500" rx="1.500"/><path d="M2 19.500h20"/></symbol>
+<symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 4.500h16v11h-8.500L7 19.500v-4H4ZM8 8.500h8M8 11.500h5"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m4.500 12.500 5 5 10-11"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-w" viewBox="0 0 480 26" preserveAspectRatio="none"><path d="M0 26V14C80-4 160-4 240 12s160 16 240 0v14Z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<div class="top"><p class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f5f43"/><path d="M9 12h22v14H20l-6 5v-5H9Z" fill="#fff"/><path d="M20 23.500s-5-3-5-6a2.600 2.600 0 0 1 5-1.200 2.600 2.600 0 0 1 5 1.200c0 3-5 6-5 6Z" fill="#1f5f43"/></svg><span><small>40代・50代・60代からの</small>AI個別レッスン</span></p><a href="#apply">申し込む</a></div>
+<main>
+<section class="s1" data-n="1">
+  <div class="pic"><img src="img/work.jpg" width="1200" height="800" alt="作ったチラシを同僚に見せて、驚かれている女性"><p class="badge"><b><small>無料</small>60<small>分</small></b>個別レッスン</p><h1>「お願いだから、<br>辞めないで。」</h1></div>
+  <div class="tx">
+    <p class="lead"><span class="nb">職場でも、<wbr>家族や<wbr>友達にも、</span><span class="nb">頼りに<wbr>される<wbr>人へ。</span><span class="nb">AIと<wbr>一緒に。</span></p>
+    <ul class="can"><li><svg class="i"><use href="#i-cal"/></svg>土日<b>〇</b></li><li><svg class="i"><use href="#i-moon"/></svg>平日の<wbr>夜<b>〇</b></li><li><svg class="i"><use href="#i-tel"/></svg>スマホ<b>〇</b></li><li><svg class="i"><use href="#i-two"/></svg>お友達と<b>〇</b></li></ul>
+    <a class="cta" href="#apply">空いている<wbr>日時を<wbr>見る</a>
+  </div>
+  <div class="duo"><div><img class="n" src="img/man.jpg" width="1200" height="800" alt="職場でパソコンに向かう男性"><p class="maru a">職場で<br>頼りに<br>されたい</p></div><div><img class="l" src="img/home.jpg" width="1200" height="800" alt="家でスマホを見て笑う女性"><p class="maru b">家族や<wbr>友達に<br>喜ばれたい</p></div></div>
+</section>
+
+<section class="s2" data-n="2"><svg class="wv" style="color:#fff"><use href="#i-w"/></svg>
+  <div class="h"><h2>こんな<wbr>気持ち、<br>ありませんか</h2></div>
+  <ul class="think"><li>がんばっているのに、<wbr>最近<wbr>「ありがとう」と<wbr>言われていない</li><li>新しいことは、<wbr>いつも<wbr>若い<wbr>人や<wbr>子どもに<wbr>頼ってしまう</li><li>AIが<wbr>気に<wbr>なっているけれど、<wbr>いまさら<wbr>人に<wbr>聞けない</li></ul>
+  <p class="me card">まだ、<wbr>役に<wbr>立ちたい。<br>頼りに<wbr>されたい。<br>その<wbr>気持ちは、<br><mark>何歳に<wbr>なっても<wbr>自然なものです。</mark></p>
+</section>
+
+<section class="s3" data-n="3"><svg class="wv" style="color:var(--cream)"><use href="#i-w"/></svg>
+  <div class="h"><h2>たとえば、<br>こんな<wbr>場面</h2></div>
+  <article class="sc a"><h3><svg class="i"><use href="#i-shop"/></svg>職場で</h3><img src="img/shop.jpg" width="1000" height="1250" style="height:370px;object-position:50% 12%" loading="lazy" alt="お店の壁に貼ったチラシを、店主にほめられている女性">
+    <div class="tx"><p class="say">「え、<wbr>今って<wbr>こんなのも<wbr>できるの？<wbr> <wbr>これ、<wbr>あなたが<wbr>作ったの？」</p><p>「社長、<wbr>お店の<wbr>チラシ、<wbr>AIで<wbr>作ってみても<wbr>いいですか？」そう<wbr>聞いて、<wbr>作った<wbr>チラシを<wbr>見せた日。</p><p class="next">次の<wbr>週には<wbr>「これも<wbr>お願いできる？」と<wbr>声が<wbr>かかる。</p></div></article>
+  <article class="sc b"><h3><svg class="i"><use href="#i-home"/></svg>ご近所で</h3><img src="img/town.jpg" width="1200" height="800" style="height:300px;object-position:60% 0" loading="lazy" alt="お知らせの紙を見て笑う3人の女性">
+    <div class="tx"><p class="say">「すごく<wbr>見やすい！<wbr> 私にも<wbr>作り方を<wbr>教えて」</p><p>町内会の<wbr>お知らせを、<wbr>AIと<wbr>一緒に<wbr>作って<wbr>配った<wbr>日。</p><p class="next">変わったのは、<wbr>AIを<wbr>使えるようになったことだけです。</p></div></article>
+</section>
+
+<section class="s4" data-n="4"><svg class="wv" style="color:var(--teal)"><use href="#i-w"/></svg>
+  <div class="h"><h2>AIに<wbr>足りないのは、<br>あなたの<wbr>経験です。</h2></div>
+  <div class="eq"><div><svg class="i"><use href="#i-heart"/></svg>あなたの<br>経験</div><i>×</i><div><svg class="i"><use href="#i-pc"/></svg>AI</div></div>
+  <p class="pt">AIは<wbr>文章も<wbr>画像も<wbr>作れます。<wbr>でも、<wbr>家族が<wbr>何を<wbr>喜ぶか、<wbr>友達が<wbr>何に<wbr>困っているか、<wbr>職場で<wbr>何が<wbr>求められているかは<wbr>知りません。</p>
+  <p class="last">それを<wbr>知っているのは、<br>あなたです。</p>
+</section>
+
+<section class="s5" data-n="5"><svg class="wv" style="color:#fff"><use href="#i-w"/></svg>
+  <div class="h"><h2>「稼ぐ」ための<br>AIではありません</h2></div>
+  <div class="vs"><div class="no"><p>お話ししないこと</p><ul><li><svg class="i"><use href="#i-no"/></svg>副業の<wbr>話</li><li><svg class="i"><use href="#i-no"/></svg>「月◯万円」の<wbr>話</li></ul></div>
+  <div class="yes"><p>お伝えすること</p><ul><li><svg class="i"><use href="#i-heart"/></svg><span>職場や<wbr>家族、<wbr>友達に<b>「助かったよ」と<wbr>言われるための<wbr>使い方</b></span></li></ul></div></div>
+</section>
+
+<section class="s6" data-n="6"><svg class="wv" style="color:var(--cream)"><use href="#i-w"/></svg>
+  <div class="h"><h2>無料60分<br>個別レッスンの<wbr>中身</h2></div>
+  <div class="frame"><img src="img/lesson.jpg" width="1200" height="800" loading="lazy" alt="自宅でオンラインの個別レッスンを受ける女性"><p>「私にも<wbr>できた」を<wbr>持ち帰れます</p></div>
+  <ul class="take"><li><div class="ic"><svg class="i"><use href="#i-star"/></svg></div><div><b>「できた」と<wbr>いう<wbr>体験</b><span>自分で<wbr>選んだものを<wbr>1つ、<wbr>一緒に<wbr>作ります</span></div></li><li><div class="ic"><svg class="i"><use href="#i-memo"/></svg></div><div><b>「自分なら、<wbr>これに<wbr>使える」の<wbr>メモ</b><span>仕事、<wbr>家のこと、<wbr>趣味など</span></div></li><li><div class="ic"><svg class="i"><use href="#i-list"/></svg></div><div><b>明日から<wbr>使える、<wbr>AI活用リスト</b><span>そのまま<wbr>使える、<wbr>頼み方の<wbr>文例つき</span></div></li></ul>
+  <h3 class="sub3">この<wbr>流れで<wbr>進みます</h3>
+  <ol class="step"><li><div><b>ChatGPTを<wbr>開く</b><span>はじめての方は、<wbr>一緒に<wbr>アカウントを<wbr>作ります</span></div></li><li><div><b>AIに<wbr>できること、<wbr>できないことを<wbr>知る</b></div></li><li><div><b>まずは<wbr>簡単なことで、<wbr>一緒に<wbr>触ってみる</b></div></li><li><div><b>自分なら<wbr>何に<wbr>使えそうか、<wbr>書き出す</b></div></li><li><div><b>その<wbr>中から<wbr>1つ<wbr>選んで、<wbr>一緒に<wbr>作る</b></div></li></ol>
+  <div class="tools"><svg class="i"><use href="#i-talk"/></svg><p>オンライン<wbr>（Zoom）です。<wbr>使うのは<wbr>「チャッピー」の<wbr>愛称で<wbr>知られる<span class="nb">ChatGPT</span><span class="nb">（チャットGPT）です。</span></p></div>
+  <div class="band"><p>60分まる<wbr>ごと、<br>あなただけの<wbr>レッスンです</p><a class="cta" href="#apply">空いている<wbr>日時を<wbr>見る</a></div>
+</section>
+
+<section class="s7" data-n="7"><svg class="wv" style="color:#fff"><use href="#i-w"/></svg>
+  <div class="h"><h2>たとえば、<br>こんなものが<wbr>作れます</h2></div>
+  <p class="lead">どれも、<wbr>AIに<wbr>短い文で<wbr>頼んで<br>作ったものです。</p>
+  <div class="works">
+    <figure class="w"><figcaption><b>お店の<wbr>チラシ</b></figcaption><img src="img/m_flyer.jpg" width="1000" height="1333" loading="lazy" alt="きのこ料理の写真が入った、秋のきのこフェアのチラシ"><p class="ask"><small>AIへの<wbr>頼み方</small>「洋食屋の、<wbr>秋の<wbr>きの<wbr>こフェアの<wbr>チラシを<wbr>画像で<wbr>作って。<wbr>おいしそうに、<wbr>あたたかい<wbr>感じで」</p></figure>
+    <figure><figcaption><b>町内会の<wbr>ポスター</b></figcaption><img src="img/m_poster.jpg" width="700" height="933" loading="lazy" alt="花火とちょうちんの、町内会の夏祭りのポスター"><p class="ask"><small>AIへの<wbr>頼み方</small>「町内会の<wbr>夏祭りの<wbr>ポスターを<wbr>画像で<wbr>作って。<wbr>楽しそうに。<wbr>8月8日の<wbr>夕方5時から、<wbr>中央公園で」</p></figure>
+    <figure><figcaption><b>家族旅行の<wbr>しおり</b></figcaption><img src="img/m_shiori.jpg" width="700" height="933" loading="lazy" alt="家族と箱根の景色が描かれた、旅のしおりの表紙"><p class="ask"><small>AIへの<wbr>頼み方</small>「家族で<wbr>行く、<wbr>箱根1泊2日の<wbr>旅の<wbr>しおりの<wbr>表紙を<wbr>画像で<wbr>作って。<wbr>かわいい<wbr>イラストで」</p></figure>
+    <figure class="w"><figcaption><b>お母さんへの<wbr>お祝い<wbr>カード</b></figcaption><img src="img/m_card.jpg" width="1000" height="667" loading="lazy" alt="黄色と白の花に「いつもありがとう」と書かれた、80歳のお祝いカード"><p class="ask"><small>AIへの<wbr>頼み方</small>「母の<wbr>80歳の<wbr>お祝い<wbr>カードを<wbr>画像で<wbr>作って。<wbr>黄色と<wbr>白の<wbr>花を<wbr>いっぱいに。<wbr>『いつも<wbr>ありがとう』の<wbr>言葉を<wbr>入れて」</p></figure>
+  </div>
+  <div class="ex a"><h3><svg class="i"><use href="#i-shop"/></svg>仕事で</h3><ul><li>言いにくい<wbr>お願いや、<wbr>お断りの<wbr>メール</li><li>会議や<wbr>打ち合わせの<wbr>メモの<wbr>まとめ</li><li>季節の<wbr>行事の<wbr>お知らせ</li><li>新人さんへの<wbr>手順書</li></ul></div>
+  <div class="ex b"><h3><svg class="i"><use href="#i-home"/></svg>暮らしで</h3><ul><li>お祝いの<wbr>メッセージ</li><li>毎日の<wbr>献立</li><li>友達との<wbr>集まりや、<wbr>趣味の<wbr>会の<wbr>お知らせ</li></ul></div>
+  <div class="free"><svg class="i"><use href="#i-talk"/></svg><p><b>例に<wbr>ないことも、<wbr>お気軽に<wbr>ご相談ください。</b>「何を<wbr>したら<wbr>いいか<wbr>分からない」でも<wbr>大丈夫です。</p></div>
+</section>
+
+<section class="s8" data-n="8"><svg class="wv" style="color:var(--cream)"><use href="#i-w"/></svg>
+  <div class="h"><h2>はじめての方は、<br>アカウント作りから<br>一緒に<wbr>やります</h2></div>
+  <div class="pic"><img src="img/hand.jpg" width="1200" height="800" loading="lazy" alt="ノートにメモを取る手元"></div>
+  <ul class="ok card"><li><svg class="i"><use href="#i-ok"/></svg>Zoomの<wbr>つなぎ方から、<wbr>事前に<wbr>ご案内します</li><li><svg class="i"><use href="#i-ok"/></svg>個別なので、<wbr>手が<wbr>止まっても<wbr>大丈夫です</li><li><svg class="i"><use href="#i-ok"/></svg>お顔や<wbr>お部屋、<wbr>画面は、<wbr>映さなくてもかまいません</li><li><svg class="i"><use href="#i-ok"/></svg>同じことを<wbr>何度<wbr>聞いても<wbr>大丈夫です</li><li><svg class="i"><use href="#i-ok"/></svg>専門用語は<wbr>使いません</li></ul>
+</section>
+
+<!-- 講師のプロファイルが届いたら、写真と文を入れて hidden を外す。共有ページの中（?embed）では、場所が分かるように表示する -->
+<section class="s9" data-n="9" id="teacher" hidden><svg class="wv" style="color:var(--cream)"><use href="#i-w"/></svg>
+  <div class="h"><h2>教える<wbr>人</h2></div>
+  <div class="face"><svg viewBox="0 0 92 80" fill="#b5ab8e" aria-hidden="true"><circle cx="46" cy="24" r="17"/><path d="M12 80c0-22 15-34 34-34s34 12 34 34z"/></svg>講師の<wbr>顔写真</div>
+  <p class="card">（ここに、<wbr>本人の<wbr>言葉で<br>短い<wbr>ごあいさつ）</p>
+</section>
+
+<section class="s10" data-n="10"><p class="card">ご希望の方には、<wbr>有料の<wbr>サポート付きレッスンも<wbr>ご用意しています。<wbr>もちろん、<mark>無料レッスンだけでも<wbr>大歓迎です。</mark></p></section>
+
+<section class="s11" data-n="11"><svg class="wv" style="color:#fff"><use href="#i-w"/></svg>
+  <div class="h"><h2>よく<wbr>ある<wbr>質問</h2></div>
+  <details><summary>スマホだけでも<wbr>参加できますか？</summary><p>はい、<wbr>スマホだけでも<wbr>参加できます。<wbr>パソコンのほうが<wbr>画面が<wbr>見やすく、<wbr>やれることも<wbr>増えるので、<wbr>お持ちの方には<wbr>パソコンを<wbr>おすすめしています。</p></details>
+  <details><summary>友達と<wbr>一緒に<wbr>受けられますか？</summary><p>はい。<wbr>お申し込みのときに、<wbr>お知らせください。</p></details>
+  <details><summary>顔を<wbr>映さないと<wbr>いけませんか？</summary><p>いいえ。<wbr>カメラは<wbr>オフのままで<wbr>大丈夫です。</p></details>
+  <details><summary>都合が<wbr>悪くなったら、<wbr>日時を<wbr>変えられますか？</summary><p>はい、<wbr>変更できます。<wbr>お気軽に<wbr>ご連絡ください。</p></details>
+  <details><summary>AIを<wbr>一度も<wbr>触ったことが<wbr>ありません。</summary><p>大丈夫です。<wbr>ChatGPTの<wbr>アカウントを<wbr>作るところから、<wbr>レッスンの中で<wbr>一緒に<wbr>やります。</p></details>
+  <details><summary>仕事で<wbr>使うとき、<wbr>会社の<wbr>情報を<wbr>入れないと<wbr>いけませんか？</summary><p>いいえ。<wbr>お客様の<wbr>名前や<wbr>会社の<wbr>大事な<wbr>情報は、<wbr>入れなくても<wbr>使えます。<wbr>レッスンも<wbr>その<wbr>形で<wbr>進めます。</p></details>
+  <details><summary>用意するものは<wbr>ありますか？</summary><p>パソコンか<wbr>スマホと、<wbr>メールアドレスだけです。</p></details>
+  <details><summary>本当に<wbr>無料ですか？</summary><p>無料です。<wbr>あとから<wbr>請求することは<wbr>ありません。<wbr>ChatGPTも、<wbr>無料で<wbr>使える範囲で<wbr>行います。</p></details>
+</section>
+
+<section class="s12" data-n="12"><svg class="wv" style="color:var(--cream)"><use href="#i-w"/></svg>
+  <div class="h"><h2>お申し込みは、<br>カレンダーから<wbr>選ぶだけ</h2></div>
+  <ol class="step"><li><div><b>空いている<wbr>日時を<wbr>選ぶ</b></div></li><li><div><b>お名前と<wbr>メールアドレスを<wbr>入れる</b></div></li><li><div><b>確認の<wbr>メールが<wbr>届く</b><span>Zoomの<wbr>つなぎ方も、<wbr>一緒に<wbr>お送りします</span></div></li><li><div><b>当日、<wbr>メールの<wbr>リンクを<wbr>押して<wbr>参加</b></div></li></ol>
+</section>
+
+<section class="s13" data-n="13" id="apply">
+  <div class="pic"><img src="img/family.jpg" width="1000" height="1250" loading="lazy" alt="手作りのカードを見て喜ぶ娘と、うれしそうな女性"></div>
+  <h2>「あなたが<wbr>いてくれて、<wbr>よかった」</h2>
+  <p class="sb">そう<wbr>言われる<wbr>明日のために、<br>まずは<wbr>無料の<wbr>60分で、<br>一緒に<wbr>AIを<wbr>触ってみませんか。</p>
+  <form id="f">
+    <h3>ご希望の<wbr>日時を<wbr>選んでください</h3>
+    <div class="cal" id="cal"></div><p id="when" role="status"></p>
+    <label>お名前<input name="n" autocomplete="name"></label>
+    <label>メールアドレス<input name="m" type="email" autocomplete="email"></label>
+    <label>ひと言 <small>（なくても<wbr>大丈夫です）</small><input name="h" placeholder="例: 友達と一緒"></label>
+    <button class="cta" type="submit">無料レッスンに<wbr>申し込む</button>
+    <p id="done" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>写真は<wbr>イメージです。</footer>
+<div class="stick off" id="stick"><a class="cta" href="#apply">空いている<wbr>日時を<wbr>見る</a></div>
+<script>
+// 共有ページの中では、各セクションの位置を親に知らせて、右の説明と高さをそろえる
+if(location.search.startsWith('?embed')){
+  document.documentElement.classList.add('embed');
+  document.body.classList.add('embed');
+  document.getElementById('teacher').hidden=false;
+  const tell=()=>parent.postMessage({lp:[...document.querySelectorAll('section[data-n]')].map(s=>[s.dataset.n,s.offsetTop,s.offsetHeight]),h:document.querySelector('footer').offsetTop+document.querySelector('footer').offsetHeight},'*');
+  new ResizeObserver(tell).observe(document.querySelector('main'));addEventListener('load',tell);
+  addEventListener('message',e=>{if(e.source===parent&&e.data==='tell')tell()});
+}
+// 下のボタンは、最初の画面と申し込み欄が見えているあいだは隠す
+const see=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?see.add(e.target):see.delete(e.target));document.getElementById('stick').classList.toggle('off',see.size>0)});
+io.observe(document.querySelector('.s1'));io.observe(document.getElementById('apply'));
+// 空き状況は仮（あさってから5日分）
+const D=[2,3,4,5,6].map(n=>{const d=new Date();d.setDate(d.getDate()+n);const w=d.getDay();return ['日月火水木金土'[w],w===6?'sat':w===0?'sun':'',(d.getMonth()+1)+'/'+d.getDate()]}),T=['10時','14時','20時'],O=['x〇〇','〇x〇','xx〇','〇〇x','〇〇〇'];
+const cal=document.getElementById('cal'),when=document.getElementById('when');
+cal.append(document.createElement('span'));
+D.forEach(d=>{const b=document.createElement('b');b.append(d[2],document.createElement('br'),d[0]);b.className=d[1];cal.append(b)});
+T.forEach((t,i)=>{
+  const s=document.createElement('span');s.className='tm';s.textContent=t;cal.append(s);
+  D.forEach((d,j)=>{
+    const nm=d[2]+' '+d[0]+'曜 '+t;
+    if(O[j][i]==='x'){const x=document.createElement('span');x.className='x';x.textContent='×';x.setAttribute('aria-label',nm+' 空きなし');cal.append(x);return}
+    const b=document.createElement('button');b.type='button';b.textContent='〇';b.setAttribute('aria-label',nm);b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{cal.querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e===b));when.textContent=d[2]+'（'+d[0]+'）'+t+' を選びました'};
+    cal.append(b)})});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('done').textContent='申し訳ありません。お申し込みの受付は、ただいま準備中です。まだお申し込みは完了していません。'};
+</script>
+</body>
+</html>
