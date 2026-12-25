@@ -611,6 +611,8 @@ main{padding-right:96px}@media(min-width:900px){main{padding-right:16px}}.tabs b
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.ver').forEach(v=>v.hidden=v.dataset.v!==b.dataset.v);scrollTo(0,0)});
 </script>
 <script>
+// Enter はふつうの改行（段落を分けない）
+document.addEventListener('beforeinput',e=>{if(e.inputType==='insertParagraph'&&e.target.closest&&e.target.closest('[contenteditable]')){e.preventDefault();document.execCommand('insertLineBreak')}});
 const KEY='toc_fv_v1', REPO='https://github.com/syuta-chiba/ai-customer-journey/issues/new', NL=String.fromCharCode(10), FENCE=String.fromCharCode(96).repeat(3);
 const vers=[...document.querySelectorAll('.ver')], save=document.getElementById('save'), undo=document.getElementById('undo'), msg=document.getElementById('msg');
 const txt=v=>{const h=v.hidden; v.hidden=false; const s=v.innerText; v.hidden=h; return s.split(NL).map(x=>x.trim()).filter(x=>x&&x!=='ここから下は今のLPと同じ')};

@@ -163,6 +163,7 @@ main{padding-right:96px}@media(min-width:900px){main{padding-right:16px}}</style
 <div id="bar"><button id="save" type="button" disabled>保存して<br>確定</button><button id="undo" type="button" hidden>元に<br>戻す</button></div>
 <div id="msg" hidden></div>
 <script>
+document.addEventListener('beforeinput',e=>{if(e.inputType==='insertParagraph'&&e.target.closest&&e.target.closest('[contenteditable]')){e.preventDefault();document.execCommand('insertLineBreak')}});
 const KEY='toc_text_doc_v2', REPO='https://github.com/syuta-chiba/ai-customer-journey/issues/new', NL=String.fromCharCode(10), FENCE=String.fromCharCode(96).repeat(3);
 const doc=document.getElementById('doc'), save=document.getElementById('save'), undo=document.getElementById('undo'), msg=document.getElementById('msg');
 const origHTML=doc.innerHTML, lines=()=>doc.innerText.split(NL).map(s=>s.trim()).filter(s=>s), orig=lines(), sig=orig.length+':'+orig.join('').length;
