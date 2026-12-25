@@ -612,7 +612,7 @@ document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.que
 </script>
 <script>
 // Enter はふつうの改行（段落を分けない）
-document.addEventListener('beforeinput',e=>{if(e.inputType==='insertParagraph'&&e.target.closest&&e.target.closest('[contenteditable]')){e.preventDefault();document.execCommand('insertLineBreak')}});
+function brHere(){const s=getSelection();if(!s.rangeCount)return;const r=s.getRangeAt(0);r.deleteContents();const br=document.createElement('br');r.insertNode(br);let n=br.nextSibling;while(n&&n.nodeType===3&&!n.data.length)n=n.nextSibling;if(!n){br.after(document.createElement('br'))}const r2=document.createRange();r2.setStartAfter(br);r2.collapse(true);s.removeAllRanges();s.addRange(r2)}function inEd(t){return t&&t.closest&&t.closest('[contenteditable]')}document.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229&&inEd(e.target)){e.preventDefault();brHere();e.target.closest('[contenteditable]').dispatchEvent(new Event('input',{bubbles:true}))}});document.addEventListener('beforeinput',e=>{if((e.inputType==='insertParagraph'||e.inputType==='insertLineBreak')&&inEd(e.target)){e.preventDefault();brHere();setTimeout(()=>inEd(e.target).dispatchEvent(new Event('input',{bubbles:true})))}});
 const KEY='toc_fv_v1', REPO='https://github.com/syuta-chiba/ai-customer-journey/issues/new', NL=String.fromCharCode(10), FENCE=String.fromCharCode(96).repeat(3);
 const vers=[...document.querySelectorAll('.ver')], save=document.getElementById('save'), undo=document.getElementById('undo'), msg=document.getElementById('msg');
 const txt=v=>{const h=v.hidden; v.hidden=false; const s=v.innerText; v.hidden=h; return s.split(NL).map(x=>x.trim()).filter(x=>x&&x!=='ここから下は今のLPと同じ')};
