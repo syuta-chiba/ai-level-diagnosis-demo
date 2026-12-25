@@ -21,7 +21,7 @@
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;line-height:1.7;-webkit-text-size-adjust:100%}
-.col{max-width:480px;margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 24px rgba(0,0,0,.06)}
+.col{max-width:var(--colw,480px);margin:0 auto;background:var(--paper);min-height:100vh;box-shadow:0 0 24px rgba(0,0,0,.06)}
 .hide{display:none!important}
 button{font-family:inherit}
 
@@ -139,6 +139,44 @@ ol.flow{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
 ol.flow li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:9px 12px;font-size:15px;font-weight:700}
 ol.flow li i{flex:none;font-style:normal;background:var(--navy);color:#fff;border-radius:50%;width:24px;height:24px;font-size:13px;display:inline-flex;align-items:center;justify-content:center;margin-top:1px}
 ol.flow li span{display:block;font-size:13px;font-weight:400;color:var(--sub)}
+/* だれがやるかの印: AIがやってくれる所を目立たせる */
+.who{display:inline-block;font-style:normal;font-size:11px;font-weight:800;border-radius:999px;padding:1px 9px;line-height:1.6}
+.who.ai{background:var(--pink);color:#fff}
+.who.me{background:#E4E6EA;color:#48566A}
+ol.flow li .who{display:table;margin-bottom:3px}
+ol.flow li.ai{background:#FFF1F5;box-shadow:inset 0 0 0 1.5px #F3A9C0}
+ol.flow li.ai i{background:var(--pink)}
+/* 流れは、点と線でつないだ形（年表のような見せ方）にする */
+ol.flow{display:block;margin-top:14px}
+ol.flow li,ol.flow li.ai{position:relative;display:block;background:none;box-shadow:none;border-radius:0;padding:0 0 14px 42px}
+ol.flow li:last-child{padding-bottom:0}
+ol.flow li::before{content:"";position:absolute;left:13px;top:28px;bottom:-2px;width:2px;background:#C9CED8}
+ol.flow li:last-child::before{display:none}
+ol.flow li i{position:absolute;left:0;top:0;width:28px;height:28px;margin:0;font-size:14px;box-shadow:0 0 0 4px #fff}
+ol.flow li > div{background:var(--bg);border-radius:10px;padding:9px 12px}
+ol.flow li.ai > div{background:#FFF1F5;box-shadow:inset 0 0 0 1.5px #F3A9C0}
+.plus{margin-top:20px;background:var(--teal-soft);border-radius:14px;padding:16px 14px 10px}
+.plus h3{font-size:17px;margin:0 0 10px}
+.plus .say{background:#fff;border-radius:10px;padding:8px 12px;font-weight:700;margin:0 0 8px}
+.plus p{margin:0 0 6px}
+/* 補足: 人がやる手順でも、場合によってはAIでできる所 */
+.hint{margin-top:10px;background:#FFF1F5;border:1.5px dashed #F3A9C0;border-radius:10px;padding:9px 11px 8px;font-weight:400}
+.hint b{display:block;font-size:13px;color:var(--pink);margin-bottom:4px}
+.hint p{font-size:13.5px!important;line-height:1.6;margin:0 0 6px!important;color:var(--ink)}
+.hint u{display:block;text-decoration:none;font-weight:700}
+.hint u::before{content:"▸ ";color:var(--pink)}
+.hint small{display:block;font-size:12px;color:var(--sub);line-height:1.6}
+.gstep > .hint{margin-bottom:6px}
+.guide h4{flex-wrap:wrap}
+.gstep{margin-top:22px}
+.gstep h4{margin-top:0}
+.gstep.ai{background:#FFF1F5;border:2px solid #F3A9C0;border-radius:14px;padding:14px 12px 8px}
+.gstep.ai h4 i{background:var(--pink)}
+.gstep.ai .copybox,.gstep.ai .sample{background:#fff}
+.guide h4 .who{margin-left:auto;align-self:center}
+.aisum{font-size:16px!important;font-weight:800;margin:6px 0 4px!important}
+.aisum b{color:var(--pink);font-size:20px}
+.aisum span{display:block;font-size:13px;font-weight:400;color:var(--sub);margin-top:2px}
 details.more{margin-top:14px}
 details.more summary{list-style:none;cursor:pointer;text-align:center;font-weight:800;font-size:15px;color:var(--teal);border:2px solid var(--teal);border-radius:12px;padding:11px}
 details.more summary::-webkit-details-marker{display:none}
@@ -153,6 +191,10 @@ form input{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line)
 .again{display:block;margin:22px auto 0;border:0;background:none;color:var(--sub);font-size:14px;cursor:pointer;text-decoration:underline}
 .sent{background:var(--teal-soft);border-radius:12px;padding:12px 14px;font-size:14px;margin-top:12px}
 </style>
+<script>
+/* 管理画面から ?w=820px などで開いたときだけ、確認用に幅を広げる（ふだんはスマホの幅のまま） */
+(function(){ var w = new URLSearchParams(location.search).get("w"); if (w && /^(\d+px|100%)$/.test(w)) document.documentElement.style.setProperty("--colw", w); })();
+</script>
 </head>
 <body>
 <div class="col">
@@ -205,13 +247,6 @@ form input{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line)
       <span class="lab">今の状態</span>
       <p id="rState" style="font-weight:700;font-size:16px"></p>
     </div>
-    <div class="box">
-      <span class="lab">次の一歩</span>
-      <h2 id="rNext"></h2>
-      <p id="rWhy"></p>
-      <p class="lab" id="rItemsHead" style="margin-top:6px"></p>
-      <ul class="items" id="rItems"></ul>
-    </div>
 
     <div class="box" id="rPainBox">
       <span class="lab">いちばん時間を取られている仕事</span>
@@ -260,10 +295,19 @@ form input{width:100%;font-size:16px;padding:12px;border:1.5px solid var(--line)
         <div class="sent hide" id="sent">これは確認用の下書きです。入力した内容は、どこにも送られていません。資料も、まだできていません。</div>
       </form>
     </div>
+    <!-- レベルごとの次の一歩。2026-12-15 ユーザー「ここで入れなくて ok、入れるとしても下」で、解決策と資料請求のあとに移した -->
+    <div class="box">
+      <span class="lab">次の一歩</span>
+      <h2 id="rNext"></h2>
+      <p id="rWhy"></p>
+      <p class="lab" id="rItemsHead" style="margin-top:6px"></p>
+      <ul class="items" id="rItems"></ul>
+    </div>
     <button class="again" id="againBtn">もう一度診断する</button>
   </section>
 </div>
 
+<script src="diagnosis_v2_steps.js"></script>
 <script>
 /* ---- 質問（使う人に見せる言葉。専門用語は使わない） ---- */
 const QUESTIONS = [
@@ -280,14 +324,14 @@ const QUESTIONS = [
   { id: "strict", q: "絶対にミスできない書類も、自動で作れていますか？", note: "例: オーナーへの収支報告、敷金の精算書、銀行に出す資料",
     choices: ["人が手で作っている", "一部は自動で作っている", "自動で作り、数字の確かめまで仕組みに入っている"] },
   { id: "pain", q: "いま、いちばん時間を取られている仕事はどれですか？", note: "",
-    choices: ["問い合わせへの返信", "物件の紹介文・広告づくり", "契約・更新・退去の手続き", "オーナーへの報告・連絡", "修繕・苦情への対応"] },
+    choices: ["問い合わせへの返信", "サイトへの物件情報の入力・紹介文作成", "契約・更新・退去の手続き", "オーナーへの報告・連絡", "修繕・苦情への対応"] },
   /* Q7 の答えに合わせて、その仕事の中身を深掘りする（質問と選択肢は DEEP から） */
   { id: "deep", q: "", note: "", choices: [] },
 ];
 const DEEP = [
   { q: "問い合わせへの返信で、特に手間がかかっているのはどれですか？",
-    choices: ["返信の文章を、一から考えること", "営業時間外や休みの日に来た問い合わせへの対応", "物件の空きや条件を調べること", "内見の日程のやりとり"] },
-  { q: "物件の紹介文・広告づくりで、特に手間がかかっているのはどれですか？",
+    choices: ["返信の文章を、一から考えること", "同じような内容の質問に、何度も答えていること", "物件の空きや条件を調べること", "内見の日程のやりとり"] },
+  { q: "サイトへの物件情報の入力・紹介文作成で、特に手間がかかっているのはどれですか？",
     choices: ["紹介文を、一から書くこと", "写真や間取り図の用意", "いくつものサイトへの入力・掲載", "情報の更新や取り下げ（決まった物件など）"] },
   { q: "契約・更新・退去の手続きで、特に手間がかかっているのはどれですか？",
     choices: ["期日の管理（更新・解約の予告・退去の立会い）", "契約書や案内文などの書類づくり", "入居者とのやりとり（日程・必要な書類）", "敷金の精算や、退去費用の説明"] },
@@ -301,7 +345,7 @@ const DEEP = [
 const TAGS = { now: "今すぐできる", sys: "仕組みを作ればできる", part: "一部はAIに任せられる" };
 const SOLVE = [
   [ ["now", "問い合わせの文面と物件の条件をAIに渡すと、返信の下書きがすぐに出ます。人は中身を確かめて、直して送るだけです。"],
-    ["sys", "問い合わせが来た時点で、AIが返信の下書きを用意しておく仕組みにできます。翌朝は、確かめて送るだけになります。"],
+    ["now", "何度も聞かれる質問と会社としての答えを、AIに一覧にしてもらえます。一度作れば、返信は選んで貼るだけ。ホームページに載せれば、聞かれる回数そのものが減ります。"],
     ["sys", "物件のデータとAIをつなぐと、「ペット可で駅から10分以内」のように言葉で聞くだけで、候補を出せます。空きの最新の状況は、人が確かめます。"],
     ["now", "候補日を入れた案内文の下書きは、今すぐAIで作れます。予定表とつなぐ仕組みにすれば、空いている時間から候補を自動で出せます。"] ],
   [ ["now", "物件の情報（間取り・駅からの距離・設備）を渡すと、紹介文の案がいくつか出ます。事実と違う表現や、広告のルールに合わない表現がないかは、人が確かめます。"],
@@ -323,14 +367,14 @@ const SOLVE = [
 ];
 /* アニメーションに出す言葉。DEMO[Q7の答え][Q8の答え] = [ボタンの文字, できあがるもの] */
 const DEMO = [
-  [["返信を作る", "返信の下書き"], ["返信を作る", "返信の下書き"], ["物件を探す", "条件に合う物件の一覧"], ["候補日を出す", "内見の案内文"]],
+  [["返信を作る", "返信の下書き"], ["一覧にする", "よくある質問と答え"], ["物件を探す", "条件に合う物件の一覧"], ["候補日を出す", "内見の案内文"]],
   [["紹介文を作る", "物件の紹介文"], ["説明文を作る", "写真の説明文"], ["掲載文を作る", "サイトごとの掲載文"], ["確認する", "取り下げが要る掲載の一覧"]],
   [["期日を確認", "期日が近い契約の一覧"], ["書類を作る", "更新の案内文"], ["案内文を作る", "入居者への案内文"], ["説明文を作る", "退去費用の説明文"]],
   [["報告書を作る", "今月の収支報告書"], ["提案を作る", "空室対策の提案"], ["説明文を作る", "見積もりの説明文"], ["文章にする", "オーナーへの連絡文"]],
   [["仕分ける", "急ぎの連絡の一覧"], ["依頼文を作る", "業者への依頼文"], ["報告文を作る", "経過の報告文"], ["返信を作る", "苦情への返信の下書き"]],
 ];
 /* できるようになるまでのやり方（しっかり版）。まず 1例だけ入れて、分量を見る（2026-12-02）。
-   GUIDE["Q7の答え-Q8の答え"]。今あるのは「物件の紹介文・広告づくり × 紹介文を一から書くこと」だけ。
+   GUIDE["Q7の答え-Q8の答え"]。今あるのは「サイトへの物件情報の入力・紹介文作成 × 紹介文を一から書くこと」だけ。
    物件の例と紹介文の例は架空。 */
 const GUIDE = {
   "1-0": `
@@ -395,20 +439,116 @@ const GUIDE = {
   <li>自社の「よく書けた紹介文」を 2〜3本、見本として一緒に貼る。会社の書き方に近づきます</li>
   <li>紹介文づくりには、入居者やオーナーの名前などの個人の情報は要りません。入れないでおきます</li>
 </ul>`,
+
+  /* 2例目（少し難しい例）: 契約・更新・退去の手続き × 期日の管理。数式の例は、広く使われている表計算ソフトで動く書き方 */
+  "2-0": `
+<h3>期日が近い契約を、毎週自動で知らせる仕組みの作り方</h3>
+<p>要るのは、表計算ソフトと生成AIだけです。AIには「数式や手順を教えてもらう係」をしてもらいます。契約者の名前などを、AIに渡す必要はありません。</p>
+
+<h4><i>1</i>契約の一覧を、1つの表にまとめる</h4>
+<p>1行に 1契約。列は、次の 7つがあれば始められます。</p>
+<ul>
+  <li>A：物件名・部屋番号</li><li>B：契約者（番号でもかまいません）</li><li>C：契約の種類（普通・定期）</li>
+  <li>D：契約の満了日</li><li>E：解約の予告の期限（何か月前か）</li><li>F：担当者</li><li>G：対応の状況（未対応・案内済み・完了）</li>
+</ul>
+<p>紙や別々のファイルに分かれている場合は、満了日が近い順に、まず半年ぶんだけ入力すれば十分です。</p>
+
+<h4><i>2</i>「あと何日」の列を足す</h4>
+<p>AIに、列の並びだけを伝えて、数式を作ってもらいます。表の中身は貼りません。</p>
+<div class="copybox"><div class="head"><span>AIへの頼み方（数式を作ってもらう）</span><button type="button" data-copy="gPromptB1">コピー</button></div>
+<pre id="gPromptB1">表計算ソフトで、賃貸の契約の一覧を管理しています。
+列は次のとおりです。2行目からデータが入っています。
+A：物件名・部屋番号　B：契約者番号　C：契約の種類　D：契約の満了日　E：解約予告の期限（か月）　F：担当者　G：対応の状況
+
+次の 2つの列を足したいです。数式と、入れる場所を教えてください。
+・H列：満了日まで、あと何日か
+・I列：あと何日かに応じた印（30日以内は「至急」、90日以内は「そろそろ」、過ぎていたら「期限切れ」、それ以外は空欄）
+
+使っている表計算ソフトは（ここにソフトの名前）です。</pre></div>
+<div class="sample"><b>AIが返してくる数式の例</b>
+H2 に入れる：=D2-TODAY()<br>
+I2 に入れる：=IF(H2&lt;0,"期限切れ",IF(H2&lt;=30,"至急",IF(H2&lt;=90,"そろそろ","")))<br><br>
+この 2つを、いちばん下の行までコピーします。</div>
+
+<h4><i>3</i>期日が近い契約だけを、抜き出す</h4>
+<p>「至急」「そろそろ」の行だけが見えるようにします。やり方は 2つあります。</p>
+<ul>
+  <li><b>かんたん</b>：I列で、絞り込み（フィルター）をかける</li>
+  <li><b>しっかり</b>：別のシートに、近い契約だけの一覧を自動で出す。AIに「I列が『至急』か『そろそろ』の行だけを、別のシートに、あと何日かが少ない順で出す数式を教えて」と頼みます</li>
+</ul>
+<p>ここまでで、表を開けば「今週動く契約」がひと目で分かるようになります。</p>
+
+<h4><i>4</i>毎週、自動で知らせるようにする</h4>
+<p>表を開かなくても、担当者に知らせが届くようにします。小さなプログラムが要りますが、書くのはAIです。</p>
+<div class="copybox"><div class="head"><span>AIへの頼み方（知らせる仕組みを作ってもらう）</span><button type="button" data-copy="gPromptB2">コピー</button></div>
+<pre id="gPromptB2">（上の表の説明に続けて）
+毎週月曜の朝 9時に、I列が「至急」か「そろそろ」で、G列が「完了」ではない契約を、担当者ごとにまとめて、メールで知らせる仕組みを作りたいです。
+
+プログラムを書いたことがない人でもできるように、どの画面を開いて、どこに何を貼るかを、1つずつ順番に教えてください。
+メールには、物件名・部屋番号、満了日、あと何日か、だけを載せてください。</pre></div>
+<p>うまく動かないときは、画面に出たエラーの文をそのままAIに貼って、「これが出ました。どう直せばいいですか」と聞きます。</p>
+<p>動き出してから最初の 1か月は、届いた知らせと表を見比べて、もれがないかを確かめます。</p>
+
+<h4><i>5</i>人が確かめる所を決めておく</h4>
+<p>仕組みは、表に入っている日付のとおりにしか動きません。次の所は、人が見ます。</p>
+<ul class="check">
+  <li>満了日が空欄の行や、日付の打ち間違いがないか（月に 1回、表を見直す）</li>
+  <li>解約の予告の期限は、契約ごとに違うことがあります。契約書のとおりに入っているか</li>
+  <li>定期の契約は、終わりの通知を出す時期が法律で決まっています（契約の期間が 1年以上なら、満了の 1年前から 6か月前までの間）。普通の契約と分けて印を付ける</li>
+  <li>知らせが届いたあと、誰が・いつまでに動くか。動いたら、G列を必ず書き換える</li>
+  <li>更新するか、条件を変えるかの判断は、人がする</li>
+</ul>
+<p>ここまでできたら、知らせに続けて、更新の案内文まで自動で作る形につなげられます。</p>`,
 };
-/* 結果の画面に出す「大まかな流れ」。くわしい中身（GUIDE）は、資料のほうに入れる */
+/* 結果の画面に出す「大まかな流れ」。くわしい中身（GUIDE）は「くわしいやり方を見る」で開く。
+   steps = [見出し, 一言, だれがやるか]。だれがやるか: "ai" = AIがやってくれる ／ "me" = 人がやる */
 const FLOW = {
-  "1-0": { title: "今日からできる、紹介文の下書きの作り方", steps: [
-    ["物件の情報を、手元にそろえる", "場所・駅からの距離・家賃・間取り・設備など"],
-    ["AIに、決まった頼み方で送る", "字数や書き方の条件を付けて頼みます"],
-    ["気になる所は、一言で直してもらう", "「もっと短く」「ファミリー向けに」など"],
-    ["載せる前に、人が確かめる", "数字や、広告で使えない言葉がないか"],
-    ["2回目からは、もっと楽にする", "頼み方を保存して、使い回します"],
-  ] },
+  "1-0": { title: "今日からできる、紹介文の下書きの作り方",
+    sum: "文章を書くのも、直すのも、AIです。人は、情報をそろえて、最後に確かめるだけ。", steps: [
+    ["物件の情報を、手元にそろえる", "場所・駅からの距離・家賃・間取り・設備など", "me",
+      { cases: [["物件の情報が、チラシや図面にしかない", "写真を撮ってAIに渡すと、情報を書き出してもらえます"]] }],
+    ["紹介文を書く", "決まった頼み方で送るだけ。文章は、AIが書いてくれます", "ai"],
+    ["気になる所を直す", "「もっと短く」「ファミリー向けに」と、一言頼むだけ", "ai"],
+    ["載せる前に、確かめる", "数字や、広告で使えない言葉がないか", "me"],
+    ["頼み方を保存しておく", "2回目からは、物件の情報を書き入れるだけ", "me"],
+  ],
+    plus: { title: "書き方は、物件に合わせて変えられます",
+      says: ["単身向けの部屋は、駅からの近さと収納を先に書く", "ファミリー向けは、広さと周りの環境を先に書く"],
+      text: "このように頼み方に一言足すだけで、探している人に届く紹介文に変えられます。" } },
+  "2-0": { title: "期日が近い契約を、毎週自動で知らせる仕組みの作り方",
+    sum: "数式も、プログラムも、AIが作ります。人は、表を用意して、貼り付けて、確かめるだけ。", steps: [
+    ["契約の一覧を、1つの表にまとめる", "1行に 1契約。満了日・担当者など 7つの列", "me",
+      /* 補足: 人がやる手順でも、場合によってはAIでできる所 */
+      { cases: [["契約書が、紙や PDF のまま", "AIに読み取らせて、満了日などを表に書き出してもらえます"],
+                ["表が、いくつものファイルに分かれている", "AIに、列をそろえて 1つにまとめてもらえます"]] }],
+    ["「あと何日」を計算する数式を作る", "難しそうですが、AIに頼めば、貼るだけの数式が返ってきます", "ai"],
+    ["期日が近い契約だけを、抜き出す", "抜き出す数式も、AIが作ってくれます", "ai"],
+    ["毎週、自動で知らせる仕組みを作る", "プログラムを書くのは、AI。人は、言われた所に貼るだけ", "ai"],
+    ["確かめる所を決めておく", "日付の打ち間違い、契約ごとの期限の違い", "me"],
+  ],
+    /* 流れのあと（資料請求の上）に出す、ひとこと。設定しだいでできること */
+    plus: { title: "知らせるタイミングは、自由に決められます",
+      says: ["期日の 1か月前に、リマインドのメールを送る", "この契約は、3か月前から知りたい"],
+      text: "このように設定しておくことで、あらかじめ準備する時間を作ることができます。" } },
 };
+const WHO = { ai: "AIがやってくれる", me: "人がやる" };
+/* 残りの 18通りは diagnosis_v2_steps.js（window.STEPS）から足す */
+Object.entries(window.STEPS || {}).forEach(([k, v]) => {
+  FLOW[k] = { title: v.title, sum: v.sum, steps: v.steps.map(x => [x.t, x.d, x.who, x.hint]), plus: v.plus };
+  GUIDE[k] = (v.intro ? "<p>" + v.intro + "</p>" : "") + v.steps.map((x, i) => "<h4><i>" + (i + 1) + "</i>" + x.t + "</h4>" + x.body).join("");
+});
 function flowHtml(f) {
-  return "<h3>" + f.title + "</h3><ol class=\"flow\">" + f.steps.map((s, i) =>
-    "<li><i>" + (i + 1) + "</i><div>" + s[0] + "<span>" + s[1] + "</span></div></li>").join("") + "</ol>";
+  const n = f.steps.filter(s => s[2] === "ai").length;
+  return "<h3>" + f.title + "</h3>" +
+    "<p class=\"aisum\">" + f.steps.length + "つの手順のうち <b>" + n + "つ</b>は、AIがやってくれます。<span>" + f.sum + "</span></p>" +
+    "<ol class=\"flow\">" + f.steps.map((s, i) =>
+      "<li class=\"" + s[2] + "\"><i>" + (i + 1) + "</i><div><em class=\"who " + s[2] + "\">" + WHO[s[2]] + "</em>" + s[0] + "<span>" + s[1] + "</span>" + hintHtml(s[3]) + "</div></li>").join("") + "</ol>";
+}
+function hintHtml(h) {
+  if (!h) return "";
+  return "<div class=\"hint\"><b>こんな場合は、ここもAIでできます</b>" +
+    h.cases.map(c => "<p><u>" + c[0] + "</u>" + c[1] + "</p>").join("") +
+    (h.note ? "<small>" + h.note + "</small>" : "") + "</div>";
 }
 function qOf(q) { return q.id === "deep" ? Object.assign({}, q, DEEP[ans.pain || 0]) : q; }
 
@@ -518,10 +658,28 @@ function renderResult(force) {
     /* 流れを見せ、「くわしいやり方を見る」を押すと、その場でくわしい版が開く。?full=1 は最初から開いた状態 */
     const open = new URLSearchParams(location.search).get("full") ? " open" : "";
     const guide = FLOW[key] && (flowHtml(FLOW[key]) + (GUIDE[key] ? "<details class=\"more\"" + open + "><summary>くわしいやり方を見る</summary>" + GUIDE[key] + "</details>" : ""));
-    $("rGuide").innerHTML = guide || "";
+    const pl = FLOW[key] && FLOW[key].plus;
+    const plus = pl ? "<div class=\"plus\"><h3>" + pl.title + "</h3>" + pl.says.map(x => "<p class=\"say\">「" + x + "」</p>").join("") + "<p>" + pl.text + "</p></div>" : "";
+    $("rGuide").innerHTML = guide ? guide + plus : "";
     $("rGuide").classList.toggle("hide", !guide);
+    if (FLOW[key]) $("rGuide").querySelectorAll("details.more h4").forEach((h, i) => {
+      const st = FLOW[key].steps[i];
+      if (!st) return;
+      h.lastChild.textContent = st[0];             // 見出しは、流れと同じ言葉にそろえる
+      const em = document.createElement("em");
+      em.className = "who " + st[2];
+      em.textContent = WHO[st[2]];
+      h.appendChild(em);
+      /* 手順ごとにひとまとめにする。AIがやってくれる手順は、枠で囲んで目立たせる */
+      const wrap = document.createElement("div");
+      wrap.className = "gstep " + st[2];
+      h.parentNode.insertBefore(wrap, h);
+      let n = h;
+      while (n && (n === h || n.tagName !== "H4")) { const next = n.nextSibling; wrap.appendChild(n); n = next; }
+      if (st[3]) wrap.insertAdjacentHTML("beforeend", hintHtml(st[3]));
+    });
     $("rGuide").querySelectorAll("[data-copy]").forEach(b => b.onclick = () => {
-      navigator.clipboard.writeText($(b.dataset.copy).textContent).then(() => { b.textContent = "コピーしました"; setTimeout(() => b.textContent = "コピー", 1500); });
+      navigator.clipboard.writeText(b.closest(".copybox").querySelector("pre").textContent).then(() => { b.textContent = "コピーしました"; setTimeout(() => b.textContent = "コピー", 1500); });
     });
     const [btn, out] = DEMO[ans.pain][ans.deep];
     $("dBtn").textContent = btn;

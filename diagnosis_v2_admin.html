@@ -11,36 +11,72 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
 body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic UI",system-ui,sans-serif;color:#1B2A41;background:#E9E6DF;display:flex}
-nav{width:300px;flex:none;background:#fff;border-right:1px solid #DDD9CE;overflow:auto;padding:14px 12px 24px}
+nav{display:none;width:260px;flex:none;background:#fff;border-right:1px solid #DDD9CE;overflow:auto;padding:14px 12px 24px}
 nav h1{font-size:16px;margin:0 0 4px}
 nav p{font-size:12px;color:#5B6676;margin:0 0 10px;line-height:1.6}
+.full{display:block;font-size:13px;font-weight:700;background:#FFF1F5;border:1.5px solid #F3A9C0;border-radius:8px;padding:7px 9px;margin:0 0 6px;cursor:pointer}
 nav h2{font-size:12px;color:#0E6B63;margin:16px 0 6px;letter-spacing:.05em}
 nav button{display:block;width:100%;text-align:left;border:1.5px solid transparent;background:none;border-radius:8px;padding:7px 10px;font-size:14px;font-family:inherit;color:inherit;cursor:pointer;line-height:1.45}
 nav button:hover{background:#F3F1EC}
 nav button.on{background:#E3EFEC;border-color:#0E6B63;font-weight:700}
-main{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;padding:12px}
-.bar{display:flex;align-items:center;gap:12px;margin-bottom:10px;width:100%;max-width:480px}
-.bar button{border:0;background:#16263F;color:#fff;border-radius:10px;padding:9px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
-.bar button:disabled{opacity:.3;cursor:default}
-.bar .now{flex:1;text-align:center;font-weight:700;font-size:15px}
-.bar .now small{display:block;font-weight:400;font-size:12px;color:#5B6676}
-iframe{flex:1;width:100%;max-width:480px;border:1px solid #CFCABD;border-radius:14px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.12)}
-@media (max-width:760px){body{flex-direction:column}nav{width:auto;max-height:34vh;border-right:0;border-bottom:1px solid #DDD9CE}}
+main{flex:1;display:flex;align-items:stretch;justify-content:center;gap:10px;min-width:0;height:100vh;padding:8px}
+.side{width:150px;flex:none;display:flex;flex-direction:column;gap:12px;padding-top:4px}
+.back{display:block;text-align:center;font-size:14px;font-weight:700;color:#16263F;background:#fff;border:1.5px solid #16263F;border-radius:10px;padding:9px 0;text-decoration:none}
+.pn{display:flex;gap:6px}.pn button{flex:1;padding:9px 0!important}
+.wsel{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.wsel::before{content:"表示の幅";font-size:12px;color:#5B6676}
+.wsel button{border:1.5px solid #CFCABD;background:#fff;color:#1B2A41;border-radius:99px;padding:5px 14px;font-size:13px;font-weight:700;font-family:inherit;cursor:pointer}
+.wsel button.on{background:#16263F;border-color:#16263F;color:#fff}
+.pn button{border:0;background:#16263F;color:#fff;border-radius:10px;padding:9px 18px;font-size:15px;font-weight:700;font-family:inherit;cursor:pointer}
+.pn button:disabled{opacity:.3;cursor:default}
+.now{font-weight:700;font-size:14px;line-height:1.5}
+.now small{display:block;font-weight:400;font-size:12px;color:#5B6676}
+.pnote{font-size:11.5px;color:#5B6676;line-height:1.6;margin:0 0 8px}
+.pnote b{display:inline-block;width:10px;height:10px;border-radius:3px;vertical-align:-1px;margin:0 3px 0 6px}
+.prow{margin:0 0 10px}
+.prow h3{font-size:12.5px;margin:0 0 4px;display:flex;justify-content:space-between;align-items:baseline}
+.prow h3 small{font-weight:400;color:#5B6676;font-size:11px}
+.cells{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+nav .cells button{font-size:12px;line-height:1.35;padding:7px 7px;border-radius:7px;border:1.5px solid transparent;min-height:44px}
+nav .cells button.ok{background:#DCEFEA;color:#0B5A53}
+nav .cells button.ai{background:#FFF4D6;color:#6E4E00}
+nav .cells button:hover{filter:brightness(.96)}
+nav .cells button.on{border-color:#16263F;font-weight:700;background-blend-mode:normal}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:99px;padding:1px 7px;margin-left:6px;vertical-align:1px}
+.tag.ok{background:#E3EFEC;color:#0E6B63}
+.tag.ai{background:#FFF4D6;color:#8A6100}
+.done::before{content:"✓ ";color:#0E6B63;font-weight:700}
+.prog{font-size:13px;font-weight:700;background:#F3F1EC;border-radius:8px;padding:7px 9px;margin:0 0 6px}
+.legend{font-size:12px;color:#5B6676;line-height:1.8;margin:0 0 8px}
+.chk{display:flex;align-items:flex-start;gap:6px;font-size:14px;font-weight:700;background:#fff;border:1.5px solid #CFCABD;border-radius:10px;padding:9px 10px;cursor:pointer;line-height:1.45}
+main{--w:100%}
+iframe{flex:1 1 auto;height:100%;min-width:0;max-width:var(--w);border:1px solid #CFCABD;border-radius:14px;background:#fff;box-shadow:0 4px 18px rgba(0,0,0,.12)}
+@media (max-width:760px){body{flex-direction:column}nav{width:auto;max-height:34vh;border-right:0;border-bottom:1px solid #DDD9CE}main{height:auto;flex-wrap:wrap}.side{width:auto;flex-direction:row;flex-wrap:wrap}iframe{height:80vh;flex-basis:100%}}
 </style>
 </head>
 <body>
 <nav>
   <h1>診断の下書き v2</h1>
   <p>全部の画面を 1枚ずつ見られます。← → キーでも進めます。</p>
+  <p><a href="diagnosis_v2_text.html" target="_blank">解決策とやり方 20通りを、文章だけで読む →</a></p>
+  <div class="prog" id="prog"></div>
+  <div class="legend"><span class="tag ok" style="margin:0">添削済み</span> 一緒に直したもの<br><span class="tag ai" style="margin:0">AIの案</span> エージェントが同じ形で作ったもの（まだ誰も確かめていない）</div>
+  <label class="full"><input type="checkbox" id="full"> 「くわしいやり方を見る」を開いた状態で見る</label>
   <div id="list"></div>
 </nav>
 <main>
-  <div class="bar">
-    <button id="prev">← 前</button>
-    <div class="now"><span id="title"></span><small id="pos"></small></div>
-    <button id="next">次 →</button>
-  </div>
   <iframe id="view" title="診断の画面"></iframe>
+  <div class="side">
+    <a class="back" id="back" href="diagnosis_v2_text.html">← 一覧に戻る</a>
+    <div class="pn"><button id="prev">← 前</button><button id="next">次 →</button></div>
+    <div class="now"><span id="title"></span><small id="pos"></small></div>
+    <label class="chk"><input type="checkbox" id="seen"> この画面は確認した</label>
+    <div class="wsel" id="wsel">
+      <button data-w="100%">画面いっぱい</button>
+      <button data-w="820px">iPad</button>
+      <button data-w="390px">スマホ</button>
+    </div>
+  </div>
 </main>
 <script>
 const PAGE = "diagnosis_v2.html";
@@ -54,7 +90,7 @@ const SCREENS = [
   ["質問", "Q6 ミスできない書類も自動か", "?q=6"],
   ["質問", "Q7 いちばん時間を取られている仕事", "?q=7"],
   ["Q8 深掘り（Q7 の答えで変わる）", "Q8 問い合わせへの返信", "?q=8&pain=0"],
-  ["Q8 深掘り（Q7 の答えで変わる）", "Q8 物件の紹介文・広告づくり", "?q=8&pain=1"],
+  ["Q8 深掘り（Q7 の答えで変わる）", "Q8 サイトへの物件情報の入力・紹介文作成", "?q=8&pain=1"],
   ["Q8 深掘り（Q7 の答えで変わる）", "Q8 契約・更新・退去の手続き", "?q=8&pain=2"],
   ["Q8 深掘り（Q7 の答えで変わる）", "Q8 オーナーへの報告・連絡", "?q=8&pain=3"],
   ["Q8 深掘り（Q7 の答えで変わる）", "Q8 修繕・苦情への対応", "?q=8&pain=4"],
@@ -65,45 +101,115 @@ const SCREENS = [
   ["結果", "レベル5 ハイレベルに活用", "?lv=5"],
 ];
 /* 結果に出す解決策（Q7 × Q8 の答えごと、20通り）。レベル3 の結果の中で見せる */
-const PAIN = ["問い合わせ", "紹介文・広告", "契約・更新・退去", "オーナー", "修繕・苦情"];
+const PAIN_FULL = ["問い合わせへの返信", "サイトへの物件情報の入力・紹介文作成", "契約・更新・退去の手続き", "オーナーへの報告・連絡", "修繕・苦情への対応"];
+const PAIN = ["問い合わせ", "サイト入力・紹介文", "契約・更新・退去", "オーナー", "修繕・苦情"];
 const DEEP = [
-  ["返信の文章を考える", "時間外の問い合わせ", "空きや条件を調べる", "内見の日程"],
+  ["返信の文章を考える", "同じ質問に何度も", "空きや条件を調べる", "内見の日程"],
   ["紹介文を書く", "写真・間取り図", "サイトへの入力", "更新・取り下げ"],
   ["期日の管理", "書類づくり", "入居者とのやりとり", "敷金の精算・費用の説明"],
   ["毎月の収支報告", "提案づくり", "見積もりの説明と了承", "個別の連絡の文章"],
   ["受付と急ぎの見分け", "業者の手配と日程", "経過の報告", "苦情への返信"],
 ];
-SCREENS.push(["やり方の例（紹介文づくり）", "結果に出す版（流れ ＋ 資料請求）", "?lv=2&pain=1&deep=0#rPainBox"]);
-SCREENS.push(["やり方の例（紹介文づくり）", "「くわしいやり方を見る」を開いた状態", "?lv=2&pain=1&deep=0&full=1#rPainBox"]);
 PAIN.forEach((p, i) => DEEP[i].forEach((d, k) =>
-  SCREENS.push(["結果に出す解決策（Q7 × Q8 の答えごと）", p + " × " + d, "?lv=3&pain=" + i + "&deep=" + k + "#rPainBox"])));
+  SCREENS.push(["解決策とやり方 20通り", p + " × " + d, "?lv=3&pain=" + i + "&deep=" + k + "#rPainBox"])));
+/* ユーザーと一緒に直した解決策（Q7-Q8 の番号）。ほかは同じ形でエージェントが作った案 */
+const REVIEWED = ["1-0", "2-0"];
+/* 「確認した」の印はこのブラウザにだけ残る */
+const SEEN_KEY = "diag_v2_admin_seen";
+const seen = new Set(JSON.parse(localStorage.getItem(SEEN_KEY) || "[]"));
 const $ = id => document.getElementById(id);
 let cur = 0;
 const list = $("list");
 let group = "";
+let grid = null, rowBox = null, rowPain = -1;
 SCREENS.forEach(([g, t], i) => {
   if (g !== group) { const h = document.createElement("h2"); h.textContent = g; list.appendChild(h); group = g; }
   const b = document.createElement("button");
-  b.textContent = t;
   b.onclick = () => go(i);
-  list.appendChild(b);
+  const pi = SCREENS[i][2].match(/pain=(\d)&deep=(\d)/);
+  if (!pi) { b.textContent = t; list.appendChild(b); return; }
+  /* 20通りは、Q7（行）× Q8（マス）の表にする。色 = 添削済み／AIの案 */
+  const pn = +pi[1], dn = +pi[2];
+  if (!grid) {
+    const n = REVIEWED.length;
+    const note = document.createElement("p");
+    note.className = "pnote";
+    note.innerHTML = "見出し = Q7 いちばん時間を取られている仕事<br>マス = Q8 その中でも大変なこと<br>"
+      + "<b style='background:#DCEFEA'></b>添削済み " + n + "<b style='background:#FFF4D6'></b>AIの案 " + (20 - n);
+    list.appendChild(note);
+    grid = true;
+  }
+  if (pn !== rowPain) {
+    rowPain = pn;
+    const row = document.createElement("div");
+    row.className = "prow";
+    const okN = DEEP[pn].filter((_, k) => REVIEWED.includes(pn + "-" + k)).length;
+    row.innerHTML = "<h3>" + PAIN_FULL[pn] + (okN ? "<small>添削済み " + okN + "</small>" : "") + "</h3>";
+    rowBox = document.createElement("div");
+    rowBox.className = "cells";
+    row.appendChild(rowBox);
+    list.appendChild(row);
+  }
+  b.textContent = DEEP[pn][dn];
+  b.title = t;
+  b.className = REVIEWED.includes(pn + "-" + dn) ? "ok" : "ai";
+  rowBox.appendChild(b);
 });
 function go(i) {
   cur = Math.max(0, Math.min(SCREENS.length - 1, i));
-  $("view").src = PAGE + SCREENS[cur][2];
+  let q = SCREENS[cur][2];
+  if ($("full").checked && q.includes("pain=")) q = q.replace("#", "&full=1#");
+  const w = localStorage.getItem("diag_v2_admin_w2") || "100%";
+  const [base, hash] = q.split("#");
+  $("view").src = PAGE + (base ? base + "&" : "?") + "w=" + encodeURIComponent(w) + (hash ? "#" + hash : "");
   $("title").textContent = SCREENS[cur][1];
+  /* 文章だけのページの、同じ項目の所へ戻る */
+  const pk = SCREENS[cur][2].match(/pain=(\d)&deep=(\d)/);
+  $("back").href = "diagnosis_v2_text.html" + (pk ? "#p" + pk[1] + "-" + pk[2] : "");
   $("pos").textContent = (cur + 1) + " / " + SCREENS.length;
   $("prev").disabled = cur === 0;
   $("next").disabled = cur === SCREENS.length - 1;
-  [...list.querySelectorAll("button")].forEach((b, k) => b.classList.toggle("on", k === cur));
+  $("seen").checked = seen.has(SCREENS[cur][2] || "top");
+  paint();
   const on = list.querySelector("button.on");
   if (on) on.scrollIntoView({ block: "nearest" });
   history.replaceState(null, "", "#" + (cur + 1));
 }
+function paint() {
+  [...list.querySelectorAll("button")].forEach((b, k) => {
+    b.classList.toggle("on", k === cur);
+    b.classList.toggle("done", seen.has(SCREENS[k][2] || "top"));
+  });
+  const n = SCREENS.filter(x => seen.has(x[2] || "top")).length;
+  $("prog").textContent = "確認した画面 " + n + " / " + SCREENS.length;
+}
+$("seen").onchange = () => {
+  const k = SCREENS[cur][2] || "top";
+  $("seen").checked ? seen.add(k) : seen.delete(k);
+  localStorage.setItem(SEEN_KEY, JSON.stringify([...seen]));
+  paint();
+};
+/* 表示の幅。選んだものはこのブラウザに残る（はじめは画面いっぱい） */
+function setW(w, reload) {
+  document.querySelector("main").style.setProperty("--w", w);
+  [...$("wsel").children].forEach(b => b.classList.toggle("on", b.dataset.w === w));
+  localStorage.setItem("diag_v2_admin_w2", w);
+  if (reload) go(cur);
+}
+[...$("wsel").children].forEach(b => b.onclick = () => setW(b.dataset.w, true));
+setW(localStorage.getItem("diag_v2_admin_w2") || "100%");
 $("prev").onclick = () => go(cur - 1);
+$("full").onchange = () => go(cur);
 $("next").onclick = () => go(cur + 1);
 document.addEventListener("keydown", e => { if (e.key === "ArrowRight") go(cur + 1); if (e.key === "ArrowLeft") go(cur - 1); });
-go((parseInt(location.hash.slice(1), 10) || 1) - 1);
+/* #p1-0 のように来たら、その解決策の画面を開く（文章だけのページから） */
+function fromHash() {
+  const h = location.hash.slice(1), m = h.match(/^p(\d)-(\d)$/);
+  if (m) { const k = SCREENS.findIndex(x => x[2].includes("pain=" + m[1] + "&deep=" + m[2] + "#")); if (k >= 0) return go(k); }
+  go((parseInt(h, 10) || 1) - 1);
+}
+window.addEventListener("hashchange", fromHash);
+fromHash();
 </script>
 </body>
 </html>
