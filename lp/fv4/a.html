@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>40代・50代・60代からのAI 無料60分 個別レッスン</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--min:min(6.8vw,26.5px);--ink:#3a2e28;--sub:#66574e;--org:#d36927;--bei:#fff5e6;--aqua:#e2f6f9;--line:#eadccb;--f:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:74px}
+/* 40〜60代が読みやすいように: 本文18px以上、行間・字間はゆったり、同じ大きさでそろえる */
+body{margin:0;background:#fdecd6;color:var(--ink);font:500 max(18px,var(--min))/1.75 var(--f);letter-spacing:.05em;word-break:auto-phrase;text-wrap:pretty;-webkit-text-size-adjust:100%}
+main,footer,.top{max-width:480px;margin:0 auto}
+main{background:#fff;overflow:clip}
+h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}ul,ol{list-style:none}
+h2,h3{font-weight:500}b{font-weight:700}
+img{display:block;width:100%;height:auto;object-fit:cover}
+svg.i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
+.nb{display:inline-block}
+section{position:relative;padding:64px 22px 72px}
+.wv{position:absolute;left:0;top:-25px;width:100%;height:26px;display:block;z-index:1}
+/* 見出し: オレンジの点と小さな言葉、左よせ。右にイラスト */
+.h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:32px}
+.h h2{flex:none;font-size:max(min(8.6vw,36px),var(--min));line-height:1.5;letter-spacing:.07em}
+.h small{display:flex;align-items:center;gap:9px;margin-bottom:8px;font-size:max(16px,var(--min));font-weight:700;line-height:1.5;color:var(--org)}
+.h small::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.h img{flex:0 1 128px;min-width:0;max-height:120px;object-fit:contain;mix-blend-mode:multiply}
+.h h2.one{white-space:nowrap}.h h2.one wbr{display:none}
+mark{background:linear-gradient(transparent 62%,#ffd9a6 62%);color:inherit;font-weight:700}
+.big{display:block;font-size:max(min(6.6vw,26px),var(--min));line-height:1.55;color:var(--org)}
+/* 枠（カード）は、日めくり・申し込みカレンダー・「お気軽に」の3つだけ。ほかは余白と点線で区切る */
+/* カレンダーの金具 */
+.ring{position:relative}
+.ring::before{content:"";position:absolute;z-index:2;left:14px;right:14px;top:-13px;height:28px;background:repeat-x center/24px 28px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28'%3E%3Ccircle cx='13' cy='22' r='4' fill='%23eadccb'/%3E%3Cpath d='M13 22c4-8 3-19-2-19S5 9 7 14' fill='none' stroke='%23a9b4b8' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E")}
+/* ボタン: 影と矢印で、押せると分かるように */
+.cta{position:relative;display:block;width:100%;min-height:66px;padding:16px 44px 16px 14px;white-space:nowrap;border:0;border-radius:99px;background:var(--org);box-shadow:0 5px 0 #97400c;color:#fff;font:700 max(20px,var(--min))/1.5 var(--f);letter-spacing:-.02em;text-align:left;text-decoration:none;cursor:pointer}a.cta wbr{display:none}.hint{display:block;font-weight:500}button.cta{white-space:normal}
+.cta::after{content:"";position:absolute;right:10px;top:50%;width:28px;height:28px;margin-top:-14px;border-radius:50%;background:#fff center/16px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8h11M8.500 3.500 13 8l-4.500 4.500' fill='none' stroke='%23d36927' stroke-width='2.400' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.cta:active{transform:translateY(4px);box-shadow:0 1px 0 #97400c}
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #1667c9;outline-offset:3px}
+/* 上の帯 */
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:0 14px;min-height:62px;background:var(--bei)}
+.logo{display:flex;align-items:center;gap:9px;min-height:62px;padding:6px 0;font:700 max(18px,var(--min))/1.3 var(--f)}
+.logo small{display:none;font-size:max(13px,var(--min));font-weight:500;color:var(--sub)}
+.logo svg{width:38px;flex:none}
+.top a{white-space:nowrap;padding:16px 14px 12px;border-radius:0 0 12px 12px;background:var(--org);color:#fff;font:700 max(16px,var(--min))/1.4 var(--f);text-decoration:none}
+/* 1 */
+.s1{padding:20px 10px 60px;background:var(--bei)}
+.board{padding:22px 12px 12px;background:#fff;border-radius:20px}
+h1{display:grid;justify-items:center;padding:18px 0 20px;font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;font-size:max(min(10vw,42px),var(--min));font-weight:700;line-height:1.45;letter-spacing:.02em;white-space:nowrap;color:var(--org)}h1 span:first-child{color:var(--ink)}
+h1 wbr{display:none}
+.free60{display:flex;align-items:baseline;justify-content:center;padding:4px 0 10px;color:var(--org);font-weight:700;font-size:max(20px,var(--min));line-height:1.2}
+.free60 small{margin-right:12px;font-size:max(18px,var(--min));color:var(--ink)}.free60 b{margin:0 2px;font-size:max(38px,var(--min));letter-spacing:0}
+.s1 .tx{padding:34px 12px 36px}
+.who{display:flex;align-items:center;gap:9px;margin-bottom:12px;font-size:max(16px,var(--min));font-weight:700;line-height:1.5;color:var(--org)}.who::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor}
+.s1 .lead{font-size:max(18px,var(--min))}
+.vs .big wbr{display:none}
+.quote{margin:2px 0 14px -.45em;font-size:max(min(5.9vw,24px),var(--min));line-height:1.6;letter-spacing:.05em}
+/* 下線: スクロールして見えたら、左から右へ引く */
+.ul{padding-bottom:3px;background:linear-gradient(#f59a3c,#f59a3c) no-repeat 0 100%/100% 5px}
+.js .ul{background-size:0 5px;transition:background-size 1.3s ease-out .25s}.js .ul.on{background-size:100% 5px}
+.so{margin-bottom:24px}
+.can{display:grid;grid-template-columns:1fr;gap:0;margin-top:22px;text-align:center;font-size:max(15px,var(--min));line-height:1.5;letter-spacing:.02em}
+.can li{display:flex;justify-content:center;align-items:center;gap:12px;padding:6px 0}.can li+li{border-top:2px dotted #e3c9ac}.can b{display:block;font-size:max(22px,var(--min));line-height:1.2;color:var(--org)}
+.photo{width:calc(100% + 20px);max-width:none;margin:12px -10px 0;height:min(112vw,540px);object-position:50% 48%}
+/* 2 */
+.s2{background:#fff}
+/* 左右交互の吹き出し */
+.think{display:grid;gap:28px;margin-bottom:42px}
+.think li{position:relative;justify-self:start;padding:18px 22px;border-radius:24px;background:var(--aqua);text-align:center;font-size:max(18px,var(--min));line-height:1.75;letter-spacing:.03em}
+.think li::after{content:"";position:absolute;left:34px;bottom:-14px;border:9px solid transparent;border-top:15px solid var(--aqua);border-bottom:0}
+.think li:nth-child(even){justify-self:end}.think li:nth-child(even)::after{left:auto;right:34px}
+.me{text-align:center}
+.me .big{margin-top:4px}
+/* 3 */
+.s3{background:var(--bei)}
+.sc+.sc{margin-top:60px}
+.sc>img{width:calc(100% + 44px);max-width:none;margin:0 -22px}
+.sc h3{display:flex;align-items:center;gap:9px;padding:0 0 12px;font-size:max(min(7.6vw,30px),var(--min));line-height:1.5}.sc h3 svg{font-size:max(28px,var(--min));color:var(--org)}
+/* 場面: 写真の下に、横書きのひと言（写真には重ねない） */
+.sc .tx{display:flow-root}
+.say{padding-top:64px;color:var(--org);font-size:max(min(6.8vw,29px),var(--min));font-weight:700;line-height:1.5;letter-spacing:.02em}
+.say+p{padding-top:12px;line-height:1.75}
+.say small{display:block;font-size:max(min(4.2vw,16px),var(--min));font-weight:500;line-height:1.7;color:var(--ink)}.say mark{background:none;color:inherit}
+.next{clear:both;padding-top:80px;text-align:center}.next::before{content:"";display:block;width:0;height:56px;margin:0 auto 80px;border-left:4px dotted #f0b98a}.next .big{font-size:max(min(6.6vw,28px),var(--min));letter-spacing:.02em}.a .next .big{white-space:nowrap}
+/* 4 */
+.s4{background:var(--org);color:#fff}
+.s4 .h{margin-bottom:26px}.s4 .h h2{font-size:max(min(9.4vw,39px),var(--min));font-weight:700;white-space:nowrap}.s4 .h wbr{display:none}.s4 .h small{color:#fff;font-size:max(19px,var(--min))}
+.eq{display:grid;grid-template-columns:1fr 36px 1fr;align-items:center;margin-bottom:28px;text-align:center}
+.eq div{aspect-ratio:1;border-radius:50%;display:grid;place-content:center;justify-items:center;gap:4px;background:#fff;color:var(--ink);font-weight:700;font-size:max(20px,var(--min));line-height:1.4}
+.eq div svg{font-size:max(44px,var(--min));color:var(--org)}.eq i+div{font-size:max(27px,var(--min))}
+.eq i{font:700 max(32px,var(--min))/1 var(--f)}
+.pt{text-align:center}
+/* 4 のオレンジを抜けたあと、ひと呼吸おいて白地に置く */
+.last{padding:24px 0 0;margin-bottom:140px;font-size:max(20px,var(--min));text-align:center}.last b{display:block;font-size:max(40px,var(--min));line-height:1.5;color:var(--org)}
+/* 5 */
+.vs{display:grid;gap:26px}
+.vs .yes{padding-top:26px;border-top:2px dotted #e3c9ac}
+.no{color:#5c544e}
+.vs p{margin-bottom:6px;font-size:max(19px,var(--min));font-weight:700}
+.vs li{display:grid;grid-template-columns:30px 1fr;gap:6px;padding:4px 0}
+.vs li svg{margin-top:5px;font-size:max(25px,var(--min))}.yes svg{color:var(--org)}.vs .big{font-size:max(min(7.4vw,30px),var(--min));white-space:nowrap}
+/* 5 は文章を中央ぞろえ（「お話ししないこと」は×と言葉を中央に、「お伝えすること」はハートを上に） */
+.s5 .h{justify-content:center;text-align:center}.s5 .h small{justify-content:center}
+.vs{text-align:center}.vs ul{display:flex;flex-direction:column;align-items:center}
+.vs .no ul{display:inline-flex;align-items:flex-start;text-align:left}.vs .no li{grid-template-columns:30px auto}
+.vs .yes li{display:block}.vs .yes li svg{display:block;margin:4px auto 8px}
+/* 6 */
+.s6{background:var(--bei);padding-bottom:0}
+.frame{margin:0 -22px 34px}
+.frame img{height:auto}
+.frame p{margin-top:12px;text-align:center;font-size:max(min(5.2vw,20px),var(--min));font-weight:700;line-height:1.6;color:var(--org)}
+/* 持ち帰れるもの: アイコンを上に、見出し、説明の順に中央ぞろえ */
+.take li{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 0;text-align:center}.take li+li{border-top:2px dotted #e3c9ac}
+.ic{display:grid;place-content:center;width:72px;height:72px;border-radius:50%;background:#fff;color:var(--org);font-size:max(38px,var(--min))}
+.take b{display:block;font-size:max(min(5.4vw,21px),var(--min));line-height:1.55;letter-spacing:.02em}
+.take .ic{width:56px;height:56px;font-size:max(28px,var(--min))}.take div>span{display:block;margin-top:4px;font-size:max(16px,var(--min));line-height:1.65;color:var(--sub)}
+.sub3{margin:52px 0 20px;font-size:max(min(8vw,32px),var(--min));line-height:1.5;letter-spacing:.07em}
+.step{counter-reset:n}
+.step li{counter-increment:n;position:relative;display:grid;grid-template-columns:46px 1fr;gap:14px;padding-bottom:26px}
+.step li::before{content:counter(n);display:grid;place-content:center;width:46px;height:46px;border-radius:50%;background:var(--org);color:#fff;font:700 max(22px,var(--min))/1 var(--f);letter-spacing:0}
+.step li:not(:last-child)::after{content:"";position:absolute;left:21px;top:52px;bottom:5px;border-left:4px dotted #f0c49c}
+.step b{display:block;padding-top:7px;font-weight:500;font-size:max(19px,var(--min));line-height:1.65}.step mark{font-weight:700}.step div>span{display:block;font-size:max(17px,var(--min));line-height:1.65;color:var(--sub)}
+/* アイコンを中央に、その下に文章 */
+.tools{text-align:center;padding-top:26px;border-top:2px dotted #e3c9ac;font-size:max(min(4.6vw,17px),var(--min));line-height:1.75;letter-spacing:.02em}
+.tools svg{display:block;margin:0 auto 10px;font-size:max(46px,var(--min));color:var(--org)}
+.band{margin:44px -22px 0;padding:36px 16px 74px;background:var(--org);color:#fff}
+.band p{margin-bottom:18px;font-size:max(19px,var(--min));line-height:1.6}.band p b{display:block;font-size:max(min(7.2vw,29px),var(--min));line-height:1.5}
+.band .cta{background:#fff;color:var(--org);box-shadow:0 5px 0 #97400c}
+/* 7 */
+.s7{background:#fff}.s7 .lead{margin:-8px 0 30px}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 14px;margin-bottom:48px}
+.works .w{grid-column:1/-1}
+.works img{border-radius:6px;box-shadow:0 4px 16px #3a2e2830}
+.works figcaption{margin-bottom:12px}.works b{display:block;font-size:max(18px,var(--min));line-height:1.5;letter-spacing:.02em}.works .w b{font-size:max(22px,var(--min))}
+.ask{margin-top:14px;font-size:max(16px,var(--min));line-height:1.7;letter-spacing:.01em}.w .ask{font-size:max(18px,var(--min))}
+.ask small{display:block;font-size:max(15px,var(--min));font-weight:700;color:var(--org)}
+.ex{margin-bottom:34px}
+.ex h3{display:flex;align-items:center;gap:10px;margin-bottom:6px;font-size:max(22px,var(--min));line-height:1.5}.ex h3 svg{font-size:max(29px,var(--min));color:var(--org)}
+.ex li{padding:12px 0;border-top:2px dotted #e3c9ac;line-height:1.65}
+.free{text-align:center;padding:24px 16px;border-radius:16px;background:var(--aqua);line-height:1.75}
+.free svg{display:block;margin:0 auto 10px;font-size:max(46px,var(--min))}.free .q1{font-size:max(min(4.6vw,17px),var(--min))}.free b{display:block;font-size:max(20px,var(--min));line-height:1.6}
+/* 8-12 */
+.s8,.s9,.s10,.s12{background:var(--bei)}
+.ok li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:15px 0;line-height:1.7}.ok li+li{border-top:2px dotted #e3c9ac}
+.ok svg{font-size:max(32px,var(--min));padding:6px;border-radius:50%;background:var(--org);color:#fff;stroke-width:3.2}
+.face{display:grid;place-content:center;justify-items:center;width:230px;height:230px;margin:0 auto 22px;border-radius:50%;background:#fff;color:var(--sub);font-size:max(16px,var(--min))}.face svg{width:96px}
+.s9 .card,.s10 .card{text-align:center}
+.s10{padding-top:12px}
+.s11{background:#fff}
+details{border-bottom:2px dotted #e3c9ac}details:first-of-type{border-top:2px dotted #e3c9ac}
+summary{list-style:none;display:grid;grid-template-columns:38px 1fr 18px;gap:12px;align-items:center;min-height:76px;padding:18px 6px 18px 0;font-weight:700;line-height:1.6;letter-spacing:.02em;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"問";display:grid;place-content:center;width:38px;height:38px;border-radius:50%;background:var(--org);color:#fff;font-size:max(18px,var(--min));line-height:1;letter-spacing:0}
+summary::after{content:"";width:11px;height:11px;border:solid var(--org);border-width:0 3px 3px 0;transform:rotate(45deg)}
+details[open] summary::after{transform:rotate(225deg)}
+details p{padding:0 0 22px 50px}
+/* 13 */
+.s13{padding-top:0;background:var(--bei)}
+/* 写真の2人がやや右寄りなので、左を少し切って中央に寄せる */
+.s13 .pic{margin:0 -22px 30px;overflow:hidden}.s13 .pic img{width:110%;max-width:none;margin-left:-10%;height:min(112vw,540px);object-position:50% 20%}
+.s13 h2{margin:0 -16px 12px;text-align:center;white-space:nowrap;font-size:max(min(5.7vw,27px),var(--min));font-weight:700;line-height:1.6;letter-spacing:.01em}
+.sb{margin-bottom:44px;text-align:center}
+form{padding:32px 16px 28px;border-radius:20px;background:#fff}
+form h3{margin-bottom:18px;text-align:center;font-size:max(21px,var(--min));font-weight:700;line-height:1.6}
+.mon{margin-bottom:4px;text-align:center;font-weight:700}
+.cal{display:grid;grid-template-columns:2.6em repeat(5,1fr);gap:6px;text-align:center;font-size:max(14px,var(--min));line-height:1.4;letter-spacing:0}
+.cal>*{min-width:0;padding:8px 0}.cal .tm{align-self:center;font-weight:700}
+.cal button{min-height:54px;border:2px solid var(--org);border-radius:12px;background:#fff;box-shadow:0 3px 0 #ecc39f;color:var(--org);font:700 max(21px,var(--min))/1.2 var(--f);cursor:pointer}
+.cal button[aria-pressed=true]{background:var(--org);color:#fff}
+.cal .x{display:grid;place-content:center;min-height:54px;border-radius:12px;background:#f3f1ee;color:#7b736c}
+@media (max-width:359px){a.cta{padding-left:10px;padding-right:10px;text-align:center}a.cta::after{display:none}summary{gap:10px;font-size:max(15px,var(--min));letter-spacing:0}.top a{padding:16px 10px 12px;font-size:max(15px,var(--min))}.cal{grid-template-columns:2.6em repeat(5,1fr);font-size:max(12px,var(--min))}.think li{padding:16px 14px;font-size:max(17px,var(--min))}section{padding-left:18px;padding-right:18px}.band{margin-left:-18px;margin-right:-18px}.s13 .pic,.frame{margin-left:-18px;margin-right:-18px}.sc>img{width:calc(100% + 36px);margin:0 -18px}.cta{padding-left:20px;padding-right:54px;font-size:max(17px,var(--min));letter-spacing:.02em}.cta::after{right:14px}.h img{flex-basis:92px}}
+#when{min-height:1.95em;margin:10px 0 14px;text-align:center;font-weight:700;color:var(--org)}
+label{display:block;margin-bottom:20px;font-weight:700}label small{font-size:max(16px,var(--min));font-weight:500;color:var(--sub)}
+input{display:block;width:100%;min-height:58px;margin-top:6px;padding:14px;border:2px solid #9c8b7d;border-radius:12px;background:#fff;color:inherit;font:inherit}
+#done{margin-top:20px}
+footer{padding:26px 20px 120px;background:var(--org);color:#fff;text-align:center;font-size:max(15px,var(--min))}
+.stick{position:fixed;left:0;right:0;bottom:0;z-index:4;padding:10px 16px 18px;background:#fff5e6f2;transition:transform .2s}
+.stick .cta{max-width:448px;min-height:58px;margin:0 auto;padding-top:14px;padding-bottom:14px}
+.stick.off{transform:translateY(110%);visibility:hidden}
+.embed .stick,.embed .top a{display:none}.embed .top{position:static}.embed footer{padding-bottom:26px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.stick,.js .ul{transition:none}}
+</style>
+<style>.fvbig{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;font-size:max(min(9.6vw,40px),var(--min));font-weight:700;line-height:1.45;letter-spacing:.02em;text-align:center}
+.fvmid{font-size:max(min(7.4vw,30px),var(--min));font-weight:700;line-height:1.5;margin-bottom:12px}
+.fvnote{margin:0 0 10px;padding:10px 14px;border-radius:12px;background:#3a2e28;color:#fff;font-size:15px!important;line-height:1.6}</style><meta name="robots" content="noindex,nofollow"></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A8.3 8.3 0 0 1 9.5 4.5a8.3 8.3 0 1 0 10 10Z"/><path d="M17 4v3M15.5 5.5h3"/></symbol>
+<symbol id="i-tel" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></symbol>
+<symbol id="i-two" viewBox="0 0 24 24"><circle cx="8.5" cy="8" r="3.3"/><circle cx="16.6" cy="9.3" r="2.6"/><path d="M2.5 19.5c0-4 2.6-6 6-6s6 2 6 6M16 14.2c3 0 5.3 1.700 5.500 5"/></symbol>
+<symbol id="i-shop" viewBox="0 0 24 24"><path d="M4 10v10.500h16V10M2.500 9.500 5 3.500h14l2.500 6c-1 2-3.500 2-4.750 0-1.250 2-3.500 2-4.750 0-1.250 2-3.500 2-4.750 0-1.250 2-3.750 2-4.750 0ZM9.500 20.500v-6h5v6"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11.500 12 4l9 7.500M5.500 10v10.500h13V10M10 20.500v-6h4v6"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9.200A4.600 4.600 0 0 1 12 6.800a4.600 4.600 0 0 1 8.500 2.400C20.500 15 12 20 12 20Z"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 16.900l-5.200 2.800 1-5.900L3.500 9.700l5.900-.8Z"/></symbol>
+<symbol id="i-memo" viewBox="0 0 24 24"><path d="M5 3.500h10l4 4v13H5ZM8.500 9.500h5M8.500 13h7M8.500 16.500h7"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="m3.500 6 1.500 1.500L8 4.500M3.500 12.500 5 14l3-3M3.500 19 5 20.500l3-3M11.500 6h9M11.500 12.500h9M11.500 19h9"/></symbol>
+<symbol id="i-pc" viewBox="0 0 24 24"><rect x="4.500" y="5" width="15" height="10.500" rx="1.500"/><path d="M2 19.500h20"/></symbol>
+<symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 4.500h16v11h-8.500L7 19.500v-4H4ZM8 8.500h8M8 11.500h5"/></symbol>
+<symbol id="i-ok" viewBox="0 0 24 24"><path d="m4.500 12.500 5 5 10-11"/></symbol>
+<symbol id="i-no" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-w" viewBox="0 0 480 26" preserveAspectRatio="none"><path d="M0 26V12C34 4 62 6 98 11s70 6 108 0 66-9 104-3 72 10 108 4 40-5 62-3v17Z" fill="currentColor" stroke="none"/></symbol>
+</defs></svg>
+<div class="top"><p class="logo"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#d36927"/><path d="M9 12h22v14H20l-6 5v-5H9Z" fill="#fff"/><path d="M20 23.500s-5-3-5-6a2.600 2.600 0 0 1 5-1.200 2.600 2.600 0 0 1 5 1.200c0 3-5 6-5 6Z" fill="#d36927"/></svg><span><small>40代・50代・60代からの</small><span class="nb">AI個別</span><span class="nb">レッスン</span></span></p><a href="#apply">申し込む</a></div>
+<main>
+<section class="s1" data-n="1">
+  <div class="tx" style="padding-top:10px;text-align:center">
+    <p class="who" style="justify-content:center">40代・50代・60代からのAI</p>
+    <p class="fvbig">「お願いだから、<br>辞めないで」</p>
+    <p class="lead" style="margin:10px 0 24px"><span class="nb">職場でも、</span><span class="nb">家族や友達にも、</span><br>頼りにされる人へ。<br>AIと一緒に。</p>
+  </div>
+  <div class="board ring"><p class="free60"><small>個別レッスン</small>無料<b>60</b>分</p><img src="../img/hero_a.jpg" width="1024" height="674" alt="職場やカフェ、お店、海辺、庭などで、笑顔で過ごす40代から60代の人たち"></div>
+  <div class="tx" style="text-align:center"><p class="so">そう言われる人になる、<br>はじめの60分です。</p><a class="cta" href="#apply">空いている日時を見る</a><ul class="can"><li>土日・夜も<b>〇</b></li><li>スマホ<b>〇</b></li><li>お友達と<b>〇</b></li></ul></div>
+<span class="ul" style="display:none"></span></section>
+
+<section class="s2" data-n="2"><svg class="wv" style="color:#fff"><use href="#i-w"/></svg>
+  <div class="h"><h2><small>もしかして</small>こんな気持ち<br>ありませんか</h2><img src="../img/i_smart.png" alt="" loading="lazy"></div>
+  <ul class="think"><li>がんばっているのに、<br>最近「ありがとう」と<br>言われていない</li><li>新しいことは、いつも<br>若い人や子どもに<br>頼ってしまう</li><li>AIが気になっているけれど、<br>いまさら人に聞けない</li></ul>
+  <p class="me card">まだ、役に立ちたい<br>頼りにされたい<br>その気持ちは<b class="big"><mark>何歳になっても<br>自然なものです</mark></b></p>
+</section>
+
+<section class="s3" data-n="3"><svg class="wv" style="color:var(--bei)"><use href="#i-w"/></svg>
+  <div class="h"><h2><small>たとえば</small>こんな場面</h2><img src="../img/i_shop.png" alt="" loading="lazy"></div>
+  <article class="sc a"><h3><svg class="i"><use href="#i-shop"/></svg>職場で</h3><img src="../img/shop.jpg" width="1000" height="1250" style="height:370px;object-position:50% 12%" loading="lazy" alt="お店の壁に貼ったチラシを指さして喜ぶ店主と、うれしそうな女性">
+    <div class="tx"><p class="say"><small><span class="nb">「え、今って</span><span class="nb">こんなのもできるの？</span></small><mark>これ、あなたが作ったの？」</mark></p><p>「社長、お店のチラシ、<br>AIで作ってみてもいいですか？」<br><span class="nb">そう聞いて、</span><span class="nb">作ったチラシを見せた日。</span></p><p class="next">次の週には<b class="big">「これもお願いできる？」</b>と声がかかる。</p></div></article>
+  <article class="sc a"><h3><svg class="i"><use href="#i-pc"/></svg>パソコン仕事で</h3><img src="../img/man.jpg" width="1200" height="800" style="height:auto" loading="lazy" alt="職場のパソコンの前で、ほほえむ男性">
+    <div class="tx"><p class="say"><small>「え、もう終わったんですか？</small><mark>どうやったんですか？」</mark></p><p>毎月、半日がかりだった<br><span class="nb">Excelの表の整理。</span><br><span class="nb">AIに手順を聞いたら、</span><span class="nb">あっという間に終わった日。</span></p><p class="next">今では自分から<b class="big">「手伝いましょうか？」</b>と声をかけている。</p></div></article>
+  <article class="sc b"><h3><svg class="i"><use href="#i-home"/></svg>ご近所で</h3><img src="../img/town.jpg" width="1200" height="800" style="height:auto" loading="lazy" alt="お知らせの紙を見て笑う3人の女性">
+    <div class="tx"><p class="say"><small>「すごく見やすい！</small><mark>私にも作り方を教えて」</mark></p><p>町内会のお知らせを、<br>AIと一緒に作って配った日。</p><p class="next">変わったのは<b class="big">AIを使えるように<br>なったことだけ</b></p></div></article>
+</section>
+
+<section class="s4" data-n="4"><svg class="wv" style="color:var(--org)"><use href="#i-w"/></svg>
+  <div class="h"><h2><small>AIに足りないのは</small>あなたの経験です</h2></div>
+  <div class="eq"><div><svg class="i"><use href="#i-heart"/></svg>あなたの<br>経験</div><i>×</i><div><svg class="i"><use href="#i-pc"/></svg>AI</div></div>
+  <p class="pt">AIは文章も画像も作れます。<br>でも、家族が何を喜ぶか、<br>友達が何に困っているか、<br>職場で何が求められているかは<br>知りません。</p>
+</section>
+
+<section class="s5" data-n="5"><svg class="wv" style="color:#fff"><use href="#i-w"/></svg>
+  <p class="last">それを知っているのは<b>あなたです</b></p>
+  <div class="h"><h2><small>大切にしていること</small>「稼ぐ」ための<br>AIではありません</h2></div>
+  <div class="vs"><div class="no"><p>お話ししないこと</p><ul><li><svg class="i"><use href="#i-no"/></svg>副業の話</li><li><svg class="i"><use href="#i-no"/></svg>「月◯万円」の話</li></ul></div>
+  <div class="yes"><p>お伝えすること</p><ul><li><svg class="i"><use href="#i-heart"/></svg><span>職場や家族、友達に<b class="big"><mark>「助かったよ」</mark></b>と言われるための使い方</span></li></ul></div></div>
+</section>
+
+<section class="s6" data-n="6"><svg class="wv" style="color:var(--bei)"><use href="#i-w"/></svg>
+  <div class="h"><h2 class="one"><small>無料60分</small>個別レッスンの中身</h2></div>
+  <div class="frame"><img src="../img/lesson.jpg" width="1200" height="800" loading="lazy" alt="自宅でオンラインの個別レッスンを受ける女性"><p><span class="nb">「私にもできた」を</span><span class="nb">持ち帰れます</span></p></div>
+  <ul class="take"><li><div class="ic"><svg class="i"><use href="#i-star"/></svg></div><div><b>「できた」という体験</b><span>自分で選んだものを<br>1つ、一緒に作ります</span></div></li><li><div class="ic"><svg class="i"><use href="#i-memo"/></svg></div><div><b>「自分ならこれに使える」のメモ</b><span><span class="nb">仕事、家のこと、</span><span class="nb">趣味など</span></span></div></li><li><div class="ic"><svg class="i"><use href="#i-list"/></svg></div><div><b>明日から使えるAI活用リスト</b><span>そのまま使える、<br>頼み方の文例つき</span></div></li></ul>
+  <h3 class="sub3">この流れで進みます</h3>
+  <ol class="step"><li><div><b>ChatGPTを開く</b><span>はじめての方は、<br><span class="nb">一緒にアカウントを作ります</span></span></div></li><li><div><b>AIにできること<br>できないことを知る</b></div></li><li><div><b>まずは簡単なことで<br>一緒に触ってみる</b></div></li><li><div><b><span class="nb">自分なら</span><span class="nb">何に使えそうか</span><br>書き出す</b></div></li><li><div><b><mark>その中から1つ選んで<br>一緒に作る</mark></b></div></li></ol>
+  <div class="tools"><svg class="i"><use href="#i-pc"/></svg><p>オンライン（Zoom）です。<br>使うのは<span class="nb">「チャッピー」の</span><span class="nb">愛称で知られる</span><span class="nb">ChatGPT</span><span class="nb">（チャットGPT）です。</span></p></div>
+  <div class="band"><p>60分まるごと<b>あなただけのレッスン</b></p><a class="cta" href="#apply">空いている日時を見る</a></div>
+</section>
+
+<section class="s7" data-n="7"><svg class="wv" style="color:#fff"><use href="#i-w"/></svg>
+  <div class="h"><h2><small>たとえば</small>こんなものが<br>作れます</h2><img src="../img/i_yay.png" alt="" loading="lazy"></div>
+  <p class="lead">どれも、AIに<mark>短い文で頼んで</mark><br>作ったものです。</p>
+  <div class="works">
+    <figure class="w"><figcaption><b>お店のチラシ</b></figcaption><img src="../img/m_flyer.jpg" width="1000" height="1333" loading="lazy" alt="きのこ料理の写真が入った、秋のきのこフェアのチラシ"><p class="ask"><small>AIへの頼み方</small>「洋食屋の、<span class="nb">秋のきのこフェアの</span>チラシを画像で作って。おいしそうに、あたたかい感じで」</p></figure>
+    <figure class="w"><figcaption><b>町内会のポスター</b></figcaption><img src="../img/m_poster.jpg" width="700" height="933" loading="lazy" alt="花火とちょうちんの、町内会の夏祭りのポスター"><p class="ask"><small>AIへの頼み方</small>「町内会の夏祭りのポスターを画像で作って。楽しそうに。8月8日の夕方5時から、中央公園で」</p></figure>
+    <figure class="w"><figcaption><b>家族旅行のしおり</b></figcaption><img src="../img/m_shiori.jpg" width="700" height="933" loading="lazy" alt="家族と箱根の景色が描かれた、旅のしおりの表紙"><p class="ask"><small>AIへの頼み方</small>「家族で行く、<span class="nb">箱根1泊2日の</span><span class="nb">旅のしおりの</span>表紙を画像で作って。かわいいイラストで」</p></figure>
+    <figure class="w"><figcaption><b>お母さんへのお祝いカード</b></figcaption><img src="../img/m_card.jpg" width="1000" height="667" loading="lazy" alt="黄色と白の花に「いつもありがとう」と書かれた、80歳のお祝いカード"><p class="ask"><small>AIへの頼み方</small>「母の80歳の<span class="nb">お祝いカードを</span>画像で作って。<span class="nb">黄色と白の花を</span>いっぱいに。<span class="nb">『いつもありがとう』</span>の言葉を入れて」</p></figure>
+  </div>
+  <div class="ex a"><h3><svg class="i"><use href="#i-shop"/></svg>仕事で</h3><ul><li><span class="nb">言いにくいお願いや、</span><span class="nb">お断りのメール</span></li><li>会議や打ち合わせのメモのまとめ</li><li>季節の行事のお知らせ</li><li>新人さんへの手順書</li></ul></div>
+  <div class="ex b"><h3><svg class="i"><use href="#i-home"/></svg>暮らしで</h3><ul><li>お祝いのメッセージ</li><li>毎日の献立</li><li><span class="nb">友達との集まりや、</span><span class="nb">趣味の会のお知らせ</span></li></ul></div>
+  <div class="free"><svg class="i"><use href="#i-heart"/></svg><p><b>例にないことも<br><span class="nb">お気軽に</span><span class="nb">ご相談ください</span></b><span class="q1">「何をしたらいいか分からない」</span><br><span class="nb">でも大丈夫です。</span></p></div>
+</section>
+
+<section class="s8" data-n="8"><svg class="wv" style="color:var(--bei)"><use href="#i-w"/></svg>
+  <div class="h"><h2><small>はじめての方は</small>アカウントを<br>作るところから<br>一緒にやります</h2><img src="../img/i_help.png" alt="" loading="lazy"></div>
+  <ul class="ok card"><li><svg class="i"><use href="#i-ok"/></svg><span><span class="nb">Zoomのつなぎ方から、</span><br>事前にご案内します</span></li><li><svg class="i"><use href="#i-ok"/></svg><span>個別なので、<br><span class="nb"><mark>手が止まっても大丈夫</mark>です</span></span></li><li><svg class="i"><use href="#i-ok"/></svg><span>お顔やお部屋、画面は、<br><span class="nb">映さなくても</span><span class="nb">かまいません</span></span></li><li><svg class="i"><use href="#i-ok"/></svg><span>同じことを<br><span class="nb"><mark>何度聞いても大丈夫</mark>です</span></span></li><li><svg class="i"><use href="#i-ok"/></svg><span>専門用語は使いません</span></li></ul>
+</section>
+
+<!-- 講師のプロファイルが届いたら、写真と文を入れて hidden を外す。共有ページの中（?embed）では、場所が分かるように表示する -->
+<section class="s9" data-n="9" id="teacher" hidden><svg class="wv" style="color:var(--bei)"><use href="#i-w"/></svg>
+  <div class="h"><h2><small>講師</small>教える人</h2></div>
+  <div class="face"><svg viewBox="0 0 92 80" fill="#b5ab8e" aria-hidden="true"><circle cx="46" cy="24" r="17"/><path d="M12 80c0-22 15-34 34-34s34 12 34 34z"/></svg>講師の顔写真</div>
+  <p class="card">（ここに、本人の言葉で<br>短いごあいさつ）</p>
+</section>
+
+<section class="s10" data-n="10"><p class="card">ご希望の方には、<br><span class="nb">有料のサポート付き</span><span class="nb">レッスンも</span><br>ご用意しています。<br>もちろん、<br><mark><span class="nb">無料レッスンだけでも</span><span class="nb">大歓迎です。</span></mark></p></section>
+
+<section class="s11" data-n="11"><svg class="wv" style="color:#fff"><use href="#i-w"/></svg>
+  <div class="h"><h2><small>気になること</small>よくある質問</h2><img src="../img/i_memo.png" alt="" loading="lazy"></div>
+  <details><summary><span>スマホだけでも<br>参加できますか？</span></summary><p>はい、スマホだけでも参加できます。<br>パソコンのほうが画面が見やすく、やれることも増えるので、お持ちの方にはパソコンをおすすめしています。</p></details>
+  <details><summary><span><span class="nb">友達と一緒に</span><span class="nb">受けられますか？</span></span></summary><p>はい。<br>お申し込みのときに、お知らせください。</p></details>
+  <details><summary><span><span class="nb">顔を映さないと</span><span class="nb">いけませんか？</span></span></summary><p>いいえ。<br>カメラはオフのままで大丈夫です。</p></details>
+  <details><summary><span>都合が悪くなったら<br><span class="nb">日時を変えられますか？</span></span></summary><p>はい、変更できます。<br>お気軽にご連絡ください。</p></details>
+  <details><summary><span>AIを一度も<br>触ったことがありません</span></summary><p>大丈夫です。<br>ChatGPTのアカウントを作るところから、レッスンの中で一緒にやります。</p></details>
+  <details><summary><span>仕事で使うとき<br>会社の情報を入れないと<br>いけませんか？</span></summary><p>いいえ。<br>お客様の名前や会社の大事な情報は、入れなくても使えます。<br>レッスンもその形で進めます。</p></details>
+  <details><summary><span><span class="nb">用意するものは</span><span class="nb">ありますか？</span></span></summary><p>パソコンかスマホと、メールアドレスだけです。</p></details>
+  <details><summary><span>本当に無料ですか？</span></summary><p>無料です。<br>あとから請求することはありません。<br>ChatGPTも、無料で使える範囲で行います。</p></details>
+</section>
+
+<section class="s12" data-n="12"><svg class="wv" style="color:var(--bei)"><use href="#i-w"/></svg>
+  <div class="h"><h2><small>お申し込みは</small>カレンダーから<br>選ぶだけ</h2><img src="../img/i_cal.png" alt="" loading="lazy"></div>
+  <ol class="step"><li><div><b><span class="nb">空いている</span><span class="nb">日時を選ぶ</span></b></div></li><li><div><b><span class="nb">お名前と</span><span class="nb">メールアドレスを</span><span class="nb">入れる</span></b></div></li><li><div><b>確認のメールが届く</b><span>Zoomのつなぎ方も、<br>一緒にお送りします</span></div></li><li><div><b>当日、<span class="nb">メールのリンクを</span><span class="nb">押して参加</span></b></div></li></ol>
+</section>
+
+<section class="s13" data-n="13" id="apply">
+  <div class="pic"><img src="../img/family.jpg" width="1000" height="1250" loading="lazy" alt="スマホを一緒に見てほほえむ、女性と娘"></div>
+  <h2>「あなたがいてくれて、よかった」</h2>
+  <p class="sb">そう言われる明日のために、<br>まずは無料の60分で、<br>一緒にAIを触ってみませんか。</p>
+  <form id="f" class="ring">
+    <h3><span class="nb">ご希望の日時を</span><span class="nb">選んでください</span></h3>
+    <div class="cal" id="cal"></div><p id="when" role="status"></p>
+    <label>お名前<input name="n" autocomplete="name"></label>
+    <label>メールアドレス<input name="m" type="email" autocomplete="email"></label>
+    <label>ひと言<small class="hint">（なくても大丈夫です）</small><input name="h" placeholder="例: 友達と一緒"></label>
+    <button class="cta" type="submit">無料レッスンに申し込む</button>
+    <p id="done" role="status"></p>
+  </form>
+</section>
+</main>
+<footer>写真とイラストはイメージです。</footer>
+<div class="stick off" id="stick"><a class="cta" href="#apply">空いている日時を見る</a></div>
+<script>
+// 共有ページの中では、各セクションの位置を親に知らせて、右の説明と高さをそろえる
+if(location.search.startsWith('?embed')){
+  document.documentElement.classList.add('embed');
+  document.body.classList.add('embed');
+  document.getElementById('teacher').hidden=false;
+  const tell=()=>parent.postMessage({lp:[...document.querySelectorAll('section[data-n]')].map(s=>[s.dataset.n,s.offsetTop,s.offsetHeight]),h:document.querySelector('footer').offsetTop+document.querySelector('footer').offsetHeight},'*');
+  new ResizeObserver(tell).observe(document.querySelector('main'));addEventListener('load',tell);
+  addEventListener('message',e=>{if(e.source===parent&&e.data==='tell')tell()});
+}
+// 下のボタンは、最初の画面と申し込み欄が見えているあいだは隠す
+const see=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?see.add(e.target):see.delete(e.target));document.getElementById('stick').classList.toggle('off',see.size>0)});
+io.observe(document.querySelector('.s1'));io.observe(document.getElementById('apply'));
+// 「お願いだから、辞めないで」の下線（画面の下から3割より上に来たら引く）
+document.documentElement.classList.add('js');
+const ul=document.querySelector('.ul'),uo=new IntersectionObserver(es=>{if(es[0].isIntersecting){ul.classList.add('on');uo.disconnect()}},{rootMargin:'0px 0px -30% 0px'});uo.observe(ul);
+// 空き状況は仮（あさってから5日分）
+const D=[2,3,4,5,6].map(n=>{const d=new Date();d.setDate(d.getDate()+n);const w=d.getDay();return ['日月火水木金土'[w],w===6?'sat':w===0?'sun':'',(d.getMonth()+1)+'/'+d.getDate(),d.getDate(),d.getMonth()+1]}),T=['10時','14時','20時'],O=['x〇〇','〇x〇','xx〇','〇〇x','〇〇〇'];
+const cal=document.getElementById('cal'),when=document.getElementById('when');
+{const m=document.createElement('p');m.className='mon';m.textContent=[...new Set(D.map(d=>d[4]+'月'))].join('・');cal.before(m)}
+cal.append(document.createElement('span'));
+D.forEach(d=>{const b=document.createElement('b');b.append(String(d[3]),document.createElement('br'),d[0]);b.className=d[1];cal.append(b)});
+T.forEach((t,i)=>{
+  const s=document.createElement('span');s.className='tm';s.textContent=t;cal.append(s);
+  D.forEach((d,j)=>{
+    const nm=d[2]+' '+d[0]+'曜 '+t;
+    if(O[j][i]==='x'){const x=document.createElement('span');x.className='x';x.textContent='×';x.setAttribute('aria-label',nm+' 空きなし');cal.append(x);return}
+    const b=document.createElement('button');b.type='button';b.textContent='〇';b.setAttribute('aria-label',nm);b.setAttribute('aria-pressed','false');
+    b.onclick=()=>{cal.querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e===b));when.textContent=d[2]+'（'+d[0]+'）'+t+' を選びました'};
+    cal.append(b)})});
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('done').textContent='申し訳ありません。お申し込みの受付は、ただいま準備中です。まだお申し込みは完了していません。'};
+</script>
+</body>
+</html>
