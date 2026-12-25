@@ -5,13 +5,19 @@
 main{max-width:680px;margin:0 auto;padding:0 16px 64px}h1{font-size:20px;margin:18px 0 4px}h2{margin:1.6em 0 .4em;font-size:24px;line-height:1.6}h3{margin:1.6em 0 .2em;font-size:18px}h4{margin:1.2em 0 .2em;font-size:17px}p{margin:.4em 0}
 .intro{color:#555;font-size:15px}
 .tabs{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;background:#fff;border-bottom:1px solid #eee}
-.tabs button{padding:8px 14px;border:1px solid #ccc;border-radius:99px;background:#fff;font:700 15px sans-serif;cursor:pointer}.tabs button[aria-pressed=true]{background:#d36927;border-color:#d36927;color:#fff}
+.tabs button{padding:8px 14px;border:1px solid #ccc;border-radius:99px;background:#fff;color:#333;font:700 15px sans-serif;cursor:pointer}
+[contenteditable]{outline:none}.ver{caret-color:#d36927}
+#bar{position:fixed;right:max(12px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:9}
+#bar button{width:72px;min-height:68px;padding:6px 2px;border:0;border-radius:16px;font:700 14px/1.35 sans-serif;cursor:pointer;box-shadow:0 3px 10px #0003}
+#save{background:#d36927;color:#fff}#save:disabled{background:#bbb}#undo{background:#fff;color:#333;border:1px solid #ccc!important}
+#msg{position:fixed;left:16px;right:96px;bottom:max(16px,env(safe-area-inset-bottom,0px));padding:12px 14px;border-radius:12px;background:#222;color:#fff;font-size:15px;line-height:1.6;z-index:9}
+main{padding-right:96px}@media(min-width:900px){main{padding-right:16px}}.tabs button[aria-pressed=true]{background:#d36927;border-color:#d36927;color:#fff}
 .mark{margin:28px 0 8px;padding:6px 0;border-top:2px dashed #ddd;color:#999;font-size:13px}</style>
 </head><body><main>
 <h1>最初の画面のコピー候補の原稿</h1>
-<p class="intro">上の切り替えで、最初の画面（「空いている日時を見る」まで）を候補のコピーに差し替えた原稿を見られます。その下は今のLPと同じです。</p>
+<p class="intro">上の切り替えで、最初の画面（「空いている日時を見る」まで）を候補のコピーに差し替えた原稿を見られます。その下は今のLPと同じです。<br>文章はそのまま直せます（改行を消す・足す・書き足す・消す）。右の「保存して確定」を押すと、直した所だけをまとめた GitHub の issue の画面が開くので、「Submit new issue」で確定です。直した内容はこの端末にも残ります。</p>
 <div class="tabs"><button type="button" data-v="0">今の案</button><button type="button" data-v="1" aria-pressed="true">候補1</button><button type="button" data-v="2">候補2</button><button type="button" data-v="3">候補3</button></div>
-<div class="ver" data-v="0" hidden>
+<div class="ver" data-v="0" data-name="今の案" contenteditable="true" hidden>
 <p>個別レッスン無料60分</p>
 <h2>頼りにされる人へ</h2>
 <h2>AIと一緒に</h2>
@@ -160,7 +166,7 @@ main{max-width:680px;margin:0 auto;padding:0 16px 64px}h1{font-size:20px;margin:
 <p>無料レッスンに申し込む</p>
 <p>写真とイラストはイメージです。</p>
 </div>
-<div class="ver" data-v="1">
+<div class="ver" data-v="1" data-name="候補1" contenteditable="true">
 <h2>手伝いましょうかと<br>笑顔で言える<br>余裕をあなたに</h2>
 <p>いつもの作業が一瞬で終わり</p>
 <p>周りを喜ばせる時間が生まれます</p>
@@ -306,7 +312,7 @@ main{max-width:680px;margin:0 auto;padding:0 16px 64px}h1{font-size:20px;margin:
 <p>無料レッスンに申し込む</p>
 <p>写真とイラストはイメージです。</p>
 </div>
-<div class="ver" data-v="2" hidden>
+<div class="ver" data-v="2" data-name="候補2" contenteditable="true" hidden>
 <h2>あなたがいないと<br>困ると言われる<br>毎日がはじまる</h2>
 <p>ほんの少しAIが使えるだけで</p>
 <p>職場でも家庭でも一番の頼り役に</p>
@@ -452,7 +458,7 @@ main{max-width:680px;margin:0 auto;padding:0 16px 64px}h1{font-size:20px;margin:
 <p>無料レッスンに申し込む</p>
 <p>写真とイラストはイメージです。</p>
 </div>
-<div class="ver" data-v="3" hidden>
+<div class="ver" data-v="3" data-name="候補3" contenteditable="true" hidden>
 <h2>ありがとうと<br>言われる日が<br>また増えていく</h2>
 <p>AIで仕事も暮らしもぐっと楽に</p>
 <p>誰かの期待を超える力が身につきます</p>
@@ -599,7 +605,33 @@ main{max-width:680px;margin:0 auto;padding:0 16px 64px}h1{font-size:20px;margin:
 <p>写真とイラストはイメージです。</p>
 </div>
 </main>
+<div id="bar"><button id="save" type="button" disabled>保存して<br>確定</button><button id="undo" type="button" hidden>元に<br>戻す</button></div>
+<div id="msg" hidden></div>
 <script>
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));document.querySelectorAll('.ver').forEach(v=>v.hidden=v.dataset.v!==b.dataset.v);scrollTo(0,0)});
+</script>
+<script>
+const KEY='toc_fv_v1', REPO='https://github.com/syuta-chiba/ai-customer-journey/issues/new', NL=String.fromCharCode(10), FENCE=String.fromCharCode(96).repeat(3);
+const vers=[...document.querySelectorAll('.ver')], save=document.getElementById('save'), undo=document.getElementById('undo'), msg=document.getElementById('msg');
+const txt=v=>{const h=v.hidden; v.hidden=false; const s=v.innerText; v.hidden=h; return s.split(NL).map(x=>x.trim()).filter(x=>x&&x!=='ここから下は今のLPと同じ')};
+const origHTML={}, orig={}; vers.forEach(v=>{origHTML[v.dataset.v]=v.innerHTML; orig[v.dataset.v]=txt(v)});
+const sig=vers.map(v=>orig[v.dataset.v].join('').length).join(':');
+try{const s=JSON.parse(localStorage.getItem(KEY)||'null'); if(s&&s.sig===sig) vers.forEach(v=>{if(s.html[v.dataset.v]) v.innerHTML=s.html[v.dataset.v]})}catch(e){}
+function diff(a,b){const n=a.length,m=b.length,d=Array.from({length:n+1},()=>new Int32Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=a[i]===b[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+  const o=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&a[i]===b[j]){o.push([' ',a[i]]);i++;j++}else if(i<n&&(j>=m||d[i+1][j]>=d[i][j+1])){o.push(['-',a[i]]);i++}else{o.push(['+',b[j]]);j++}}return o}
+function hunks(){const h=[];vers.forEach(v=>{const o=diff(orig[v.dataset.v],txt(v));let cur=null;
+  o.forEach((x,k)=>{if(x[0]===' '){cur=null;return} if(!cur){cur={ver:v.dataset.name,pre:k>0&&o[k-1][0]===' '?o[k-1][1]:'',rows:[]};h.push(cur)} cur.rows.push(x)})});return h}
+function mark(){const h=hunks();save.disabled=!h.length;undo.hidden=!h.length;save.innerHTML=h.length?'保存して<br>確定<br>（'+h.length+'）':'保存して<br>確定';return h}
+function keep(){const html={};vers.forEach(v=>html[v.dataset.v]=v.innerHTML);try{localStorage.setItem(KEY,JSON.stringify({sig,html}))}catch(e){}}
+vers.forEach(v=>v.addEventListener('input',()=>{mark();keep()}));mark();
+function show(t){msg.textContent=t;msg.hidden=false;clearTimeout(show.t);show.t=setTimeout(()=>msg.hidden=true,8000)}
+save.onclick=()=>{const h=mark();if(!h.length)return;
+  const body='最初の画面のコピー候補の原稿の修正（toc_fv.html から）。- は消した行、+ は新しい行'+NL+NL+h.map((x,k)=>'### '+(k+1)+'（'+x.ver+'）'+NL+(x.pre?'（この行のあと: '+x.pre+'）'+NL:'')+FENCE+'diff'+NL+x.rows.map(r=>r[0]+' '+r[1]).join(NL)+NL+FENCE).join(NL+NL);
+  const title=encodeURIComponent('最初の画面のコピー候補の修正（'+h.length+'か所）'),url=REPO+'?title='+title+'&body='+encodeURIComponent(body);
+  if(url.length>7500){navigator.clipboard&&navigator.clipboard.writeText(body).catch(()=>{});window.open(REPO+'?title='+title,'_blank');show('直した所が多いので、内容をコピーしました。開いた画面の本文に貼り付けて「Submit new issue」を押してください。')}
+  else{window.open(url,'_blank');show('この端末に保存しました。開いた GitHub の画面で「Submit new issue」を押すと確定です。')}};
+undo.onclick=()=>{if(!undo.dataset.ok){undo.dataset.ok='1';undo.innerHTML='もう一度<br>押すと<br>戻ります';setTimeout(()=>{delete undo.dataset.ok;undo.innerHTML='元に<br>戻す'},4000);return}
+  vers.forEach(v=>v.innerHTML=origHTML[v.dataset.v]);try{localStorage.removeItem(KEY)}catch(e){}delete undo.dataset.ok;undo.innerHTML='元に<br>戻す';mark();show('元の文章に戻しました。')};
 </script>
 </body></html>
